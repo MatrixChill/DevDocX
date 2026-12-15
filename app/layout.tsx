@@ -38,7 +38,7 @@ const code = JetBrains_Mono({
   preload: false,
 });
 
-const metadataBase = new URL("https://devdocx.app");
+const metadataBase = new URL("https://devdocx-web.vercel.app");
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale();

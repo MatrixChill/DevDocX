@@ -9,7 +9,7 @@ import { PROMPTS } from "@/lib/prompts";
 import { LIBRARY_ITEMS } from "@/lib/library";
 import { LIBRARY_SOURCES } from "@/lib/library-sources";
 
-const BASE = "https://devdocx.app";
+const BASE = "https://devdocx-web.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

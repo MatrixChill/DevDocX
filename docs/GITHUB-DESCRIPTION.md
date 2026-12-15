@@ -16,7 +16,7 @@ Texto exato a usar:
 
 URL público validado:
 
-https://devdocx-lilac.vercel.app
+https://devdocx-web.vercel.app
 
 Colocar este endereço no campo Website do GitHub e manter o mesmo endereço nos README PT e EN.
 

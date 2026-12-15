@@ -8,7 +8,7 @@
 
 **Versão 0.69.0 — beta pública** · **Licença do código:** MIT · **Idiomas:** Português (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
 
-> **Website (beta pública):** https://devdocx-lilac.vercel.app
+> **Website (beta pública):** https://devdocx-web.vercel.app
 
 ---
 
@@ -24,7 +24,7 @@ Comunidade: https://discord.gg/ePtEsMMUd
 
 ## Beta pública
 
-O DevDocX está disponível como **beta pública** em https://devdocx-lilac.vercel.app. Qualquer pessoa pode usar sem conta nem início de sessão.
+O DevDocX está disponível como **beta pública** em https://devdocx-web.vercel.app. Qualquer pessoa pode usar sem conta nem início de sessão.
 
 **Funcionalidades desativadas por segurança nesta beta:**
 

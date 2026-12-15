@@ -1,6 +1,6 @@
 # Beta pública — DevDocX
 
-Endereço: https://devdocx-lilac.vercel.app
+Endereço: https://devdocx-web.vercel.app
 
 ## Funcionalidades desativadas por segurança
 
