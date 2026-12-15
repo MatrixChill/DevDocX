@@ -111,8 +111,9 @@ COOP and CORP headers are present.
 | Preview protection | anonymous `/` and `/api/ai/health` → 302 to Vercel login; authenticated/bypass checks → 200 |
 | Preview routes and assets | `/`, `/library`, `/assistant`, `/mixer`, `/brands`, `/open-source`, `/library/coverage`, `/workspace`, `/systems`, `/resources/react`, `/brands/react.svg`, manifest, service worker, palette API, settings → 200; WOFF2, WebP poster, PWA icons → 200 |
 | Preview runtime policy | `/api/chat` 503 `disabled`; `/api/playground` 503 `network-disabled`; `/api/ai/health` `configured:false`; EN cookie renders `lang="en"` |
+| Preview build identity | Settings and build log show commit `6bb9441` (version 0.69.0); built on Vercel Node 24.x with `npm ci` |
 | Playwright Chromium on Vercel preview | 193/202 passed; 9 English-locale failures from hardcoded `127.0.0.1` test cookies; 11/11 affected scenarios passed when re-run with the preview host |
-| Lighthouse mobile on Vercel preview (3 runs/page) | median `/` 94 (LCP 1.47 s), `/library` 96 (LCP 2.07 s), `/mixer` 100 (LCP 1.30 s), `/assistant` 100 (LCP 1.31 s); accessibility 100; SEO low on preview because of `X-Robots-Tag: noindex`; Best Practices 92 from the blocked Vercel Toolbar script (feedback now disabled) |
+| Lighthouse mobile on final Vercel preview | median `/` 95 (LCP 1.42 s), `/library` 96 (LCP 2.07 s), `/mixer` 100 (LCP 1.26 s), `/assistant` 98 (LCP 1.27 s); accessibility 100; Best Practices 96; SEO low on preview because of `X-Robots-Tag: noindex` |
 | Development seed 0.69.0 (local) | Vitest 680/680; Playwright Chromium 202/202, Firefox 189+13 skipped, WebKit 189+13 skipped; Lighthouse medians 99/95/91/99 |
 
 ## Blockers and remaining steps
@@ -124,9 +125,14 @@ COOP and CORP headers are present.
    GitHub Website field, README production URL, GitHub description/topics and the
    MIT + CC BY 4.0 licence proposal need explicit final approval after the protected
    preview is validated.
-4. Known limits: no independent legal/security audit; third-party website captures and
+4. One automation bypass secret created automatically by `vercel curl` remains registered on
+   the project; its value was not recoverable from the CLI, so it must be revoked manually
+   in Vercel Dashboard → devdocx → Settings → Deployment Protection → Protection Bypass for
+   Automation. The temporary secret created for the final checks was revoked.
+5. Known limits: no independent legal/security audit; third-party website captures and
    repository cards excluded; AI/network playground disabled publicly; CSP `'unsafe-inline'`;
-   in-memory rate limit not global.
+   in-memory rate limit not global; one preview-only console error (`script resource is
+   behind a redirect`) lowers Best Practices to 96 and must be rechecked in production.
 
 ## Proposed licences for approval
 
