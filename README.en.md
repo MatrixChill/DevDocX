@@ -52,7 +52,7 @@ The app works without an API key. Generative AI is optional and disabled by defa
 
 ## Authentic screenshots
 
-Captures of the **public edition** of DevDocX 0.69.0, taken from the application itself with AI and the network playground disabled. They include no third-party logos or third-party website captures.
+Captures of the **public edition** of DevDocX 0.69.0, taken from the application itself with AI and the network playground disabled. They include no third-party website captures or repository cards; the visible brand marks are the 445 local marks from open licensed sets.
 
 | Home (1440 px) | Universal library (1440 px) |
 | --- | --- |
@@ -111,7 +111,7 @@ The library (`/library`) clearly separates **interactive demos** from **external
 
 - **119** interactive demos and **617** verified external references.
 - **736** entries in total: 466 components, 77 effects, 30 video, 96 inspiration and 67 3D resources.
-- In the public edition, third-party website captures and brand logos **are not redistributed**: cards show an honest pending-preview state with the official link instead of an unauthorised image.
+- In the public edition, third-party website captures **are not redistributed**: cards show an honest pending-preview state with the official link instead of an unauthorised image. Product marks (445 SVG) come from open sets with licences and attribution; see [Licences](#licences).
 
 ## Effect Atlas and interactive labs
 
@@ -232,7 +232,7 @@ E2E tests deterministically disable AI and the network playground. Results, limi
 - **Keys on the server only**, never in `NEXT_PUBLIC_*`, the repository or logs.
 - **Headers** set in `next.config.ts`: CSP, HSTS in production, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP.
 - **Declared limits:** the CSP needs `'unsafe-inline'` for Next's bootstrap and runtime CSS variables; the in-memory rate limiter is per process and is not a global limit on distributed infrastructure; no independent security audit was performed.
-- **Third-party content:** brands, website captures and repository cards were excluded from this public edition. See [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md) (Portuguese).
+- **Third-party content:** the 445 local brand marks come from open licensed sets (texts in `licenses/brands/`); website captures and repository cards are excluded from this public edition. See [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md) (Portuguese).
 
 Responsible disclosure: [`SECURITY.md`](SECURITY.md). Review and limits: [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) and [`docs/SECURITY-DEPLOYMENT.md`](docs/SECURITY-DEPLOYMENT.md) (Portuguese).
 
@@ -242,7 +242,8 @@ Responsible disclosure: [`SECURITY.md`](SECURITY.md). Review and limits: [`docs/
 - **Catalogue metadata written by DevDocX:** CC BY 4.0, attributed to “DevDocX contributors”.
 - **Fonts:** SIL Open Font License 1.1; texts included in `public/fonts/licenses/`.
 - **Icons:** 9 Iconify sets under ISC/MIT/Apache-2.0/CC0-1.0; texts in `licenses/icons/` and attribution in [`docs/THIRD-PARTY-LICENSES.md`](docs/THIRD-PARTY-LICENSES.md).
-- **Third-party content not included:** brand logos, third-party website captures and repository OpenGraph cards. The DevDocX MIT licence **does not** apply to that content.
+- **Brand marks:** 445 local SVG marks from SVG Logos (246, CC0-1.0), Simple Icons (158, CC0-1.0), Devicon (40, MIT) and React Bits (1, MIT + Commons Clause); texts in `licenses/brands/`. The marks remain trademarks of their owners and are not covered by the DevDocX MIT licence.
+- **Third-party content not included:** third-party website captures, repository OpenGraph cards and marks outside the open sets listed above. The DevDocX MIT licence **does not** apply to third-party content or trademarks.
 - **Attribution and dependencies:** [`NOTICE.md`](NOTICE.md) and [`docs/THIRD-PARTY-LICENSES.md`](docs/THIRD-PARTY-LICENSES.md).
 
 ## Credits
@@ -250,12 +251,13 @@ Responsible disclosure: [`SECURITY.md`](SECURITY.md). Review and limits: [`docs/
 - **CodeNexus community** — original motivation and starting point of this project: https://discord.gg/ePtEsMMUd. No official partnership.
 - **Open-source projects and authors of the listed tools** — each record links to the official site and declares the known licence; DevDocX does not redistribute their files without a licence.
 - **Iconify and the authors of the 9 icon sets** — Lucide, Phosphor, Tabler Icons, Iconoir, Heroicons, Material Symbols, Remix Icon, Bootstrap Icons and Simple Icons.
+- **SVG Logos, Simple Icons, Devicon and React Bits** — authors of the brand-mark sets; licence texts in `licenses/brands/`.
 - **Google Fonts and the authors of the type families** — Bungee, Caveat, DM Sans, Fraunces, Instrument Serif, Inter, JetBrains Mono, Newsreader, Orbitron, Oxanium, Roboto Flex and Space Grotesk.
 - **Next.js, React, Tailwind CSS, Three.js, Zod, Vitest, Playwright, ESLint and other dependencies** — see `docs/THIRD-PARTY-LICENSES.md`.
 
 ## Known limitations
 
-- **Logos, website captures and repository cards** are not redistributed in the public edition; self-drawn monograms, official links and honest pending-preview states are used instead. The local development copy keeps those assets for internal work and is not part of this export.
+- **Marks, captures and cards:** the 445 local brand marks come from open licensed sets and remain trademarks of their owners. Third-party website captures and repository cards are not redistributed; official links and honest pending-preview states are used instead. The local development copy keeps the remaining assets for internal work and is not part of this export.
 - **Library previews** may appear as pending when no authorised self-hosted demo exists.
 - **Generative AI disabled** in the public edition; deterministic catalogue search, studios, labs and exports work without network access.
 - **No accounts or sync**: local data does not move to another device except through manual export/import.

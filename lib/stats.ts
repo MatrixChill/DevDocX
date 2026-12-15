@@ -22,6 +22,7 @@ import { TEXTURES } from "@/lib/textures";
 import { MOTION_PRESETS } from "@/lib/video-lab";
 import { ICON_COUNT } from "@/lib/icons";
 import { CAPTURE_STATS } from "@/lib/preview-captures";
+import { BRANDS } from "@/lib/brand-data";
 import { brandCoverage } from "@/lib/brand";
 
 const SKILLS = RESOURCES_BY_CATEGORY.get("integrations/skills") ?? [];
@@ -86,7 +87,7 @@ export const STATS = {
   brands: (() => {
     const coverage = brandCoverage(RESOURCES);
     return {
-      marks: coverage.marks,
+      marks: Object.keys(BRANDS).length,
       associatedResources: coverage.branded,
       monogramResources: coverage.fallback,
       reviewedNoMark: coverage.reviewedNoMark,

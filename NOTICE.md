@@ -8,7 +8,7 @@ Copyright © 2026 MatrixChill and DevDocX contributors.
 The original source code of DevDocX is licensed under the MIT License. See `LICENSE`.
 
 This licence does **not** cover third-party content, trademarks or materials whose rights
-belong to their respective owners. In particular, it does not apply to brand logos, website
+belong to their respective owners. In particular, it does not apply to third-party website
 captures or repository preview cards, none of which are distributed in this public edition.
 
 ## Catalogue metadata
@@ -21,7 +21,21 @@ Attribution: “DevDocX contributors”.
 
 Product names, logos and marks referenced in the catalogue belong to their owners. A reference
 is identification and a link to an official source, not an endorsement or a licence to
-redistribute the owner's assets.
+redistribute a trademark.
+
+## Brand marks
+
+`public/brands/` contains 445 local SVG marks copied from open icon sets with their declared
+licences; the full licence texts are in `licenses/brands/`:
+
+- SVG Logos (`gilbarbara/logos`): 246 marks, CC0-1.0.
+- Simple Icons 16.40.0 (`simple-icons/simple-icons`): 158 marks, CC0-1.0.
+- Devicon v2.18.0 (`devicons/devicon`): 40 marks, MIT.
+- React Bits (`DavidHDev/react-bits`): 1 mark, MIT + Commons Clause.
+
+The licences cover the SVG files. Brand names and logos remain trademarks of their owners and
+are used only to identify the corresponding product, without implying endorsement. The
+DevDocX MIT licence does not apply to these marks.
 
 ## Fonts
 
@@ -42,7 +56,7 @@ Symbols (Apache-2.0), Remix Icon (Apache-2.0), Bootstrap Icons (MIT) and Simple 
 
 The DevDocX icon, banner, social preview, README captures, poster and material images were
 created from the application itself and are covered by the project MIT licence, except for
-marks or names of third parties that may appear in text.
+marks or names of third parties that may appear in them.
 
 ## Dependencies
 

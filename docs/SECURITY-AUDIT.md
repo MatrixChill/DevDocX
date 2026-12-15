@@ -41,7 +41,7 @@ Remaining limitations, documented rather than hidden:
 | Secrets | tracked files and clean public export scan; no `.env.local`, tokens or profiles |
 | Privacy | local storage keys, cookies, AI payload review |
 | Service worker | `public/sw.js` |
-| Third-party assets | public policy excludes brands, website captures and repository cards |
+| Third-party assets | 445 brand SVGs included from open licensed sets (texts in `licenses/brands/`); website captures and repository cards excluded |
 
 ## Controls and real scope
 

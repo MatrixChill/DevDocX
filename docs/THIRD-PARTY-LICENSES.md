@@ -52,7 +52,7 @@ others). `npm ls --all` or `license-checker` can regenerate the complete list. `
 | FMHY | discovery index only | no FMHY text is reproduced; see `docs/SOURCES.md` |
 | Icons | 45 669 indexed (46 946 checked in the installed packages) from 9 Iconify sets | ISC, MIT, Apache-2.0 and CC0-1.0; texts in `licenses/icons/`; Simple Icons marks remain trademarks |
 | Fonts | 16 WOFF2 files, 12 families | SIL OFL-1.1; texts in `public/fonts/licenses/` |
-| Brand marks | **not included** in this public edition | owner trademarks; replaced by self-drawn monograms |
+| Brand marks | 445 SVG from open sets: SVG Logos 246 (CC0-1.0), Simple Icons 158 (CC0-1.0), Devicon 40 (MIT), React Bits 1 (MIT + Commons Clause) | texts in `licenses/brands/`; marks remain owner trademarks, used only to identify the product |
 | Website captures | **not included** in this public edition | third-party copyright; replaced by pending visual states and official links |
 | Repository cards | **not included** in this public edition | repository copyright; cards show name, description and link only |
 | Posters, materials and UI captures in `public/` and `docs/readme/` | generated from this application's own demos and interface | project MIT |

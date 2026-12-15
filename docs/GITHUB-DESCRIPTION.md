@@ -32,7 +32,7 @@ apresentação; o upload deve ser feito nas definições do repositório
 
 - Código: MIT (`LICENSE`).
 - Metadados do catálogo: CC BY 4.0 (`NOTICE.md`).
-- Conteúdos de terceiros (marcas, capturas e cartões) não são redistribuídos nesta edição.
+- Capturas de sites de terceiros e cartões de repositórios não são redistribuídos nesta edição; as 445 marcas locais vêm de conjuntos abertos com licença (textos em `licenses/brands/`).
 
 ## Reconhecimento CodeNexus
 

@@ -27,8 +27,7 @@ describe("DevDocX 0.39 engineering and creative release", () => {
   });
 
   it("keeps the brand categories explicit and closing the catalogue total", () => {
-    // Public edition: third-party logo files are not shipped; every resource uses a monogram.
-    expect(STATS.brands.marks).toBe(0);
+    expect(STATS.brands.marks).toBeGreaterThan(0);
     expect(STATS.brands.associatedResources).toBeLessThanOrEqual(STATS.catalogue.unique);
     expect(STATS.brands.monogramResources).toBe(
       STATS.brands.reviewedNoMark + STATS.brands.unresolved,

@@ -39,3 +39,4 @@ data/reports/library-links-cache.json
 # Local agent tooling, not part of the app
 .claude/
 skills-lock.json
+.env*

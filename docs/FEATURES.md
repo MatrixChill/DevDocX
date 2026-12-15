@@ -48,7 +48,7 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
 | --- | --- | --- |
 | Library total | implemented | **736 entries**: 119 interactive demos, 617 verified external references; 466 components, 77 effects, 30 video, 96 inspiration, 67 3D |
 | Previews in the public edition | implemented, policy | third-party website captures are **not redistributed**; cards show an honest pending-preview state with the official link |
-| Brand marks in the public edition | implemented, policy | third-party logos are **not redistributed**; self-drawn monograms and text names are used (`/brands` explains the policy) |
+| Brand marks in the public edition | implemented | 445 local SVG marks from open sets with declared licences (SVG Logos 246 CC0-1.0, Simple Icons 158 CC0-1.0, Devicon 40 MIT, React Bits 1 MIT + Commons Clause); texts in `licenses/brands/`; monograms for the rest; marks remain trademarks (`/brands` explains the policy) |
 | Repository cards in the public edition | implemented, policy | OpenGraph images excluded; cards show name, description and official link |
 
 ## Creative and media

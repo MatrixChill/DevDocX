@@ -11,7 +11,7 @@ Run in the clean public export with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`
 | --- | --- | --- |
 | Types | `npx tsc --noEmit` | **pass**, 0 errors |
 | Lint | `npx eslint .` | **pass**, 0 errors / 0 warnings |
-| Unit/integration | `npx vitest run` | **676 passed**, 91 files, 0 failed |
+| Unit/integration | `npx vitest run` | **680 passed**, 91 files, 0 failed |
 | Production build | `npm run build` | **exit 0** |
 | Dependency audit | `npm audit --audit-level=high` | **0 vulnerabilities** |
 | Runtime policy | `POST /api/chat` | **503** `{"error":"disabled",...}` |
@@ -20,10 +20,10 @@ Run in the clean public export with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`
 | Routes | `/`, `/library`, `/assistant`, `/mixer`, `/open-source`, `/brands`, `/library/coverage`, `/workspace`, `/systems`, `/manifest.webmanifest`, `/sw.js`, `/api/palette?q=react` | **200** |
 | Security headers | production server response | CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, Referrer-Policy, Permissions-Policy, COOP/CORP present |
 
-The unit count differs from the 0.69.0 development seed (680/680) because the brand-marks and
-preview-capture suites were consolidated for the public asset policy: with zero captures and
-zero stored brand marks, the Public edition tests the monogram/pending-preview behaviour
-instead of third-party file counts. No assertions were skipped or weakened to hide a failure.
+The brand registry suites were restored with the 445 licensed local SVG marks (SVG Logos,
+Simple Icons, Devicon and React Bits; licence texts in `licenses/brands/`). The preview
+suites test the public policy that third-party website captures are not shipped. No
+assertions were skipped or weakened to hide a failure.
 
 ### Playwright (public edition)
 
@@ -33,12 +33,13 @@ provider keys. The API Hub test was updated to assert the real public policy: no
 sent before pressing the send button, one request is sent on press, and the page reports
 `network-disabled` instead of a live HTTP response.
 
-- **Chromium:** **202/202 passed** (3.6 min), 0 failures, on the public build at
-  `http://127.0.0.1:3102`. The API Hub policy test passed within that run (and a focused rerun
-  of `e2e/apis.spec.ts` passed **3/3**).
-- **Firefox / WebKit:** the public asset policy changes only removed assets, monograms,
+- **Chromium:** **202/202 passed** (3.7 min), 0 failures, on the public build at
+  `http://127.0.0.1:3102` with the 445 restored brand marks and the preview policy. The API
+  Hub policy test passed within that run (and a focused rerun of `e2e/apis.spec.ts` passed
+  **3/3**).
+- **Firefox / WebKit:** the public asset policy changes cover brand marks, excluded captures,
   pending states and test expectations; the three-engine matrix below was executed on the
-  0.69.0 development build before creating this clean export, not re-run on the public copy.
+  0.69.0 development build, not re-run on the public copy.
 
 ### Development seed 0.69.0 (preserved locally, not part of this repository)
 
@@ -64,7 +65,7 @@ failures. WebKit is Playwright WebKit, not Safari.
 - **Unit/integration (Vitest):** catalogue build/dedupe/slug integrity, search and intent,
   taxonomy, assistant origin/body/size guards and local fallback, security request guards,
   SSRF pinned-fetch, icons SVG limits, saved store and collections, mixer/boards exports,
-  trails and progress, i18n, brand monogram policy and pending previews.
+  trails and progress, i18n, brand registry/licence policy and pending previews.
 - **E2E (Playwright):** shell and navigation, search and command palette, resource pages,
   library, Effect Atlas, Creative Mixer, Creative Boards UI flow, Workspace, APIs and
   disabled playground policy, systems, i18n routes, mobile viewports, accessibility smoke,

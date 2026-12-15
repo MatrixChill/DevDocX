@@ -52,7 +52,7 @@ A aplicação funciona sem chave de API. A IA generativa é opcional e, nesta ed
 
 ## Capturas autênticas
 
-Capturas da **edição pública** do DevDocX 0.69.0, obtidas da própria aplicação com a IA e o playground de rede desativados. Não incluem logótipos de terceiros nem capturas de sites de terceiros.
+Capturas da **edição pública** do DevDocX 0.69.0, obtidas da própria aplicação com a IA e o playground de rede desativados. Não incluem capturas de sites de terceiros nem cartões de repositórios; as marcas visíveis são as 445 marcas locais de conjuntos abertos com licença.
 
 | Página inicial (1440 px) | Biblioteca universal (1440 px) |
 | --- | --- |
@@ -111,7 +111,7 @@ A biblioteca (`/library`) separa claramente **demonstrações interativas** de *
 
 - **119** demonstrações interativas e **617** referências externas verificadas.
 - **736** entradas no total: 466 componentes, 77 efeitos, 30 vídeo, 96 inspiração e 67 recursos 3D.
-- Na edição pública, as capturas de sites de terceiros e os logótipos de marcas **não são redistribuídos**: os cartões mostram um estado de preview pendente, com ligação oficial, em vez de uma imagem não autorizada.
+- Na edição pública, as capturas de sites de terceiros **não são redistribuídas**: os cartões mostram um estado de preview pendente, com ligação oficial, em vez de uma imagem não autorizada. As marcas de produto (445 SVG) vêm de conjuntos abertos com licença e atribuição; ver [Licenças](#licenças).
 
 ## Effect Atlas e laboratórios interativos
 
@@ -232,7 +232,7 @@ Os testes E2E usam a IA desativada e o playground de rede desligado de forma det
 - **Chaves apenas no servidor**, nunca em `NEXT_PUBLIC_*`, no repositório ou em logs.
 - **Cabeçalhos** definidos em `next.config.ts`: CSP, HSTS em produção, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP.
 - **Limitações declaradas:** a CSP necessita de `'unsafe-inline'` para o arranque do Next e variáveis CSS em runtime; o rate limit em memória é por processo e não constitui limite global numa infraestrutura distribuída; não houve auditoria de segurança independente.
-- **Conteúdos de terceiros:** marcas, capturas de sites e cartões de repositórios foram excluídos desta edição pública. Ver [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md).
+- **Conteúdos de terceiros:** as 445 marcas locais vêm de conjuntos abertos com licença (textos em `licenses/brands/`); capturas de sites e cartões de repositórios foram excluídos desta edição pública. Ver [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md).
 
 Relato responsável de vulnerabilidades: [`SECURITY.md`](SECURITY.md). Revisão e limites: [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) e [`docs/SECURITY-DEPLOYMENT.md`](docs/SECURITY-DEPLOYMENT.md).
 
@@ -242,7 +242,8 @@ Relato responsável de vulnerabilidades: [`SECURITY.md`](SECURITY.md). Revisão 
 - **Metadados do catálogo escritos pelo DevDocX:** CC BY 4.0, com atribuição a “DevDocX contributors”.
 - **Fontes:** SIL Open Font License 1.1; textos incluídos em `public/fonts/licenses/`.
 - **Ícones:** 9 conjuntos Iconify com licenças ISC/MIT/Apache-2.0/CC0-1.0; textos em `licenses/icons/` e atribuição em [`docs/THIRD-PARTY-LICENSES.md`](docs/THIRD-PARTY-LICENSES.md).
-- **Conteúdos de terceiros não incluídos:** logótipos de marcas, capturas de sites de terceiros e cartões OpenGraph de repositórios. A licença MIT do DevDocX **não** é aplicada a esses conteúdos.
+- **Marcas de produto:** 445 SVG locais de SVG Logos (246, CC0-1.0), Simple Icons (158, CC0-1.0), Devicon (40, MIT) e React Bits (1, MIT + Commons Clause); textos em `licenses/brands/`. As marcas continuam propriedade dos titulares e não são abrangidas pela licença MIT do DevDocX.
+- **Conteúdos de terceiros não incluídos:** capturas de sites de terceiros, cartões OpenGraph de repositórios e marcas fora dos conjuntos abertos listados. A licença MIT do DevDocX **não** é aplicada a conteúdos ou marcas de terceiros.
 - **Atribuições e dependências:** [`NOTICE.md`](NOTICE.md) e [`docs/THIRD-PARTY-LICENSES.md`](docs/THIRD-PARTY-LICENSES.md).
 
 ## Créditos
@@ -250,12 +251,13 @@ Relato responsável de vulnerabilidades: [`SECURITY.md`](SECURITY.md). Revisão 
 - **Comunidade CodeNexus** — motivação original e ponto de partida deste projeto: https://discord.gg/ePtEsMMUd. Sem parceria oficial.
 - **Projetos open source e autores das ferramentas listadas** — cada ficha liga ao site oficial e declara a licença conhecida; o DevDocX não redistribui os seus ficheiros sem licença.
 - **Iconify e autores dos 9 conjuntos de ícones** — Lucide, Phosphor, Tabler Icons, Iconoir, Heroicons, Material Symbols, Remix Icon, Bootstrap Icons e Simple Icons.
+- **SVG Logos, Simple Icons, Devicon e React Bits** — autores dos conjuntos de marcas; licenças em `licenses/brands/`.
 - **Google Fonts e autores das famílias tipográficas** — Bungee, Caveat, DM Sans, Fraunces, Instrument Serif, Inter, JetBrains Mono, Newsreader, Orbitron, Oxanium, Roboto Flex e Space Grotesk.
 - **Next.js, React, Tailwind CSS, Three.js, Zod, Vitest, Playwright, ESLint e restantes dependências** — ver `docs/THIRD-PARTY-LICENSES.md`.
 
 ## Limitações conhecidas
 
-- **Logótipos, capturas de sites e cartões de repositórios** não são redistribuídos na edição pública; usam-se monogramas próprios, ligações oficiais e estados de preview pendente. A cópia local de desenvolvimento mantém esses recursos para trabalho interno e não faz parte desta exportação.
+- **Marcas, capturas e cartões:** as 445 marcas locais vêm de conjuntos abertos com licença e continuam marcas dos titulares. As capturas de sites de terceiros e os cartões de repositórios não são redistribuídos: usam-se ligações oficiais e estados de preview pendente. A cópia local de desenvolvimento mantém os restantes recursos para trabalho interno e não faz parte desta exportação.
 - **Pré-visualizações da biblioteca** podem aparecer como pendentes quando não existe uma demonstração própria autorizada.
 - **IA generativa desativada** na edição pública; a pesquisa determinística do catálogo, estúdios, laboratórios e exportações funcionam sem rede.
 - **Sem contas nem sincronização**: os dados locais não passam para outro dispositivo exceto por exportação/importação manual.
