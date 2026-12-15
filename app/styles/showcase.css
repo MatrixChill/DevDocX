@@ -1,0 +1,408 @@
+/* 0.44 — goal paths on the homepage and the Creative Showcase.
+   Every surface uses the existing tokens, so Matrix Dark and Matrix Light keep
+   the same hierarchy. No new colour is introduced. */
+
+.home-title--question {
+  max-width: 20ch;
+}
+
+.home-intents--wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-intents--wide .home-intent {
+  min-height: 86px;
+}
+
+@media (max-width: 1180px) {
+  .home-intents--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .home-intents--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .home-intents--wide .home-intent {
+    min-height: 72px;
+  }
+}
+
+/* ------------------------------------------------------------------ showcase */
+
+.showcase {
+  display: grid;
+  gap: 12px;
+}
+
+.showcase .home-head {
+  align-items: end;
+}
+
+.showcase__budget {
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--ts));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.showcase__budget.is-muted {
+  color: var(--accent);
+}
+
+/*
+ * Editorial composition, not eight identical tiles: one lead demonstration
+ * takes half the width and two rows, a second one shares the top band, then a
+ * row of smaller cards. The order in `SHOWCASE_IDS` decides the size, so the
+ * layout needs no extra prop.
+ */
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.showcase__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 3;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--surface-2) 80%, transparent),
+    color-mix(in srgb, var(--surface) 55%, transparent)
+  );
+  transition: border-color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.showcase__card:hover,
+.showcase__card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+
+.showcase__card.is-running {
+  border-color: color-mix(in srgb, var(--accent) 58%, var(--line));
+  transform: translateY(-2px);
+}
+
+.showcase__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.showcase__card:nth-child(1) {
+  grid-column: span 6;
+  grid-row: span 2;
+}
+
+.showcase__card:nth-child(2) {
+  grid-column: span 6;
+}
+
+.showcase__card:nth-child(-n + 2) .showcase__stage {
+  aspect-ratio: 16 / 10;
+}
+
+/* The lead card fills its two rows instead of letterboxing a 16:10 stage. */
+.showcase__card:nth-child(1) .showcase__stage {
+  flex: 1;
+  min-height: 300px;
+  aspect-ratio: auto;
+}
+
+/* In the top band the demonstration fills the card and the text keeps its
+   natural height, instead of leaving a dark block under the links. */
+.showcase__card:nth-child(-n + 2) .showcase__body {
+  flex: 0 0 auto;
+}
+
+.showcase__card:nth-child(-n + 2) .showcase__stage {
+  flex: 1 1 auto;
+}
+
+.showcase__card:nth-child(2) .showcase__stage {
+  aspect-ratio: auto;
+  min-height: 240px;
+}
+
+.showcase__card:nth-child(1) .showcase__body h3 {
+  font-size: calc(19px * var(--ts));
+}
+
+.showcase__card:nth-child(1) .showcase__body p {
+  -webkit-line-clamp: 3;
+}
+
+@media (max-width: 1240px) {
+  .showcase__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .showcase__card {
+    grid-column: span 3;
+  }
+
+  .showcase__card:nth-child(1),
+  .showcase__card:nth-child(2) {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+
+  .showcase__card:nth-child(1) .showcase__stage {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 640px) {
+  .showcase__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase__card,
+  .showcase__card:nth-child(1),
+  .showcase__card:nth-child(2) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .showcase__card .showcase__stage,
+  .showcase__card:nth-child(1) .showcase__stage,
+  .showcase__card:nth-child(-n + 2) .showcase__stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.showcase__engine,
+.showcase__engine .library-card__preview-demo,
+.showcase__engine .ddx-demo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* The card already names the effect: the demo's internal caption would collide
+   with the badge and repeat the same information. */
+.showcase__engine .ddx-demo-label {
+  display: none !important;
+}
+
+/* The glass demo is designed for a wide stage. Centred and stacked, its panel
+   stays readable in a small card instead of running off the edge. */
+.showcase__engine .ddx-glass-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  min-width: 0;
+  max-width: 84%;
+  padding: 9px 12px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.showcase__engine .ddx-glass-panel strong,
+.showcase__engine .ddx-glass-panel span {
+  display: block;
+  font-size: calc(10px * var(--ts));
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.showcase__poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  text-align: center;
+  background:
+    radial-gradient(58% 66% at 28% 24%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(52% 62% at 80% 78%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 72%),
+    linear-gradient(160deg, color-mix(in srgb, var(--surface-2) 70%, transparent), transparent);
+}
+
+/* A poster is the demo's own drawing, frozen on a valid frame. Every demo here
+   is CSS or local state: no canvas, no engine, no third-party asset. */
+.showcase__poster {
+  display: block;
+  pointer-events: none;
+}
+
+.showcase__poster-frame,
+.showcase__poster-frame .ddx-demo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.showcase__poster-frame .ddx-demo *,
+.showcase__poster-frame .ddx-demo::before,
+.showcase__poster-frame .ddx-demo::after {
+  animation-play-state: paused !important;
+  animation-delay: -2.4s !important;
+}
+
+.showcase__poster-frame .ddx-demo-label {
+  display: none;
+}
+
+.showcase__poster-frame button,
+.showcase__poster-frame input {
+  pointer-events: none;
+}
+
+/* A captured still of the same demonstration, at 2x and encoded as WebP. */
+.showcase__poster-frame--image {
+  display: block;
+  overflow: hidden;
+}
+
+.showcase__poster-frame--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.showcase__poster-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: calc(9px * var(--ts));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.showcase__badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 2;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 7px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: calc(9.5px * var(--ts));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.showcase__card.is-running .showcase__badge {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--accent);
+}
+
+.showcase__toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0 11px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--fg);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.showcase__toggle:hover:enabled,
+.showcase__toggle:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  color: var(--accent);
+}
+
+.showcase__toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.showcase__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px 12px;
+}
+
+.showcase__body h3 {
+  color: var(--fg);
+  font-size: calc(14px * var(--ts));
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.showcase__body p {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--fg-muted);
+  font-size: calc(12.5px * var(--ts));
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.showcase__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--accent);
+  font-size: calc(12px * var(--ts));
+}
+
+.showcase__open:hover {
+  text-decoration: underline;
+}
+
+/* Essential mode: the page keeps its composition and loses only decoration. */
+[data-graphics-mode="essential"] .hero-rain,
+[data-graphics-mode="essential"] .matrix-field__stream {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__card,
+  .showcase__toggle {
+    transition: none;
+  }
+
+  .showcase__card.is-running {
+    transform: none;
+  }
+}

@@ -1,0 +1,2984 @@
+{
+  "generatedAt": "2026-12-10T12:23:16.983Z",
+  "concurrency": 6,
+  "timeoutMs": 15000,
+  "total": 294,
+  "counts": {
+    "ok": 271,
+    "redirect": 0,
+    "restricted": 19,
+    "missing": 0,
+    "tls": 0,
+    "error": 4
+  },
+  "rows": [
+    {
+      "url": "https://21st.dev/community/components",
+      "files": [
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://21st.dev/community/components",
+      "checkedAt": "2026-12-09T17:38:15.711Z"
+    },
+    {
+      "url": "https://activetheory.net/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://activetheory.net/",
+      "checkedAt": "2026-12-09T17:38:15.739Z"
+    },
+    {
+      "url": "https://ambientcg.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ambientcg.com/",
+      "checkedAt": "2026-12-09T17:38:15.739Z"
+    },
+    {
+      "url": "https://animata.design/",
+      "files": [
+        "library-expansion.ts",
+        "library-sources.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://animata.design/",
+      "checkedAt": "2026-12-09T17:38:15.740Z"
+    },
+    {
+      "url": "https://animejs.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://animejs.com/",
+      "checkedAt": "2026-12-09T17:38:15.740Z"
+    },
+    {
+      "url": "https://animejs.com/documentation/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://animejs.com/documentation/",
+      "checkedAt": "2026-12-09T17:38:15.741Z"
+    },
+    {
+      "url": "https://ant.design/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ant.design/",
+      "checkedAt": "2026-12-09T17:38:15.741Z"
+    },
+    {
+      "url": "https://arc.net/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://arc.net/",
+      "checkedAt": "2026-12-09T17:38:15.742Z"
+    },
+    {
+      "url": "https://ardour.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ardour.org/",
+      "checkedAt": "2026-12-09T17:38:15.742Z"
+    },
+    {
+      "url": "https://ariakit.com/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ariakit.com/",
+      "checkedAt": "2026-12-09T17:38:15.742Z"
+    },
+    {
+      "url": "https://aristidebenoist.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://aristidebenoist.com/",
+      "checkedAt": "2026-12-09T17:38:15.876Z"
+    },
+    {
+      "url": "https://base-ui.com/",
+      "files": [
+        "library-catalogue.ts",
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://base-ui.com/",
+      "checkedAt": "2026-12-09T17:38:15.915Z"
+    },
+    {
+      "url": "https://basement.studio/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://basement.studio/",
+      "checkedAt": "2026-12-09T17:38:15.916Z"
+    },
+    {
+      "url": "https://blocks.tremor.so/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://blocks.tremor.so/",
+      "checkedAt": "2026-12-09T17:38:15.928Z"
+    },
+    {
+      "url": "https://boscaceoil.net/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://boscaceoil.net/",
+      "checkedAt": "2026-12-09T17:38:15.962Z"
+    },
+    {
+      "url": "https://brittanychiang.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://brittanychiang.com/",
+      "checkedAt": "2026-12-09T17:38:15.999Z"
+    },
+    {
+      "url": "https://brm.io/matter-js/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://brm.io/matter-js/",
+      "checkedAt": "2026-12-09T17:38:16.002Z"
+    },
+    {
+      "url": "https://brm.io/matter-js/docs/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://brm.io/matter-js/docs/",
+      "checkedAt": "2026-12-09T17:38:16.017Z"
+    },
+    {
+      "url": "https://bruno-simon.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://bruno-simon.com/",
+      "checkedAt": "2026-12-09T17:38:16.059Z"
+    },
+    {
+      "url": "https://brutalistwebsites.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://brutalistwebsites.com/",
+      "checkedAt": "2026-12-09T17:38:16.135Z"
+    },
+    {
+      "url": "https://cavalry.scenegroup.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://cavalry.studio/pt_br/",
+      "checkedAt": "2026-12-09T17:38:16.156Z"
+    },
+    {
+      "url": "https://chakra-ui.com/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://chakra-ui.com/",
+      "checkedAt": "2026-12-09T17:38:16.156Z"
+    },
+    {
+      "url": "https://collectui.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://collectui.com/",
+      "checkedAt": "2026-12-09T17:38:16.186Z"
+    },
+    {
+      "url": "https://colorhunt.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://colorhunt.co/",
+      "checkedAt": "2026-12-09T17:38:16.245Z"
+    },
+    {
+      "url": "https://commons.wikimedia.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/Main_Page",
+      "checkedAt": "2026-12-09T17:38:16.257Z"
+    },
+    {
+      "url": "https://coolors.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://coolors.co/",
+      "checkedAt": "2026-12-09T17:38:16.293Z"
+    },
+    {
+      "url": "https://coss.com/ui",
+      "files": [
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://coss.com/ui",
+      "checkedAt": "2026-12-09T17:38:16.320Z"
+    },
+    {
+      "url": "https://daisyui.com/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://daisyui.com/",
+      "checkedAt": "2026-12-09T17:38:16.334Z"
+    },
+    {
+      "url": "https://doc.babylonjs.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://doc.babylonjs.com/",
+      "checkedAt": "2026-12-09T17:38:16.353Z"
+    },
+    {
+      "url": "https://docs.blender.org/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.blender.org/",
+      "checkedAt": "2026-12-09T17:38:16.441Z"
+    },
+    {
+      "url": "https://docs.lmms.io/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.lmms.io/user-manual",
+      "checkedAt": "2026-12-09T17:38:16.487Z"
+    },
+    {
+      "url": "https://docs.manim.community/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://docs.manim.community/en/stable/",
+      "checkedAt": "2026-12-09T17:38:16.497Z"
+    },
+    {
+      "url": "https://dribbble.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 202,
+      "finalUrl": "https://dribbble.com/",
+      "checkedAt": "2026-12-09T17:38:16.500Z"
+    },
+    {
+      "url": "https://emilkowal.ski/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://emilkowal.ski/",
+      "checkedAt": "2026-12-09T17:38:16.526Z"
+    },
+    {
+      "url": "https://family.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://family.co/",
+      "checkedAt": "2026-12-09T17:38:16.529Z"
+    },
+    {
+      "url": "https://ffmpeg.org/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ffmpeg.org/",
+      "checkedAt": "2026-12-09T17:38:16.538Z"
+    },
+    {
+      "url": "https://ffmpeg.org/documentation.html",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ffmpeg.org/documentation.html",
+      "checkedAt": "2026-12-09T17:38:16.584Z"
+    },
+    {
+      "url": "https://flowbite.com/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://flowbite.com/",
+      "checkedAt": "2026-12-09T17:38:16.598Z"
+    },
+    {
+      "url": "https://fontawesome.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://fontawesome.com/",
+      "checkedAt": "2026-12-09T17:38:16.604Z"
+    },
+    {
+      "url": "https://fonts.google.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://fonts.google.com/",
+      "checkedAt": "2026-12-09T17:38:16.719Z"
+    },
+    {
+      "url": "https://fonts.google.com/icons",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://fonts.google.com/icons",
+      "checkedAt": "2026-12-09T17:38:16.747Z"
+    },
+    {
+      "url": "https://fonts.google.com/knowledge",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://fonts.google.com/knowledge",
+      "checkedAt": "2026-12-09T17:38:16.765Z"
+    },
+    {
+      "url": "https://fontsource.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://fontsource.org/",
+      "checkedAt": "2026-12-09T17:38:16.841Z"
+    },
+    {
+      "url": "https://fontsource.org/docs",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://fontsource.org/docs/getting-started/introduction",
+      "checkedAt": "2026-12-09T17:38:16.842Z"
+    },
+    {
+      "url": "https://freepd.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://freepd.com/",
+      "checkedAt": "2026-12-09T17:38:16.859Z"
+    },
+    {
+      "url": "https://freesound.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://freesound.org/",
+      "checkedAt": "2026-12-09T17:38:16.912Z"
+    },
+    {
+      "url": "https://getbootstrap.com/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://getbootstrap.com/",
+      "checkedAt": "2026-12-09T17:38:16.960Z"
+    },
+    {
+      "url": "https://github.com/darkroomengineering/lenis",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/darkroomengineering/lenis",
+      "checkedAt": "2026-12-09T17:38:16.987Z"
+    },
+    {
+      "url": "https://github.com/MatrixChill",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/MatrixChill",
+      "checkedAt": "2026-12-09T17:38:17.086Z"
+    },
+    {
+      "url": "https://github.com/paper-design/shaders",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/paper-design/shaders",
+      "checkedAt": "2026-12-10T12:23:14.557Z"
+    },
+    {
+      "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+      "checkedAt": "2026-12-09T17:38:17.094Z"
+    },
+    {
+      "url": "https://github.com/pmndrs/cannon-es",
+      "files": [
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/pmndrs/cannon-es",
+      "checkedAt": "2026-12-09T17:38:17.123Z"
+    },
+    {
+      "url": "https://github.com/ruucm/shadergradient",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/ruucm/shadergradient",
+      "checkedAt": "2026-12-10T12:23:14.585Z"
+    },
+    {
+      "url": "https://godly.website/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://recent.design/?ref=godly",
+      "checkedAt": "2026-12-09T17:38:17.143Z"
+    },
+    {
+      "url": "https://gsap.com/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/",
+      "checkedAt": "2026-12-09T17:38:17.214Z"
+    },
+    {
+      "url": "https://gsap.com/docs/v3/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/docs/v3/",
+      "checkedAt": "2026-12-09T17:38:17.232Z"
+    },
+    {
+      "url": "https://gsap.com/docs/v3/Plugins/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/docs/v3/Plugins/",
+      "checkedAt": "2026-12-10T12:23:14.585Z"
+    },
+    {
+      "url": "https://gsap.com/docs/v3/Plugins/Draggable/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/docs/v3/Plugins/Draggable/",
+      "checkedAt": "2026-12-10T12:23:14.586Z"
+    },
+    {
+      "url": "https://gsap.com/docs/v3/Plugins/Flip/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/docs/v3/Plugins/Flip/",
+      "checkedAt": "2026-12-10T12:23:14.586Z"
+    },
+    {
+      "url": "https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/",
+      "checkedAt": "2026-12-10T12:23:14.587Z"
+    },
+    {
+      "url": "https://gsap.com/docs/v3/Plugins/Observer/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/docs/v3/Plugins/Observer/",
+      "checkedAt": "2026-12-10T12:23:15.281Z"
+    },
+    {
+      "url": "https://gsap.com/docs/v3/Plugins/ScrollSmoother/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://gsap.com/docs/v3/Plugins/ScrollSmoother/",
+      "checkedAt": "2026-12-10T12:23:15.331Z"
+    },
+    {
+      "url": "https://headlessui.com/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://headlessui.com/",
+      "checkedAt": "2026-12-09T17:38:17.237Z"
+    },
+    {
+      "url": "https://hellomonday.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://hellomonday.com/",
+      "checkedAt": "2026-12-09T17:38:17.247Z"
+    },
+    {
+      "url": "https://heroicons.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://heroicons.com/",
+      "checkedAt": "2026-12-09T17:38:17.309Z"
+    },
+    {
+      "url": "https://httpster.net/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://httpster.net/",
+      "checkedAt": "2026-12-09T17:38:17.465Z"
+    },
+    {
+      "url": "https://huemint.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://huemint.com/",
+      "checkedAt": "2026-12-09T17:38:17.550Z"
+    },
+    {
+      "url": "https://iconify.design/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://iconify.design/",
+      "checkedAt": "2026-12-09T17:38:17.653Z"
+    },
+    {
+      "url": "https://iconify.design/docs/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://iconify.design/docs/",
+      "checkedAt": "2026-12-09T17:38:17.680Z"
+    },
+    {
+      "url": "https://iconoir.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://iconoir.com/",
+      "checkedAt": "2026-12-09T17:38:17.681Z"
+    },
+    {
+      "url": "https://icons.getbootstrap.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://icons.getbootstrap.com/",
+      "checkedAt": "2026-12-09T17:38:17.712Z"
+    },
+    {
+      "url": "https://incompetech.com/music/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://incompetech.com/music/",
+      "checkedAt": "2026-12-09T17:38:17.745Z"
+    },
+    {
+      "url": "https://kdenlive.org/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://kdenlive.org/",
+      "checkedAt": "2026-12-09T17:38:17.801Z"
+    },
+    {
+      "url": "https://kenney.nl/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://kenney.nl/",
+      "checkedAt": "2026-12-09T17:38:17.825Z"
+    },
+    {
+      "url": "https://landing.love/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://landing.love/",
+      "checkedAt": "2026-12-09T17:38:17.853Z"
+    },
+    {
+      "url": "https://layers.to/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://layers.to/",
+      "checkedAt": "2026-12-09T17:38:17.877Z"
+    },
+    {
+      "url": "https://lenis.darkroom.engineering/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://lenis.dev/",
+      "checkedAt": "2026-12-09T17:38:17.972Z"
+    },
+    {
+      "url": "https://linear.app/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://linear.app/",
+      "checkedAt": "2026-12-09T17:38:17.976Z"
+    },
+    {
+      "url": "https://liquidglass.dev/",
+      "files": [
+        "library-expansion.ts",
+        "library-sources.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://liquidglass.dev/",
+      "checkedAt": "2026-12-09T17:38:17.977Z"
+    },
+    {
+      "url": "https://lmms.io/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://lmms.io/",
+      "checkedAt": "2026-12-09T17:38:17.977Z"
+    },
+    {
+      "url": "https://locomotive.ca/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://locomotive.ca/en",
+      "checkedAt": "2026-12-09T17:38:17.978Z"
+    },
+    {
+      "url": "https://lottiefiles.com/",
+      "files": [
+        "library-expansion.ts",
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://lottiefiles.com/",
+      "checkedAt": "2026-12-09T17:38:18.072Z"
+    },
+    {
+      "url": "https://lucide.dev/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://lucide.dev/",
+      "checkedAt": "2026-12-09T17:38:18.123Z"
+    },
+    {
+      "url": "https://lusion.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://lusion.co/",
+      "checkedAt": "2026-12-09T17:38:18.154Z"
+    },
+    {
+      "url": "https://magicui.design/",
+      "files": [
+        "library-expansion.ts",
+        "library-sources.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/",
+      "checkedAt": "2026-12-09T17:38:18.183Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/animated-beam",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/animated-beam",
+      "checkedAt": "2026-12-09T17:38:18.193Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/animated-list",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/animated-list",
+      "checkedAt": "2026-12-09T17:38:18.197Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/bento-grid",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/bento-grid",
+      "checkedAt": "2026-12-09T17:38:18.228Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/border-beam",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/border-beam",
+      "checkedAt": "2026-12-09T17:38:18.300Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/dock",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/dock",
+      "checkedAt": "2026-12-09T17:38:18.337Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/globe",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/globe",
+      "checkedAt": "2026-12-09T17:38:18.377Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/marquee",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/marquee",
+      "checkedAt": "2026-12-09T17:38:18.404Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/meteors",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/meteors",
+      "checkedAt": "2026-12-09T17:38:18.406Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/number-ticker",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/number-ticker",
+      "checkedAt": "2026-12-09T17:38:18.417Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/orbiting-circles",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/orbiting-circles",
+      "checkedAt": "2026-12-09T17:38:18.440Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/particles",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/particles",
+      "checkedAt": "2026-12-09T17:38:18.476Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/retro-grid",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/retro-grid",
+      "checkedAt": "2026-12-09T17:38:18.495Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/shine-border",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/shine-border",
+      "checkedAt": "2026-12-09T17:38:18.506Z"
+    },
+    {
+      "url": "https://magicui.design/docs/components/terminal",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://magicui.design/docs/components/terminal",
+      "checkedAt": "2026-12-09T17:38:18.525Z"
+    },
+    {
+      "url": "https://mantine.dev/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://mantine.dev/",
+      "checkedAt": "2026-12-09T17:38:18.542Z"
+    },
+    {
+      "url": "https://mercury.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://mercury.com/",
+      "checkedAt": "2026-12-09T17:38:18.561Z"
+    },
+    {
+      "url": "https://minimal.gallery/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://minimal.gallery/",
+      "checkedAt": "2026-12-09T17:38:18.626Z"
+    },
+    {
+      "url": "https://minimalissimo.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://minimalissimo.com/",
+      "checkedAt": "2026-12-09T17:38:18.629Z"
+    },
+    {
+      "url": "https://mixkit.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://mixkit.co/",
+      "checkedAt": "2026-12-09T17:38:18.636Z"
+    },
+    {
+      "url": "https://mobbin.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://mobbin.com/",
+      "checkedAt": "2026-12-09T17:38:18.661Z"
+    },
+    {
+      "url": "https://motion-primitives.com/",
+      "files": [
+        "library-creative-038.ts",
+        "library-expansion.ts",
+        "library-sources.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion-primitives.com/",
+      "checkedAt": "2026-12-09T17:38:18.675Z"
+    },
+    {
+      "url": "https://motion.dev/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion.dev/",
+      "checkedAt": "2026-12-09T17:38:18.679Z"
+    },
+    {
+      "url": "https://motion.dev/docs",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion.dev/docs",
+      "checkedAt": "2026-12-09T17:38:18.731Z"
+    },
+    {
+      "url": "https://motion.dev/docs/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion.dev/docs/",
+      "checkedAt": "2026-12-10T12:23:15.351Z"
+    },
+    {
+      "url": "https://motion.dev/docs/react-animate-presence",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion.dev/docs/react-animate-presence",
+      "checkedAt": "2026-12-10T12:23:15.352Z"
+    },
+    {
+      "url": "https://motion.dev/docs/react-gestures",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion.dev/docs/react-gestures",
+      "checkedAt": "2026-12-10T12:23:15.375Z"
+    },
+    {
+      "url": "https://motion.dev/docs/react-layout-animations",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion.dev/docs/react-layout-animations",
+      "checkedAt": "2026-12-10T12:23:15.407Z"
+    },
+    {
+      "url": "https://motion.dev/docs/react-scroll-animations",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motion.dev/docs/react-scroll-animations",
+      "checkedAt": "2026-12-10T12:23:15.587Z"
+    },
+    {
+      "url": "https://motioncanvas.io/",
+      "files": [
+        "library-expansion.ts",
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motioncanvas.io/",
+      "checkedAt": "2026-12-09T17:38:18.737Z"
+    },
+    {
+      "url": "https://motioncanvas.io/docs/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://motioncanvas.io/docs/",
+      "checkedAt": "2026-12-09T17:38:18.777Z"
+    },
+    {
+      "url": "https://muz.li/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://muz.li/",
+      "checkedAt": "2026-12-09T17:38:18.821Z"
+    },
+    {
+      "url": "https://mycolor.space/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://mycolor.space/",
+      "checkedAt": "2026-12-09T17:38:18.848Z"
+    },
+    {
+      "url": "https://natrongithub.github.io/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://natrongithub.github.io/",
+      "checkedAt": "2026-12-09T17:38:18.875Z"
+    },
+    {
+      "url": "https://nothing.tech/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://nothing.tech/",
+      "checkedAt": "2026-12-09T17:38:18.909Z"
+    },
+    {
+      "url": "https://obsproject.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://obsproject.com/",
+      "checkedAt": "2026-12-09T17:38:18.940Z"
+    },
+    {
+      "url": "https://obsproject.com/kb",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://obsproject.com/kb",
+      "checkedAt": "2026-12-09T17:38:18.948Z"
+    },
+    {
+      "url": "https://obys.agency/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://obys.agency/",
+      "checkedAt": "2026-12-09T17:38:19.009Z"
+    },
+    {
+      "url": "https://oframe.github.io/ogl/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://oframe.github.io/ogl/",
+      "checkedAt": "2026-12-09T17:38:19.015Z"
+    },
+    {
+      "url": "https://onepagelove.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://onepagelove.com/",
+      "checkedAt": "2026-12-09T17:38:19.087Z"
+    },
+    {
+      "url": "https://openai.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://openai.com/",
+      "checkedAt": "2026-12-09T17:38:19.096Z"
+    },
+    {
+      "url": "https://opengameart.org/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://opengameart.org/",
+      "checkedAt": "2026-12-09T17:38:19.108Z"
+    },
+    {
+      "url": "https://opentoonz.github.io/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://opentoonz.github.io/",
+      "checkedAt": "2026-12-09T17:38:19.110Z"
+    },
+    {
+      "url": "https://p5js.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://p5js.org/",
+      "checkedAt": "2026-12-09T17:38:19.155Z"
+    },
+    {
+      "url": "https://p5js.org/reference/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://p5js.org/reference/",
+      "checkedAt": "2026-12-09T17:38:19.187Z"
+    },
+    {
+      "url": "https://paco.me/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://paco.me/",
+      "checkedAt": "2026-12-09T17:38:19.206Z"
+    },
+    {
+      "url": "https://pageflows.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://pageflows.com/",
+      "checkedAt": "2026-12-09T17:38:19.258Z"
+    },
+    {
+      "url": "https://papershaders.com/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "error",
+      "errorCode": "ENOTFOUND",
+      "checkedAt": "2026-12-10T12:23:15.642Z"
+    },
+    {
+      "url": "https://particles.js.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://particles.js.org/",
+      "checkedAt": "2026-12-09T17:38:19.292Z"
+    },
+    {
+      "url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+      "checkedAt": "2026-12-09T17:38:19.317Z"
+    },
+    {
+      "url": "https://phosphoricons.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://phosphoricons.com/",
+      "checkedAt": "2026-12-09T17:38:19.360Z"
+    },
+    {
+      "url": "https://pixabay.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://pixabay.com/",
+      "checkedAt": "2026-12-09T17:38:19.391Z"
+    },
+    {
+      "url": "https://pixijs.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://pixijs.com/",
+      "checkedAt": "2026-12-09T17:38:19.417Z"
+    },
+    {
+      "url": "https://pixijs.com/8.x/guides",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://pixijs.com/8.x/guides/",
+      "checkedAt": "2026-12-09T17:38:19.421Z"
+    },
+    {
+      "url": "https://playvalorant.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://playvalorant.com/pt-br/",
+      "checkedAt": "2026-12-09T17:38:19.435Z"
+    },
+    {
+      "url": "https://poly.pizza/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://poly.pizza/",
+      "checkedAt": "2026-12-09T17:38:19.442Z"
+    },
+    {
+      "url": "https://polyhaven.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://polyhaven.com/",
+      "checkedAt": "2026-12-09T17:38:19.572Z"
+    },
+    {
+      "url": "https://polyhaven.com/models",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://polyhaven.com/models",
+      "checkedAt": "2026-12-09T17:38:19.596Z"
+    },
+    {
+      "url": "https://preline.co/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://preline.co/",
+      "checkedAt": "2026-12-09T17:38:19.681Z"
+    },
+    {
+      "url": "https://pttrns.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.pttrns.com/",
+      "checkedAt": "2026-12-09T17:38:19.702Z"
+    },
+    {
+      "url": "https://pudding.cool/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://pudding.cool/",
+      "checkedAt": "2026-12-09T17:38:19.722Z"
+    },
+    {
+      "url": "https://quaternius.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://quaternius.com/",
+      "checkedAt": "2026-12-09T17:38:19.744Z"
+    },
+    {
+      "url": "https://ramp.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ramp.com/",
+      "checkedAt": "2026-12-09T17:38:19.795Z"
+    },
+    {
+      "url": "https://rapier.rs/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rapier.rs/",
+      "checkedAt": "2026-12-09T17:38:19.806Z"
+    },
+    {
+      "url": "https://rapier.rs/docs/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rapier.rs/docs/",
+      "checkedAt": "2026-12-09T17:38:19.839Z"
+    },
+    {
+      "url": "https://rareui.com/",
+      "files": [
+        "library-expansion.ts",
+        "library-sources.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 429,
+      "finalUrl": "https://rareui.com/",
+      "checkedAt": "2026-12-09T17:38:19.840Z"
+    },
+    {
+      "url": "https://rauno.me/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rauno.me/",
+      "checkedAt": "2026-12-09T17:38:19.847Z"
+    },
+    {
+      "url": "https://react-spectrum.adobe.com/react-aria/ComboBox.html",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://react-aria.adobe.com/ComboBox",
+      "checkedAt": "2026-12-09T17:38:19.942Z"
+    },
+    {
+      "url": "https://react-spectrum.adobe.com/react-aria/Dialog.html",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://react-aria.adobe.com/Modal",
+      "checkedAt": "2026-12-09T17:38:19.964Z"
+    },
+    {
+      "url": "https://react-spectrum.adobe.com/react-aria/Menu.html",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://react-aria.adobe.com/Menu",
+      "checkedAt": "2026-12-09T17:38:20.006Z"
+    },
+    {
+      "url": "https://react-spectrum.adobe.com/react-aria/Table.html",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://react-aria.adobe.com/Table",
+      "checkedAt": "2026-12-09T17:38:20.036Z"
+    },
+    {
+      "url": "https://reactbits.dev/backgrounds/aurora",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://reactbits.dev/backgrounds/aurora",
+      "checkedAt": "2026-12-09T17:38:20.082Z"
+    },
+    {
+      "url": "https://reactbits.dev/components/spotlight-card",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://reactbits.dev/components/spotlight-card",
+      "checkedAt": "2026-12-09T17:38:20.110Z"
+    },
+    {
+      "url": "https://reactbits.dev/text-animations/split-text",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://reactbits.dev/text-animations/split-text",
+      "checkedAt": "2026-12-09T17:38:20.136Z"
+    },
+    {
+      "url": "https://refero.design/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://refero.design/",
+      "checkedAt": "2026-12-09T17:38:20.141Z"
+    },
+    {
+      "url": "https://remixicon.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://remixicon.com/",
+      "checkedAt": "2026-12-09T17:38:20.170Z"
+    },
+    {
+      "url": "https://resn.co.nz/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://resn.co.nz/",
+      "checkedAt": "2026-12-09T17:38:20.194Z"
+    },
+    {
+      "url": "https://rive.app/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-creative-038.ts",
+        "library-expansion.ts",
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rive.app/",
+      "checkedAt": "2026-12-09T17:38:20.234Z"
+    },
+    {
+      "url": "https://rive.app/docs/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-creative-038.ts",
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rive.app/docs/getting-started/introduction",
+      "checkedAt": "2026-12-09T17:38:20.235Z"
+    },
+    {
+      "url": "https://rive.app/docs/editor/data-binding/overview",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rive.app/docs/editor/data-binding/overview",
+      "checkedAt": "2026-12-10T12:23:15.664Z"
+    },
+    {
+      "url": "https://rive.app/docs/editor/state-machine/state-machine",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rive.app/docs/editor/state-machine/state-machine",
+      "checkedAt": "2026-12-10T12:23:15.703Z"
+    },
+    {
+      "url": "https://rive.app/docs/runtimes/getting-started",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://rive.app/docs/runtimes/getting-started",
+      "checkedAt": "2026-12-10T12:23:15.730Z"
+    },
+    {
+      "url": "https://saaslandingpage.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://saaslandingpage.com/",
+      "checkedAt": "2026-12-09T17:38:20.247Z"
+    },
+    {
+      "url": "https://savee.it/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://savee.com/",
+      "checkedAt": "2026-12-09T17:38:20.250Z"
+    },
+    {
+      "url": "https://sfxr.me/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://sfxr.me/",
+      "checkedAt": "2026-12-09T17:38:20.290Z"
+    },
+    {
+      "url": "https://shaders.paper.design/",
+      "files": [
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://shaders.paper.design/",
+      "checkedAt": "2026-12-09T17:38:20.291Z"
+    },
+    {
+      "url": "https://shotcut.org/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://shotcut.org/",
+      "checkedAt": "2026-12-09T17:38:20.330Z"
+    },
+    {
+      "url": "https://shots.so/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://shots.so/",
+      "checkedAt": "2026-12-09T17:38:20.414Z"
+    },
+    {
+      "url": "https://simpleicons.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://simpleicons.org/",
+      "checkedAt": "2026-12-09T17:38:20.437Z"
+    },
+    {
+      "url": "https://sketchfab.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://sketchfab.com/",
+      "checkedAt": "2026-12-09T17:38:20.441Z"
+    },
+    {
+      "url": "https://sonic-pi.net/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://sonic-pi.net/",
+      "checkedAt": "2026-12-09T17:38:20.472Z"
+    },
+    {
+      "url": "https://spline.design/",
+      "files": [
+        "library-expansion.ts",
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://spline.design/pt-pt",
+      "checkedAt": "2026-12-09T17:38:20.476Z"
+    },
+    {
+      "url": "https://storyset.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "error",
+      "httpStatus": 522,
+      "finalUrl": "https://storyset.com/",
+      "checkedAt": "2026-12-09T17:38:20.484Z"
+    },
+    {
+      "url": "https://stripe.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://stripe.com/pt-pt",
+      "checkedAt": "2026-12-09T17:38:20.489Z"
+    },
+    {
+      "url": "https://studiofreight.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://studiofreight.com/",
+      "checkedAt": "2026-12-09T17:38:20.600Z"
+    },
+    {
+      "url": "https://superhuman.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://superhuman.com/",
+      "checkedAt": "2026-12-09T17:38:20.621Z"
+    },
+    {
+      "url": "https://support.audacityteam.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://support.audacityteam.org/",
+      "checkedAt": "2026-12-09T17:38:20.708Z"
+    },
+    {
+      "url": "https://tabler.io/icons",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tabler.io/icons",
+      "checkedAt": "2026-12-09T17:38:20.787Z"
+    },
+    {
+      "url": "https://tailwindcss.com/plus",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tailwindcss.com/plus/login",
+      "checkedAt": "2026-12-09T17:38:20.804Z"
+    },
+    {
+      "url": "https://tailwindcss.com/plus/ui-blocks/application-ui",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tailwindcss.com/plus/login",
+      "checkedAt": "2026-12-09T17:38:20.852Z"
+    },
+    {
+      "url": "https://tailwindcss.com/plus/ui-blocks/ecommerce",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tailwindcss.com/plus/login",
+      "checkedAt": "2026-12-09T17:38:20.876Z"
+    },
+    {
+      "url": "https://tailwindcss.com/plus/ui-blocks/marketing",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tailwindcss.com/plus/login",
+      "checkedAt": "2026-12-09T17:38:20.886Z"
+    },
+    {
+      "url": "https://tailwindcss.com/plus/ui-blocks/marketing/sections/headers",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tailwindcss.com/plus/login",
+      "checkedAt": "2026-12-09T17:38:20.928Z"
+    },
+    {
+      "url": "https://tailwindcss.com/plus/ui-blocks/marketing/sections/heroes",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tailwindcss.com/plus/login",
+      "checkedAt": "2026-12-09T17:38:20.956Z"
+    },
+    {
+      "url": "https://tailwindcss.com/plus/ui-blocks/marketing/sections/pricing",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tailwindcss.com/plus/login",
+      "checkedAt": "2026-12-09T17:38:21.149Z"
+    },
+    {
+      "url": "https://teenage.engineering/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://teenage.engineering/",
+      "checkedAt": "2026-12-09T17:38:21.257Z"
+    },
+    {
+      "url": "https://thefwa.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://thefwa.com/",
+      "checkedAt": "2026-12-09T17:38:21.329Z"
+    },
+    {
+      "url": "https://threejs.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/",
+      "checkedAt": "2026-12-09T17:38:21.341Z"
+    },
+    {
+      "url": "https://threejs.org/docs/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/docs/",
+      "checkedAt": "2026-12-09T17:38:21.368Z"
+    },
+    {
+      "url": "https://threejs.org/examples/",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:15.968Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:15.996Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#${row.slug}",
+      "files": [
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-09T17:38:21.379Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#webgl_gpgpu_birds",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:16.001Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#webgl_gpgpu_water",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:16.022Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#webgl_postprocessing_godrays",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:16.203Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#webgl_postprocessing_ssr",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:16.395Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#webgl_refraction",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:16.404Z"
+    },
+    {
+      "url": "https://threejs.org/examples/#webgl_shadow_contact",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://threejs.org/examples/",
+      "checkedAt": "2026-12-10T12:23:16.409Z"
+    },
+    {
+      "url": "https://tremor.so/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.tremor.so/",
+      "checkedAt": "2026-12-09T17:38:21.397Z"
+    },
+    {
+      "url": "https://tympanus.net/codrops/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://tympanus.net/codrops/",
+      "checkedAt": "2026-12-09T17:38:21.397Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/",
+      "files": [
+        "library-creative-038.ts",
+        "library-expansion.ts",
+        "library-sources.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/",
+      "checkedAt": "2026-12-09T17:38:21.422Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/3d-card-effect",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/3d-card-effect",
+      "checkedAt": "2026-12-09T17:38:21.423Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/aurora-background",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/aurora-background",
+      "checkedAt": "2026-12-09T17:38:21.581Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/background-beams",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/background-beams",
+      "checkedAt": "2026-12-09T17:38:21.784Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/card-hover-effect",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/card-hover-effect",
+      "checkedAt": "2026-12-09T17:38:21.790Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/floating-navbar",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/floating-navbar",
+      "checkedAt": "2026-12-09T17:38:21.790Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/lamp-effect",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/lamp-effect",
+      "checkedAt": "2026-12-09T17:38:21.888Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/meteors",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/meteors",
+      "checkedAt": "2026-12-09T17:38:21.889Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/spotlight",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/spotlight",
+      "checkedAt": "2026-12-09T17:38:21.911Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/text-generate-effect",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/text-generate-effect",
+      "checkedAt": "2026-12-09T17:38:21.923Z"
+    },
+    {
+      "url": "https://ui.aceternity.com/components/tracing-beam",
+      "files": [
+        "library-expansion-028.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.aceternity.com/components/tracing-beam",
+      "checkedAt": "2026-12-09T17:38:21.928Z"
+    },
+    {
+      "url": "https://ui.nuxt.com/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.nuxt.com/",
+      "checkedAt": "2026-12-09T17:38:21.991Z"
+    },
+    {
+      "url": "https://ui.shadcn.com/",
+      "files": [
+        "library-catalogue.ts",
+        "library-expansion.ts",
+        "library-sources.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://ui.shadcn.com/",
+      "checkedAt": "2026-12-09T17:38:22.017Z"
+    },
+    {
+      "url": "https://uigradients.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://uigradients.com/",
+      "checkedAt": "2026-12-09T17:38:22.037Z"
+    },
+    {
+      "url": "https://uiverse.io/buttons",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://uiverse.io/buttons",
+      "checkedAt": "2026-12-09T17:38:22.043Z"
+    },
+    {
+      "url": "https://uiverse.io/cards",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://uiverse.io/cards",
+      "checkedAt": "2026-12-09T17:38:22.054Z"
+    },
+    {
+      "url": "https://uiverse.io/checkboxes",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://uiverse.io/checkboxes",
+      "checkedAt": "2026-12-09T17:38:22.062Z"
+    },
+    {
+      "url": "https://uiverse.io/inputs",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://uiverse.io/inputs",
+      "checkedAt": "2026-12-09T17:38:22.088Z"
+    },
+    {
+      "url": "https://uiverse.io/loaders",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://uiverse.io/loaders",
+      "checkedAt": "2026-12-09T17:38:22.133Z"
+    },
+    {
+      "url": "https://uiverse.io/tooltips",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://uiverse.io/tooltips",
+      "checkedAt": "2026-12-09T17:38:22.168Z"
+    },
+    {
+      "url": "https://undraw.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://undraw.co/",
+      "checkedAt": "2026-12-09T17:38:22.172Z"
+    },
+    {
+      "url": "https://unseen.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://unseen.co/",
+      "checkedAt": "2026-12-09T17:38:22.175Z"
+    },
+    {
+      "url": "https://unsplash.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 401,
+      "finalUrl": "https://unsplash.com/.within.website?redir=%2F",
+      "checkedAt": "2026-12-09T17:38:22.204Z"
+    },
+    {
+      "url": "https://vercel.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://vercel.com/",
+      "checkedAt": "2026-12-09T17:38:22.230Z"
+    },
+    {
+      "url": "https://www.adobe.com/products/aftereffects.html",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.adobe.com/products/aftereffects.html",
+      "checkedAt": "2026-12-09T17:38:22.231Z"
+    },
+    {
+      "url": "https://www.airbnb.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.airbnb.com/",
+      "checkedAt": "2026-12-09T17:38:22.231Z"
+    },
+    {
+      "url": "https://www.apple.com/apple-vision-pro/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.apple.com/apple-vision-pro/",
+      "checkedAt": "2026-12-09T17:38:22.292Z"
+    },
+    {
+      "url": "https://www.are.na/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.are.na/",
+      "checkedAt": "2026-12-09T17:38:22.298Z"
+    },
+    {
+      "url": "https://www.audacityteam.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.audacityteam.org/",
+      "checkedAt": "2026-12-09T17:38:22.371Z"
+    },
+    {
+      "url": "https://www.awwwards.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.awwwards.com/",
+      "checkedAt": "2026-12-09T17:38:22.378Z"
+    },
+    {
+      "url": "https://www.babylonjs.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.babylonjs.com/",
+      "checkedAt": "2026-12-09T17:38:22.403Z"
+    },
+    {
+      "url": "https://www.behance.net/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.behance.net/",
+      "checkedAt": "2026-12-09T17:38:22.428Z"
+    },
+    {
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "checkedAt": "2026-12-09T17:38:22.433Z"
+    },
+    {
+      "url": "https://www.blender.org/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.blender.org/",
+      "checkedAt": "2026-12-09T17:38:22.468Z"
+    },
+    {
+      "url": "https://www.blenderkit.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.blendkit.com/",
+      "checkedAt": "2026-12-09T17:38:22.523Z"
+    },
+    {
+      "url": "https://www.cgtrader.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.cgtrader.com/",
+      "checkedAt": "2026-12-09T17:38:22.523Z"
+    },
+    {
+      "url": "https://www.cosmos.so/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.cosmos.so/",
+      "checkedAt": "2026-12-09T17:38:22.577Z"
+    },
+    {
+      "url": "https://www.cssdesignawards.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "error",
+      "httpStatus": 502,
+      "finalUrl": "https://www.cssdesignawards.com/",
+      "checkedAt": "2026-12-09T17:38:22.580Z"
+    },
+    {
+      "url": "https://www.csswinner.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.csswinner.com/",
+      "checkedAt": "2026-12-09T17:38:22.586Z"
+    },
+    {
+      "url": "https://www.curated.design/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://curated.design/",
+      "checkedAt": "2026-12-09T17:38:22.593Z"
+    },
+    {
+      "url": "https://www.curtainsjs.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.curtainsjs.com/",
+      "checkedAt": "2026-12-09T17:38:22.630Z"
+    },
+    {
+      "url": "https://www.curtainsjs.com/documentation.html",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.curtainsjs.com/documentation.html",
+      "checkedAt": "2026-12-09T17:38:22.641Z"
+    },
+    {
+      "url": "https://www.cyberpunk.net/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.cyberpunk.net/pt/pt-br/",
+      "checkedAt": "2026-12-09T17:38:22.750Z"
+    },
+    {
+      "url": "https://www.darkmodedesign.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.darkmodedesign.com/",
+      "checkedAt": "2026-12-09T17:38:22.851Z"
+    },
+    {
+      "url": "https://www.designspiration.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.designspiration.com/",
+      "checkedAt": "2026-12-09T17:38:22.852Z"
+    },
+    {
+      "url": "https://www.duolingo.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.duolingo.com/",
+      "checkedAt": "2026-12-09T17:38:22.856Z"
+    },
+    {
+      "url": "https://www.figma.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.figma.com/",
+      "checkedAt": "2026-12-09T17:38:22.923Z"
+    },
+    {
+      "url": "https://www.figma.com/community",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 202,
+      "finalUrl": "https://www.figma.com/community",
+      "checkedAt": "2026-12-09T17:38:22.975Z"
+    },
+    {
+      "url": "https://www.fontshare.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.fontshare.com/",
+      "checkedAt": "2026-12-09T17:38:23.043Z"
+    },
+    {
+      "url": "https://www.footer.design/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.footer.design/",
+      "checkedAt": "2026-12-09T17:38:23.047Z"
+    },
+    {
+      "url": "https://www.framer.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.framer.com/",
+      "checkedAt": "2026-12-09T17:38:23.103Z"
+    },
+    {
+      "url": "https://www.happyhues.co/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.happyhues.co/",
+      "checkedAt": "2026-12-09T17:38:23.117Z"
+    },
+    {
+      "url": "https://www.hover.dev/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.hover.dev/",
+      "checkedAt": "2026-12-09T17:38:23.152Z"
+    },
+    {
+      "url": "https://www.hover.dev/components",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.hover.dev/components",
+      "checkedAt": "2026-12-09T17:38:23.160Z"
+    },
+    {
+      "url": "https://www.hyperui.dev/",
+      "files": [
+        "library-catalogue.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.hyperui.dev/",
+      "checkedAt": "2026-12-09T17:38:23.223Z"
+    },
+    {
+      "url": "https://www.joshwcomeau.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.joshwcomeau.com/",
+      "checkedAt": "2026-12-09T17:38:23.275Z"
+    },
+    {
+      "url": "https://www.land-book.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.land-book.com/",
+      "checkedAt": "2026-12-09T17:38:23.281Z"
+    },
+    {
+      "url": "https://www.landingfolio.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.landingfolio.com/",
+      "checkedAt": "2026-12-09T17:38:23.282Z"
+    },
+    {
+      "url": "https://www.lapa.ninja/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.lapa.ninja/",
+      "checkedAt": "2026-12-09T17:38:23.322Z"
+    },
+    {
+      "url": "https://www.manim.community/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.manim.community/",
+      "checkedAt": "2026-12-09T17:38:23.385Z"
+    },
+    {
+      "url": "https://www.materialmaker.org/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.materialmaker.org/",
+      "checkedAt": "2026-12-09T17:38:23.386Z"
+    },
+    {
+      "url": "https://www.mixamo.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.mixamo.com/",
+      "checkedAt": "2026-12-09T17:38:23.388Z"
+    },
+    {
+      "url": "https://www.notion.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.notion.com/",
+      "checkedAt": "2026-12-09T17:38:23.411Z"
+    },
+    {
+      "url": "https://www.nvidia.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.nvidia.com/en-eu/",
+      "checkedAt": "2026-12-09T17:38:23.418Z"
+    },
+    {
+      "url": "https://www.opendoodles.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.opendoodles.com/",
+      "checkedAt": "2026-12-09T17:38:23.459Z"
+    },
+    {
+      "url": "https://www.pexels.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.pexels.com/",
+      "checkedAt": "2026-12-09T17:38:23.468Z"
+    },
+    {
+      "url": "https://www.piskelapp.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.piskelapp.com/",
+      "checkedAt": "2026-12-09T17:38:23.476Z"
+    },
+    {
+      "url": "https://www.radix-ui.com/primitives",
+      "files": [
+        "library-catalogue.ts",
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.radix-ui.com/primitives",
+      "checkedAt": "2026-12-09T17:38:23.487Z"
+    },
+    {
+      "url": "https://www.raycast.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.raycast.com/",
+      "checkedAt": "2026-12-09T17:38:23.570Z"
+    },
+    {
+      "url": "https://www.realtimecolors.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.realtimecolors.com/",
+      "checkedAt": "2026-12-09T17:38:23.579Z"
+    },
+    {
+      "url": "https://www.remotion.dev/",
+      "files": [
+        "library-expansion.ts",
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.remotion.dev/",
+      "checkedAt": "2026-12-09T17:38:23.596Z"
+    },
+    {
+      "url": "https://www.remotion.dev/docs/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.remotion.dev/docs/",
+      "checkedAt": "2026-12-09T17:38:23.616Z"
+    },
+    {
+      "url": "https://www.remotion.dev/docs/player/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.remotion.dev/docs/player/",
+      "checkedAt": "2026-12-09T17:38:23.631Z"
+    },
+    {
+      "url": "https://www.revolut.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.revolut.com/",
+      "checkedAt": "2026-12-09T17:38:23.676Z"
+    },
+    {
+      "url": "https://www.screely.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.screely.com/",
+      "checkedAt": "2026-12-09T17:38:23.744Z"
+    },
+    {
+      "url": "https://www.shadergradient.co/",
+      "files": [
+        "library-creative-038.ts",
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://shadergradient.co/",
+      "checkedAt": "2026-12-09T17:38:23.765Z"
+    },
+    {
+      "url": "https://www.shadergradient.co/customize",
+      "files": [
+        "library-creative-038.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://shadergradient.co/customize",
+      "checkedAt": "2026-12-10T12:23:16.410Z"
+    },
+    {
+      "url": "https://www.shadertoy.com/",
+      "files": [
+        "library-expansion.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.shadertoy.com/",
+      "checkedAt": "2026-12-09T17:38:23.792Z"
+    },
+    {
+      "url": "https://www.shopify.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.shopify.com/",
+      "checkedAt": "2026-12-09T17:38:23.807Z"
+    },
+    {
+      "url": "https://www.si.edu/openaccess",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 403,
+      "finalUrl": "https://www.si.edu/openaccess",
+      "checkedAt": "2026-12-09T17:38:23.826Z"
+    },
+    {
+      "url": "https://www.siteinspire.com/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "restricted",
+      "httpStatus": 429,
+      "finalUrl": "https://www.siteinspire.com/",
+      "checkedAt": "2026-12-09T17:38:23.832Z"
+    },
+    {
+      "url": "https://www.spacex.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.spacex.com/index.html",
+      "checkedAt": "2026-12-09T17:38:23.906Z"
+    },
+    {
+      "url": "https://www.spotify.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://open.spotify.com/intl-pt/",
+      "checkedAt": "2026-12-09T17:38:23.940Z"
+    },
+    {
+      "url": "https://www.synfig.org/",
+      "files": [
+        "library.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.synfig.org/",
+      "checkedAt": "2026-12-09T17:38:23.954Z"
+    },
+    {
+      "url": "https://www.theatrejs.com/",
+      "files": [
+        "library-catalogue-media.ts",
+        "library-expansion.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.theatrejs.com/",
+      "checkedAt": "2026-12-09T17:38:23.957Z"
+    },
+    {
+      "url": "https://www.theatrejs.com/docs",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.theatrejs.com/docs/latest",
+      "checkedAt": "2026-12-09T17:38:23.969Z"
+    },
+    {
+      "url": "https://www.transparenttextures.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.transparenttextures.com/",
+      "checkedAt": "2026-12-09T17:38:24.051Z"
+    },
+    {
+      "url": "https://www.vantajs.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://www.vantajs.com/",
+      "checkedAt": "2026-12-09T17:38:24.162Z"
+    },
+    {
+      "url": "https://www.wixplayground.com/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "error",
+      "errorCode": "ECONNRESET",
+      "checkedAt": "2026-12-09T17:38:24.181Z"
+    },
+    {
+      "url": "https://yeun.github.io/open-color/",
+      "files": [
+        "library-catalogue-media.ts"
+      ],
+      "status": "ok",
+      "httpStatus": 200,
+      "finalUrl": "https://yeun.github.io/open-color/",
+      "checkedAt": "2026-12-09T17:38:24.201Z"
+    }
+  ]
+}

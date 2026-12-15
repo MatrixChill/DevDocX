@@ -1,0 +1,300 @@
+# DevDocX
+
+![DevDocX — open-source platform to discover, learn and create software](docs/readme/banner.png)
+
+**Open-source platform to discover, learn and create software.**
+
+[Português](README.md) · [English](README.en.md)
+
+**Version 0.69.0** · **Code licence:** MIT · **Languages:** Portuguese (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
+
+> **Website:** the production address will be published here after the final validation of the Vercel deployment.
+
+---
+
+### CodeNexus
+
+DevDocX was born from the motivation provided by the CodeNexus community and its development competition. The project was created with the goal of helping programmers, from beginners to professionals, discover tools, learn, experiment and turn ideas into real projects.
+
+Community: https://discord.gg/ePtEsMMUd
+
+> DevDocX is an independent open-source project. CodeNexus is the motivation and the community of origin; there is no official partnership, sponsorship or endorsement.
+
+---
+
+## What is DevDocX
+
+DevDocX brings together in one place what a developer usually searches for across dozens of tabs: a verified catalogue of tools, a universal library of visual experiences, creative studios, interactive labs, guided trails, prompts and a local workspace.
+
+The goal is simple: **discover → experiment → learn → build**. Every record declares its source, price, licence and link verification state. What was not confirmed is shown as unconfirmed. There are no invented rankings, accounts, telemetry or advertising.
+
+The app works without an API key. Generative AI is optional and disabled by default in this public edition (`AI_DISABLED=1`); deterministic catalogue search keeps working.
+
+## Main features
+
+| Area | What it does | Catalogue numbers |
+| --- | --- | ---: |
+| **Universal catalogue** | 1,131 unique resources (1,149 curated rows, 18 duplicate URLs dropped), each with its own page, stable URL, price, licence, platforms and verification state | 1,131 resources · 647 open source · 942 free to use |
+| **Global search and exploration** | PT/EN intent search, synonyms, filters by category, price, licence, platform and comparison | `Ctrl/⌘ K` command palette |
+| **Universal library** | Components, effects, video, inspiration and 3D assets with source, licence and preview mode | 736 entries: 466 components, 77 effects, 30 video, 96 inspiration, 67 3D |
+| **Effect Atlas** | 45 effects with live self-hosted demos, real parameters, families, cost and reduced-motion fallback | 45 effects |
+| **Creative Mixer** | Deterministic visual composition with scene, palette, material, typography and motion; standalone HTML export with the chosen values | 8 palettes · 18 materials · 13 textures · 12 type families · 24 motion presets |
+| **Creative Boards** | Turns saved collections into a project plan with note, tags, full prompt, specification and JSON/CSS/tokens/Markdown export | Works with Saved, Design and Workspace |
+| **AI assistant** | Answers from real catalogue resources; without a provider it uses deterministic local search and says so clearly | Optional, server-only |
+| **Interactive labs** | Security labs, design studios, effect playground and experiences with fictional data and no local software execution | 13 security labs · 20 advanced demos |
+| **Security** | Hub with areas, classified resources, trails, labs, defensive prompts and research cases without a download index | 20 areas · 79 resources · 13 labs · 14 prompts · 4 cases |
+| **Project architect — Build My Vision** | Turns an idea into a verifiable plan with real catalogue sources, steps, acceptance criteria and a path to Workspace | Deterministic, no model calls |
+| **Workspace** | Projects, tools, notes, tasks and local JSON/Markdown export and import | Stored in the browser only |
+| **Systems and compatibility** | Declared view of operating systems, browser platforms and runtime environments, without confusing compatibility with testing | 8 declared targets |
+| **Other catalogues** | Skills, MCPs, prompts, APIs, SDKs, services, communities, ideas, packages, repositories, documentation, feed, challenges and career | 289 skills · 47 MCPs · 103 prompts · 105 APIs · 73 SDKs · 60 services · 60 communities · 29 ideas · 61 packages · 30 repositories · 91 docs |
+| **Styles and assets** | Typography, colour, icon, material, texture and video studios | 23 styles · 45,669 indexed icons (9 sets) · 16 WOFF2 (12 families) |
+| **Platform** | PT-PT/EN, Matrix Dark/Light themes, graphics modes, reduced motion, PWA, mobile navigation and accessibility | No accounts, no telemetry |
+
+## Authentic screenshots
+
+Captures of the **public edition** of DevDocX 0.69.0, taken from the application itself with AI and the network playground disabled. They include no third-party logos or third-party website captures.
+
+| Home (1440 px) | Universal library (1440 px) |
+| --- | --- |
+| ![DevDocX home page](docs/readme/screenshots/home-1440.jpg) | ![Universal library](docs/readme/screenshots/library-1440.jpg) |
+
+| AI assistant — local mode (1440 px) | Creative Mixer (1440 px) |
+| --- | --- |
+| ![AI assistant in local search mode](docs/readme/screenshots/assistant-1440.jpg) | ![Creative Mixer](docs/readme/screenshots/mixer-1440.jpg) |
+
+| Creative Board (1440 px) | Effect Atlas (1440 px) |
+| --- | --- |
+| ![Creative Board with a saved collection](docs/readme/screenshots/creative-board-1440.jpg) | ![Effect Atlas](docs/readme/screenshots/effects-1440.jpg) |
+
+| Workspace (1440 px) | Mobile home (390 px) |
+| --- | --- |
+| ![Workspace](docs/readme/screenshots/workspace-1440.jpg) | ![Mobile home page](docs/readme/screenshots/home-390.jpg) |
+
+| Mobile systems and compatibility (390 px) | Editorial selections (1440 px) |
+| --- | --- |
+| ![Mobile systems and compatibility](docs/readme/screenshots/systems-390.jpg) | ![Editorial selections](docs/readme/screenshots/collections-1440.jpg) |
+
+## Creative Mixer
+
+The **Creative Mixer** is a local visual composition studio. Pick a scene, palette, background, texture, material and typeface; the result updates live and every export saves exactly the chosen values.
+
+- Deterministic composition: pure CSS, no graphics engine required for the main result.
+- Standalone HTML export with the `--mx-*` styles and tokens used in the composition.
+- Reduced motion and Essential mode stop animations while keeping the composition readable.
+- Saved recipes work as items in Creative Boards and Workspace.
+
+More: [`docs/CREATIVE-MIXER.md`](docs/CREATIVE-MIXER.md) (Portuguese).
+
+## Creative Boards
+
+A **Creative Board** starts from a **Saved** collection (`/favorites`). It gathers resources, effects, palettes, fonts, materials and recipes, with a project note and tags, and generates:
+
+- a **full prompt** to build the idea;
+- a **specification** with acceptance criteria and tests;
+- **JSON**, **CSS**, **Tokens JSON** and **Markdown** exports;
+- a direct path to **Build My Vision** and **Workspace**.
+
+Everything stays in `localStorage`; there is no sync and nothing is sent to a server.
+
+## AI assistant
+
+The assistant is designed **not to invent**: it first retrieves real catalogue resources (local search + intents) and only then, if a server-side provider is configured, generates an answer grounded in that data. Without a key — or with `AI_DISABLED=1` — it answers in local search mode and states that limitation.
+
+- The key (`GROQ_API_KEY` or an OpenAI-compatible endpoint) exists on the server only and is never sent to the browser.
+- It is never placed in `NEXT_PUBLIC_*` variables, committed files or logs.
+- It cannot execute commands, install software or access arbitrary URLs.
+- Per-IP, daily and per-process limits exist in code, but they are **local to each process**; the public edition therefore keeps AI disabled until a validated shared/edge limiter exists.
+
+## Universal library
+
+The library (`/library`) clearly separates **interactive demos** from **external references**: components, effects, video, inspiration and 3D, with source, licence and preview state.
+
+- **119** interactive demos and **617** verified external references.
+- **736** entries in total: 466 components, 77 effects, 30 video, 96 inspiration and 67 3D resources.
+- In the public edition, third-party website captures and brand logos **are not redistributed**: cards show an honest pending-preview state with the official link instead of an unauthorised image.
+
+## Effect Atlas and interactive labs
+
+The **Effect Atlas** (`/effects`) contains 45 effects with self-hosted demos, real parameters, technique, difficulty, cost and reduced-motion behaviour. It also includes:
+
+- **Signature Lab** — 20 advanced demos (WebGL, Canvas and CSS) and presets.
+- **Video Playground** — 24 motion presets with local PNG/WebM export where supported.
+- **Design studios** — typography, colour, icons, materials, textures, components and recipes.
+- **Security Labs** — 13 local labs with fictional data, bilingual diagrams and no offensive tools.
+- **Prompt Studio** and glossary — 103 original prompts with variables, copy and export.
+
+## Project architect — Build My Vision
+
+**Build My Vision** (`/vision`) is a deterministic composer over the real catalogue. From an idea written in natural language it builds a plan with:
+
+- real resources and sources supporting each decision;
+- steps, tasks and acceptance criteria;
+- links to effects, recipes, prompts and trails;
+- a hand-off of the plan to **Workspace**.
+
+It calls no models and invents no URLs: the plan comes from the application data.
+
+## Workspace
+
+**Workspace** (`/workspace`) keeps your projects **in this browser**: tools, libraries, skills, prompts, extensions, recipes, effects, tutorials, references, stacks, notes and tasks.
+
+- Stored in `localStorage`, with no account and no server.
+- Export to Markdown or JSON and import in another browser.
+- A Build My Vision plan or a Creative Board can be saved as a project.
+
+## Systems and compatibility
+
+The `/systems` page shows each record's **declared** compatibility with operating systems, browser platforms and runtime environments. A marked cell means the record declares that target; it does not mean DevDocX executed the tool on that system.
+
+## Technology
+
+- **Next.js 16** (App Router) and **React 19.3**
+- **TypeScript 5.9** strict (`strict` + `noUncheckedIndexedAccess`)
+- **Tailwind CSS 4** with project tokens for the Matrix identity
+- **Three.js** for 3D scenes; Canvas 2D, CSS and SVG for the other demos
+- **Zod** for request validation; no database and no server sessions
+- **Vitest 4**, **Playwright 1.65**, **ESLint 9**, **axe-core** and **Lighthouse** for quality
+- Local icons from 9 Iconify sets; 16 WOFF2 files from 12 families served locally
+
+## Local installation and run
+
+Requirements: **Node.js 20.9+** (tested on Node 24 LTS), **npm 10+** with the included `package-lock.json`, and a modern browser. No database, account or API key is required.
+
+```bash
+git clone https://github.com/MatrixChill/DevDocX.git
+cd DevDocX
+npm ci
+npm run dev          # http://127.0.0.1:3000
+```
+
+Local production build:
+
+```bash
+npm run build
+npx next start --hostname 127.0.0.1 --port 3000
+```
+
+## Optional AI configuration
+
+Configuration is server-side only, in `.env.local` (never committed):
+
+```bash
+cp .env.example .env.local
+```
+
+```dotenv
+# Public default: generative AI and network playground disabled
+AI_DISABLED=1
+PLAYGROUND_NETWORK=off
+
+# Optional, for local development only:
+# GROQ_API_KEY=...
+# GROQ_MODEL=...
+# GROQ_FALLBACK_MODEL=...
+# AI_MAX_TOKENS=...
+# OpenAI-compatible alternative: AI_API_KEY / AI_BASE_URL / AI_MODEL
+```
+
+- **Without a key** or with `AI_DISABLED=1`: the assistant answers with deterministic catalogue search and states that no provider is configured.
+- **With a local key**: the key is read on the server only; never use `NEXT_PUBLIC_*`.
+- **On Vercel**: the public edition keeps `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`; no Groq key exists in the project variables.
+
+## Tests
+
+```bash
+npm run typecheck        # strict TypeScript
+npm run lint             # ESLint
+npm test                 # Vitest
+npm run build            # production build
+npm run test:e2e         # Playwright (chromium, firefox, webkit)
+npm audit --audit-level=high
+```
+
+Measured results on this public variant:
+
+| Gate | Result |
+| --- | --- |
+| `npx tsc --noEmit` | 0 errors |
+| `npx eslint .` | 0 errors / 0 warnings |
+| `npx vitest run` | **676/676** (91 files), 0 failures |
+| `npm run build` | exit 0 with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off` |
+| `npm audit --audit-level=high` | 0 vulnerabilities |
+| Playwright Chromium (public edition) | **202/202** (3.6 min), 0 failures |
+| 0.69.0 development build | TypeScript, ESLint, Vitest 680/680, Playwright 3 engines, Lighthouse 99/95/91/99 (medians) — details in `docs/TESTING.md` |
+
+E2E tests deterministically disable AI and the network playground. Results, limits and what was not verified are in [`docs/TESTING.md`](docs/TESTING.md) (Portuguese).
+
+## Security and privacy
+
+- **No accounts, analytics, telemetry or advertising.** Preferences, saved items, progress and Workspace stay in `localStorage`.
+- **AI disabled in the public edition** (`AI_DISABLED=1`): `POST /api/chat` returns `503 {"error":"disabled"}`; `/api/ai/health` reports `configured:false`.
+- **Network playground disabled** (`PLAYGROUND_NETWORK=off`): `POST /api/playground` returns `503 {"error":"network-disabled"}`. The code keeps an allow-list, resolved-IP validation, pinned connection (no second DNS lookup), no redirects and a byte cap for future controlled use.
+- **Keys on the server only**, never in `NEXT_PUBLIC_*`, the repository or logs.
+- **Headers** set in `next.config.ts`: CSP, HSTS in production, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP.
+- **Declared limits:** the CSP needs `'unsafe-inline'` for Next's bootstrap and runtime CSS variables; the in-memory rate limiter is per process and is not a global limit on distributed infrastructure; no independent security audit was performed.
+- **Third-party content:** brands, website captures and repository cards were excluded from this public edition. See [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md) (Portuguese).
+
+Responsible disclosure: [`SECURITY.md`](SECURITY.md). Review and limits: [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) and [`docs/SECURITY-DEPLOYMENT.md`](docs/SECURITY-DEPLOYMENT.md) (Portuguese).
+
+## Licences
+
+- **DevDocX own code:** MIT — see [`LICENSE`](LICENSE).
+- **Catalogue metadata written by DevDocX:** CC BY 4.0, attributed to “DevDocX contributors”.
+- **Fonts:** SIL Open Font License 1.1; texts included in `public/fonts/licenses/`.
+- **Icons:** 9 Iconify sets under ISC/MIT/Apache-2.0/CC0-1.0; texts in `licenses/icons/` and attribution in [`docs/THIRD-PARTY-LICENSES.md`](docs/THIRD-PARTY-LICENSES.md).
+- **Third-party content not included:** brand logos, third-party website captures and repository OpenGraph cards. The DevDocX MIT licence **does not** apply to that content.
+- **Attribution and dependencies:** [`NOTICE.md`](NOTICE.md) and [`docs/THIRD-PARTY-LICENSES.md`](docs/THIRD-PARTY-LICENSES.md).
+
+## Credits
+
+- **CodeNexus community** — original motivation and starting point of this project: https://discord.gg/ePtEsMMUd. No official partnership.
+- **Open-source projects and authors of the listed tools** — each record links to the official site and declares the known licence; DevDocX does not redistribute their files without a licence.
+- **Iconify and the authors of the 9 icon sets** — Lucide, Phosphor, Tabler Icons, Iconoir, Heroicons, Material Symbols, Remix Icon, Bootstrap Icons and Simple Icons.
+- **Google Fonts and the authors of the type families** — Bungee, Caveat, DM Sans, Fraunces, Instrument Serif, Inter, JetBrains Mono, Newsreader, Orbitron, Oxanium, Roboto Flex and Space Grotesk.
+- **Next.js, React, Tailwind CSS, Three.js, Zod, Vitest, Playwright, ESLint and other dependencies** — see `docs/THIRD-PARTY-LICENSES.md`.
+
+## Known limitations
+
+- **Logos, website captures and repository cards** are not redistributed in the public edition; self-drawn monograms, official links and honest pending-preview states are used instead. The local development copy keeps those assets for internal work and is not part of this export.
+- **Library previews** may appear as pending when no authorised self-hosted demo exists.
+- **Generative AI disabled** in the public edition; deterministic catalogue search, studios, labs and exports work without network access.
+- **No accounts or sync**: local data does not move to another device except through manual export/import.
+- **CSP with `'unsafe-inline'`** and **in-memory per-process rate limit** — adequate for a single instance, insufficient for distributed public AI without extra protection.
+- **Test and environment coverage**: Playwright covers Chromium, Firefox and WebKit (WebKit is not Safari); real Safari, Edge, iOS, physical GPU, physical phone and screen readers were not tested. The 0.69.0 reference build was validated locally; the Vercel environment will be validated after the preview deployment.
+- **Link verification** confirms HTTP reachability; it does not replace a legal audit and does not guarantee that a product still does what its description says.
+
+## Project structure
+
+```text
+app/                 App Router routes (catalogue, library, design, effects, workspace, APIs)
+components/          shell, filters, studios, labs, creative canvases, UI
+lib/                 catalogue, search, recommendations, security, creative data, i18n, local state
+lib/data/            curated rows + generated verification.json
+scripts/             link verification, catalogue, audits and build-info
+tests/               Vitest suites
+e2e/                 Playwright suites
+docs/                architecture, catalogue, testing, security, privacy, licences
+public/              fonts, icons, posters and own materials; licence texts included
+licenses/            icon set licences
+```
+
+## Documentation
+
+- [`docs/INSTALL.md`](docs/INSTALL.md) — clean install, configuration and build
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — architecture and data flow
+- [`docs/CATALOG.md`](docs/CATALOG.md) — catalogue schema and how to add resources
+- [`docs/FEATURES.md`](docs/FEATURES.md) — features and honest state
+- [`docs/TESTING.md`](docs/TESTING.md) — measured results and limits
+- [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) — security review and residual risks
+- [`docs/SECURITY-DEPLOYMENT.md`](docs/SECURITY-DEPLOYMENT.md) — deployment shapes and controls
+- [`docs/PRIVACY.md`](docs/PRIVACY.md) — local data, cookies and AI requests
+- [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md) — visual asset provenance and decision
+- [`docs/THIRD-PARTY-LICENSES.md`](docs/THIRD-PARTY-LICENSES.md) — dependency and content licences
+- [`docs/HOSTING.md`](docs/HOSTING.md) — hosting notes and Vercel
+- [`docs/GITHUB-DESCRIPTION.md`](docs/GITHUB-DESCRIPTION.md) — GitHub description, topics and homepage
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) — how to contribute
+- [`SECURITY.md`](SECURITY.md) — security policy
+
+## Licence
+
+Code under the MIT licence (`LICENSE`). Catalogue metadata under CC BY 4.0. Third-party content keeps its own licences and is not covered by the DevDocX licence.

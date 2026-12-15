@@ -1,0 +1,148 @@
+/**
+ * DevDocX 0.37 open-source study list.
+ *
+ * Stars are dated GitHub API values, shown as popularity only. A null preview
+ * means no authentic running-app capture is stored; a GitHub card is not used
+ * as a substitute.
+ */
+import type { RepoEntry } from "./ecosystem-036";
+
+const CHECKED = "2026-12-10";
+
+export const REPOSITORIES_037: RepoEntry[] = [
+  {
+    id: "react", name: "React", repo: "facebook/react", homepage: "https://react.dev/",
+    summaryPt: "Biblioteca de interfaces com componentes, reconciliação e um modelo declarativo.", summaryEn: "UI library with components, reconciliation and a declarative model.",
+    language: "JavaScript", license: "MIT", stars: 252502, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "arquitetura", "contribuir"],
+    architecturePt: "O reconciler compara árvores de elementos e agenda trabalho por prioridade; o renderer é separado do núcleo.", architectureEn: "The reconciler compares element trees and schedules work by priority; the renderer is separate from the core.",
+    learningPt: ["Reconciliação", "Agendamento por prioridade", "Limites entre núcleo e renderer"], learningEn: ["Reconciliation", "Priority scheduling", "Core and renderer boundaries"],
+    preview: null, contributionUrl: "https://github.com/facebook/react/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["ui", "javascript", "frontend"],
+  },
+  {
+    id: "vue", name: "Vue", repo: "vuejs/core", homepage: "https://vuejs.org/",
+    summaryPt: "Framework progressivo com reatividade fina, componentes e compilador de templates.", summaryEn: "Progressive framework with fine-grained reactivity, components and a template compiler.",
+    language: "TypeScript", license: "MIT", stars: 55219, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "arquitetura", "contribuir"],
+    architecturePt: "O compilador transforma templates em funções de render; o sistema de reatividade rastreia dependências em tempo de execução.", architectureEn: "The compiler turns templates into render functions; the reactivity system tracks dependencies at runtime.",
+    learningPt: ["Reatividade por dependências", "Compilação de templates", "Pacotes separados por runtime"], learningEn: ["Dependency-based reactivity", "Template compilation", "Runtime packages"],
+    preview: null, contributionUrl: "https://github.com/vuejs/core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["vue", "typescript", "frontend"],
+  },
+  {
+    id: "svelte", name: "Svelte", repo: "sveltejs/svelte", homepage: "https://svelte.dev/",
+    summaryPt: "Framework que compila componentes para JavaScript e atualiza o DOM sem runtime virtual.", summaryEn: "Framework that compiles components to JavaScript and updates the DOM without a virtual runtime.",
+    language: "JavaScript", license: "MIT", stars: 90282, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "arquitetura", "contribuir"],
+    architecturePt: "O compilador analisa o componente e gera código de atualização; runas e stores ligam estado a efeitos.", architectureEn: "The compiler analyses the component and emits update code; runes and stores connect state to effects.",
+    learningPt: ["Compilação para DOM", "Runas e reatividade", "Geração de código"], learningEn: ["DOM compilation", "Runes and reactivity", "Code generation"],
+    preview: null, contributionUrl: "https://github.com/sveltejs/svelte/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["svelte", "compiler", "frontend"],
+  },
+  {
+    id: "astro", name: "Astro", repo: "withastro/astro", homepage: "https://astro.build/",
+    summaryPt: "Framework de conteúdo com ilhas, rendering no servidor e adaptadores por plataforma.", summaryEn: "Content framework with islands, server rendering and per-platform adapters.",
+    language: "TypeScript", license: "MIT (ver LICENSE)", licenseNote: "O GitHub apresenta NOASSERTION; confirma o ficheiro LICENSE do repositório.", stars: 64675, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "arquitetura", "contribuir"],
+    architecturePt: "A build separa HTML estático de ilhas hidratadas; adaptadores traduzem a saída para cada runtime.", architectureEn: "The build separates static HTML from hydrated islands; adapters translate output for each runtime.",
+    learningPt: ["Ilhas e hidratação parcial", "Adaptadores de deploy", "Pipeline de conteúdo"], learningEn: ["Islands and partial hydration", "Deploy adapters", "Content pipeline"],
+    preview: null, contributionUrl: "https://github.com/withastro/astro/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["astro", "ssr", "content"],
+  },
+  {
+    id: "threejs", name: "three.js", repo: "mrdoob/three.js", homepage: "https://threejs.org/",
+    summaryPt: "Biblioteca WebGL com cena, câmaras, materiais, geometrias e carregadores.", summaryEn: "WebGL library with scene, cameras, materials, geometries and loaders.",
+    language: "JavaScript", license: "MIT", stars: 120798, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "creative", "contribuir"],
+    architecturePt: "Objetos de cena descrevem o grafo; o renderer traduz materiais e geometrias para programas WebGL.", architectureEn: "Scene objects describe the graph; the renderer translates materials and geometries into WebGL programs.",
+    learningPt: ["Grafo de cena", "Materiais e shaders", "Ciclo de render"], learningEn: ["Scene graph", "Materials and shaders", "Render loop"],
+    preview: null, contributionUrl: "https://github.com/mrdoob/three.js/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["webgl", "3d", "creative"],
+  },
+  {
+    id: "react-three-fiber", name: "React Three Fiber", repo: "pmndrs/react-three-fiber", homepage: "https://r3f.docs.pmnd.rs/",
+    summaryPt: "Renderer React para three.js, com componentes declarativos e reconciliação própria.", summaryEn: "React renderer for three.js with declarative components and its own reconciler.",
+    language: "TypeScript", license: "MIT", stars: 34254, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "creative", "contribuir"],
+    architecturePt: "Um reconciler cria e atualiza objetos three.js a partir de props; hooks ligam o ciclo de render ao React.", architectureEn: "A reconciler creates and updates three.js objects from props; hooks connect the render loop to React.",
+    learningPt: ["Reconciler personalizado", "Ciclo de vida de objetos 3D", "Integração React"], learningEn: ["Custom reconciler", "3D object lifecycle", "React integration"],
+    preview: null, contributionUrl: "https://github.com/pmndrs/react-three-fiber/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["react", "three.js", "3d"],
+  },
+  {
+    id: "pixijs", name: "PixiJS", repo: "pixijs/pixijs", homepage: "https://pixijs.com/",
+    summaryPt: "Renderer 2D rápido para jogos e experiências interativas no browser.", summaryEn: "Fast 2D renderer for games and interactive browser experiences.",
+    language: "TypeScript", license: "MIT", stars: 49064, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "jogos", "creative"],
+    architecturePt: "Um grafo de display lists alimenta renderers WebGL e WebGPU; texturas e batches reduzem chamadas de desenho.", architectureEn: "A display-list graph feeds WebGL and WebGPU renderers; textures and batches reduce draw calls.",
+    learningPt: ["Batching", "Grafo de display", "Renderers intercambiáveis"], learningEn: ["Batching", "Display graph", "Interchangeable renderers"],
+    preview: null, contributionUrl: "https://github.com/pixijs/pixijs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["2d", "webgl", "games"],
+  },
+  {
+    id: "phaser", name: "Phaser", repo: "phaserjs/phaser", homepage: "https://phaser.io/",
+    summaryPt: "Framework de jogos 2D com cenas, física, input e áudio.", summaryEn: "2D game framework with scenes, physics, input and audio.",
+    language: "JavaScript", license: "MIT", stars: 41005, checkedAt: CHECKED, difficulty: "intermédio",
+    purposes: ["jogos", "aprender", "contribuir"],
+    architecturePt: "Cenas organizam sistemas; plugins de física, input e render comunicam por eventos.", architectureEn: "Scenes organise systems; physics, input and render plugins communicate through events.",
+    learningPt: ["Ciclo de jogo", "Sistemas por plugin", "Gestão de cenas"], learningEn: ["Game loop", "Plugin systems", "Scene management"],
+    preview: null, contributionUrl: "https://github.com/phaserjs/phaser/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["games", "2d", "javascript"],
+  },
+  {
+    id: "bevy", name: "Bevy", repo: "bevyengine/bevy", homepage: "https://bevyengine.org/",
+    summaryPt: "Motor de jogos em Rust com ECS, plugins e renderização moderna.", summaryEn: "Rust game engine with ECS, plugins and modern rendering.",
+    language: "Rust", license: "Apache-2.0", stars: 50339, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["jogos", "arquitetura", "contribuir"],
+    architecturePt: "Entidades e componentes vivem em armazenamento columnar; sistemas agendados transformam queries.", architectureEn: "Entities and components live in columnar storage; scheduled systems transform queries.",
+    learningPt: ["ECS", "Agendamento de sistemas", "Plugins"], learningEn: ["ECS", "System scheduling", "Plugins"],
+    preview: null, contributionUrl: "https://github.com/bevyengine/bevy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["rust", "games", "ecs"],
+  },
+  {
+    id: "tokio", name: "Tokio", repo: "tokio-rs/tokio", homepage: "https://tokio.rs/",
+    summaryPt: "Runtime assíncrono para Rust com I/O, timers e tarefas.", summaryEn: "Asynchronous Rust runtime with I/O, timers and tasks.",
+    language: "Rust", license: "MIT", stars: 34007, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "arquitetura", "contribuir"],
+    architecturePt: "Um reactor conduz I/O pronta e um executor agenda tarefas; canais ligam produtores e consumidores.", architectureEn: "A reactor drives ready I/O and an executor schedules tasks; channels connect producers and consumers.",
+    learningPt: ["Futures e polling", "Executor e reactor", "Backpressure"], learningEn: ["Futures and polling", "Executor and reactor", "Backpressure"],
+    preview: null, contributionUrl: "https://github.com/tokio-rs/tokio/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["rust", "async", "runtime"],
+  },
+  {
+    id: "fastapi", name: "FastAPI", repo: "fastapi/fastapi", homepage: "https://fastapi.tiangolo.com/",
+    summaryPt: "Framework HTTP assíncrono com validação por tipos e OpenAPI gerado.", summaryEn: "Async HTTP framework with type validation and generated OpenAPI.",
+    language: "Python", license: "MIT", stars: 105322, checkedAt: CHECKED, difficulty: "intermédio",
+    purposes: ["aprender", "backend", "contribuir"],
+    architecturePt: "Rotas declaram tipos Pydantic; a aplicação gera validação, serialização e documentação a partir deles.", architectureEn: "Routes declare Pydantic types; the app generates validation, serialisation and documentation from them.",
+    learningPt: ["Injeção de dependências", "Validação por tipos", "OpenAPI"], learningEn: ["Dependency injection", "Type validation", "OpenAPI"],
+    preview: null, contributionUrl: "https://github.com/fastapi/fastapi/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["python", "api", "openapi"],
+  },
+  {
+    id: "pydantic", name: "Pydantic", repo: "pydantic/pydantic", homepage: "https://docs.pydantic.dev/",
+    summaryPt: "Validação e serialização de dados em Python a partir de anotações de tipo.", summaryEn: "Python data validation and serialisation from type annotations.",
+    language: "Python", license: "MIT", stars: 29934, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "backend", "contribuir"],
+    architecturePt: "Um núcleo compilado valida estruturas; modelos Python descrevem esquemas e erros.", architectureEn: "A compiled core validates structures; Python models describe schemas and errors.",
+    learningPt: ["Núcleo compilado", "Erros estruturados", "Serialização"], learningEn: ["Compiled core", "Structured errors", "Serialisation"],
+    preview: null, contributionUrl: "https://github.com/pydantic/pydantic/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["python", "validation", "types"],
+  },
+  {
+    id: "prisma", name: "Prisma", repo: "prisma/prisma", homepage: "https://www.prisma.io/",
+    summaryPt: "ORM TypeScript com schema declarativo, migrações e cliente gerado.", summaryEn: "TypeScript ORM with a declarative schema, migrations and a generated client.",
+    language: "TypeScript", license: "Apache-2.0", stars: 47842, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["aprender", "backend", "contribuir"],
+    architecturePt: "O schema gera um cliente tipado; um motor de query traduz operações para SQL.", architectureEn: "The schema generates a typed client; a query engine translates operations into SQL.",
+    learningPt: ["Geração de cliente", "Migrações", "Motor de query"], learningEn: ["Client generation", "Migrations", "Query engine"],
+    preview: null, contributionUrl: "https://github.com/prisma/prisma/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["orm", "typescript", "database"],
+  },
+  {
+    id: "pocketbase", name: "PocketBase", repo: "pocketbase/pocketbase", homepage: "https://pocketbase.io/",
+    summaryPt: "Backend auto-alojável num único binário, com SQLite, auth, ficheiros e Realtime.", summaryEn: "Self-hosted backend in one binary, with SQLite, auth, files and Realtime.",
+    language: "Go", license: "MIT", stars: 61629, checkedAt: CHECKED, difficulty: "intermédio",
+    purposes: ["aprender", "backend", "contribuir"],
+    architecturePt: "Um binário Go serve API, admin e SQLite; hooks e extensões Go alteram o comportamento.", architectureEn: "A Go binary serves the API, admin and SQLite; hooks and Go extensions change behaviour.",
+    learningPt: ["Binário único", "SQLite e migrações", "Hooks"], learningEn: ["Single binary", "SQLite and migrations", "Hooks"],
+    preview: null, contributionUrl: "https://github.com/pocketbase/pocketbase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["go", "backend", "sqlite"],
+  },
+  {
+    id: "appwrite", name: "Appwrite", repo: "appwrite/appwrite", homepage: "https://appwrite.io/",
+    summaryPt: "Backend open source com auth, bases de dados, storage, funções e mensagens.", summaryEn: "Open-source backend with auth, databases, storage, functions and messaging.",
+    language: "TypeScript", license: "BSD-3-Clause", stars: 58905, checkedAt: CHECKED, difficulty: "avançado",
+    purposes: ["arquitetura", "backend", "contribuir"],
+    architecturePt: "Serviços separados partilham uma API e workers; adaptadores ligam armazenamento e mensagens.", architectureEn: "Separate services share an API and workers; adapters connect storage and messaging.",
+    learningPt: ["Serviços e workers", "Adaptadores", "Multi-tenant"], learningEn: ["Services and workers", "Adapters", "Multi-tenancy"],
+    preview: null, contributionUrl: "https://github.com/appwrite/appwrite/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22", topics: ["backend", "typescript", "baas"],
+  },
+];

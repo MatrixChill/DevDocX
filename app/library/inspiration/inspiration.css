@@ -1,0 +1,812 @@
+/* Inspiration collections: an editorial index, not a link dump. */
+.inspiration-page {
+  --insp-max: 1180px;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+.inspiration-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(62% 120% at 8% 0%, color-mix(in oklab, var(--accent) 11%, transparent), transparent 66%),
+    radial-gradient(46% 90% at 96% 14%, color-mix(in oklab, var(--accent-2) 8%, transparent), transparent 72%),
+    var(--bg-deep);
+}
+
+.inspiration-hero__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(72% 110% at 22% 0%, #000 18%, transparent 80%);
+}
+
+.inspiration-hero__inner {
+  position: relative;
+  width: min(var(--insp-max), 100%);
+  margin: 0 auto;
+  padding: clamp(38px, 6vw, 76px) clamp(20px, 4vw, 44px) clamp(26px, 4vw, 44px);
+}
+
+.inspiration-hero h1 {
+  max-width: 18ch;
+  margin: 12px 0 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(36px, 6vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.inspiration-hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.inspiration-hero__intro {
+  max-width: 70ch;
+  margin-top: 14px;
+  color: var(--fg-muted);
+  font-size: clamp(13px, 1.2vw, 15px);
+  line-height: 1.65;
+}
+
+.inspiration-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.inspiration-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid color-mix(in oklab, var(--accent) 36%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  padding: 8px 13px;
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.inspiration-cta:hover {
+  border-color: color-mix(in oklab, var(--accent) 60%, var(--line));
+  background: color-mix(in oklab, var(--accent) 18%, var(--surface));
+}
+
+.inspiration-cta--ghost {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.inspiration-stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 26px;
+}
+
+.inspiration-stats dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fg-faint);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.inspiration-stats dd {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.inspiration-body {
+  width: min(var(--insp-max), 100%);
+  margin: 0 auto;
+  padding: 22px clamp(20px, 4vw, 44px) 0;
+}
+
+.inspiration-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.inspiration-index a {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--fg-faint);
+  font-size: 11.5px;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.inspiration-index a:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+  color: var(--fg);
+}
+
+.inspiration-save-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  color: var(--fg-faint);
+  font-size: 11.5px;
+}
+
+.inspiration-collections {
+  display: grid;
+  gap: clamp(34px, 5vw, 58px);
+  margin-top: 26px;
+}
+
+.inspiration-collection {
+  scroll-margin-top: 90px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.inspiration-collection__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.inspiration-collection__index {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: color-mix(in oklab, var(--accent) 70%, var(--fg-faint));
+  padding-top: 5px;
+}
+
+.inspiration-collection__kicker {
+  color: var(--accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.inspiration-collection h2 {
+  max-width: 34ch;
+  margin: 3px 0 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(22px, 2.7vw, 31px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.inspiration-collection__count {
+  color: var(--fg-faint);
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  padding-top: 5px;
+  white-space: nowrap;
+}
+
+.inspiration-thesis {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  margin: 12px 0 16px;
+}
+
+.inspiration-thesis p {
+  color: var(--fg-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.inspiration-thesis__avoid {
+  border-left: 1px solid color-mix(in oklab, #f59e0b 35%, var(--line));
+  padding-left: 11px;
+  color: var(--fg-faint) !important;
+  font-size: 12px !important;
+}
+
+.inspiration-thesis__avoid strong {
+  color: color-mix(in oklab, #f59e0b 76%, var(--fg));
+  font-weight: 600;
+}
+
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inspiration-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in oklab, var(--surface) 74%, transparent);
+  padding: 12px 13px 10px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.inspiration-card:hover {
+  border-color: color-mix(in oklab, var(--accent) 30%, var(--line));
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+}
+
+.inspiration-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inspiration-card__kind {
+  color: var(--fg-faint);
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.inspiration-card h3 {
+  margin: 7px 0 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.inspiration-card h3 a:hover {
+  color: var(--accent);
+}
+
+.inspiration-card__note {
+  margin-top: 5px;
+  color: var(--fg-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.inspiration-card__study {
+  margin-top: 8px;
+  border-top: 1px dashed color-mix(in oklab, var(--line) 80%, transparent);
+  padding-top: 7px;
+  color: var(--fg-faint);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.inspiration-card__study span {
+  display: block;
+  margin-bottom: 1px;
+  color: color-mix(in oklab, var(--accent) 72%, var(--fg-faint));
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.inspiration-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 9px;
+  color: var(--fg-faint);
+  font-size: 10px;
+}
+
+.inspiration-card__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: color-mix(in oklab, var(--accent) 72%, var(--fg));
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.inspiration-card__foot a:hover {
+  color: var(--accent);
+}
+
+.inspiration-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.inspiration-links__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-faint);
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.inspiration-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.inspiration-chips a {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--fg-muted);
+  font-size: 11px;
+}
+
+.inspiration-chips a:hover {
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
+  color: var(--accent);
+}
+
+.inspiration-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 380px;
+  border: 1px solid color-mix(in oklab, var(--accent) 22%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--accent) 5%, transparent);
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+.inspiration-prompt span {
+  color: var(--fg-faint);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.inspiration-prompt strong {
+  color: var(--fg);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.inspiration-prompt svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+
+.inspiration-footnote {
+  margin-top: 34px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--surface) 45%, transparent);
+  padding: 10px 13px;
+  color: var(--fg-faint);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .inspiration-thesis,
+  .inspiration-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inspiration-collection__head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .inspiration-collection__count {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------- purpose-based gallery */
+
+.reference-gallery {
+  margin: 0 auto 46px;
+  max-width: var(--insp-max);
+  padding: 0 20px;
+  scroll-margin-top: 84px;
+}
+
+.reference-gallery__head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  max-width: 780px;
+}
+
+.reference-gallery__head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.reference-gallery__head > p:last-child {
+  color: var(--fg-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.reference-gallery__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.reference-gallery__chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  padding: 6px 11px;
+  color: var(--fg-muted);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.reference-gallery__chips button:hover,
+.reference-gallery__chips button:focus-visible {
+  border-color: color-mix(in oklab, var(--accent) 46%, var(--line));
+  color: var(--fg);
+}
+
+.reference-gallery__chips button.is-active {
+  border-color: color-mix(in oklab, var(--accent) 62%, var(--line));
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  color: var(--fg);
+}
+
+.reference-gallery__chips button span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--fg-faint);
+}
+
+.reference-gallery__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reference-gallery__meta strong { color: var(--fg); }
+
+.reference-gallery__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.reference-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  grid-auto-flow: dense;
+  gap: 14px;
+}
+
+@media (min-width: 880px) {
+  .reference-card:first-child { grid-column: span 2; }
+  .reference-card:first-child .reference-card__art { height: 232px; }
+}
+
+.reference-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.reference-card:hover { border-color: color-mix(in oklab, var(--accent) 36%, var(--line)); }
+
+.reference-card__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 168px;
+  min-height: 0;
+  align-items: stretch;
+  background:
+    radial-gradient(120% 90% at 18% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 62%),
+    var(--bg-deep);
+  border-bottom: 1px solid var(--line);
+}
+
+.reference-card__art > .library-study { width: 100%; height: 100%; }
+
+.reference-card__zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--bg-deep) 88%, transparent);
+  padding: 3px 8px;
+  color: var(--fg);
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.92;
+  backdrop-filter: blur(6px);
+}
+
+.reference-card__zoom:hover,
+.reference-card__zoom:focus-visible {
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--line));
+  color: var(--accent);
+}
+
+/* Authentic captures are `fill` images, so the figure has no intrinsic width.
+   Inside this flex row it collapsed to 0 px while the height stayed reserved:
+   the file loaded and the screenshot was invisible. The figure now fills the
+   art box and the image is contained, so the whole capture stays visible. */
+.reference-card__art > .library-capture {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.reference-card__art .library-capture__frame {
+  flex: 1 1 auto;
+  height: 100%;
+  aspect-ratio: auto;
+  background: var(--bg-deep);
+}
+
+.reference-card__art .library-capture__img {
+  object-fit: contain;
+  object-position: top center;
+}
+
+.reference-card__art-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--fg) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--fg) 5%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(90% 90% at 50% 30%, #000 20%, transparent 78%);
+}
+
+.reference-card { position: relative; }
+
+.reference-card__art .resource-mark { position: relative; }
+
+.reference-card__kind {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  z-index: 4;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--bg-deep) 75%, transparent);
+  backdrop-filter: blur(4px);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.reference-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 13px 12px;
+}
+
+.reference-card__body h3 {
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.reference-card__body h3 a { color: var(--fg); }
+.reference-card__body h3 a:hover { color: var(--accent); }
+
+.reference-card__description {
+  color: var(--fg-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.reference-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.reference-card__tags span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 7px;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.reference-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+
+.reference-card__technique,
+.reference-card__prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 0.74rem;
+}
+
+.reference-card__prompt { color: var(--fg-muted); }
+.reference-card__prompt:hover { color: var(--fg); }
+
+.reference-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  color: var(--fg-faint);
+  font-size: 0.72rem;
+}
+
+.reference-card__footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-muted);
+}
+
+.reference-card__footer a:hover { color: var(--accent); }
+
+.reference-gallery__empty {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+.reference-gallery__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.reference-gallery__more button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid color-mix(in oklab, var(--accent) 42%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+  padding: 9px 16px;
+  color: var(--fg);
+  font-size: 0.84rem;
+}
+
+.reference-gallery__more button span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg-faint);
+}
+
+.reference-gallery__more p {
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reference-gallery__note {
+  margin: 22px 0 0;
+  border-left: 2px solid color-mix(in oklab, var(--accent) 36%, var(--line));
+  padding-left: 12px;
+  color: var(--fg-faint);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.reference-gallery__related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 0.76rem;
+}
+
+.reference-gallery__related > span {
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+}
+
+.reference-gallery__related a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-muted);
+}
+
+.reference-gallery__related a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .reference-gallery { padding: 0 14px; scroll-margin-top: 68px; }
+  .reference-gallery__grid { grid-template-columns: minmax(0, 1fr); }
+  .reference-card__art { height: 138px; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspiration-card,
+  .inspiration-cta,
+  .inspiration-index a,
+  .reference-card,
+  .reference-gallery__chips button {
+    transition: none;
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "inter",
+    "family": "Inter",
+    "weight": "100 900",
+    "style": "normal",
+    "file": "inter-100.woff2"
+  },
+  {
+    "id": "fraunces",
+    "family": "Fraunces",
+    "weight": "100 900",
+    "style": "italic",
+    "file": "fraunces-100-italic.woff2"
+  },
+  {
+    "id": "fraunces",
+    "family": "Fraunces",
+    "weight": "100 900",
+    "style": "normal",
+    "file": "fraunces-100.woff2"
+  },
+  {
+    "id": "newsreader",
+    "family": "Newsreader",
+    "weight": "200 800",
+    "style": "italic",
+    "file": "newsreader-200-italic.woff2"
+  },
+  {
+    "id": "newsreader",
+    "family": "Newsreader",
+    "weight": "200 800",
+    "style": "normal",
+    "file": "newsreader-200.woff2"
+  },
+  {
+    "id": "jetbrains-mono",
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "file": "jetbrains-mono-100.woff2"
+  },
+  {
+    "id": "space-grotesk",
+    "family": "Space Grotesk",
+    "weight": "300 700",
+    "style": "normal",
+    "file": "space-grotesk-300.woff2"
+  },
+  {
+    "id": "orbitron",
+    "family": "Orbitron",
+    "weight": "400 900",
+    "style": "normal",
+    "file": "orbitron-400.woff2"
+  },
+  {
+    "id": "oxanium",
+    "family": "Oxanium",
+    "weight": "200 800",
+    "style": "normal",
+    "file": "oxanium-200.woff2"
+  },
+  {
+    "id": "bungee",
+    "family": "Bungee",
+    "weight": "400",
+    "style": "normal",
+    "file": "bungee-400.woff2"
+  },
+  {
+    "id": "dm-sans",
+    "family": "DM Sans",
+    "weight": "100 1000",
+    "style": "italic",
+    "file": "dm-sans-100-italic.woff2"
+  },
+  {
+    "id": "dm-sans",
+    "family": "DM Sans",
+    "weight": "100 1000",
+    "style": "normal",
+    "file": "dm-sans-100.woff2"
+  },
+  {
+    "id": "caveat",
+    "family": "Caveat",
+    "weight": "400 700",
+    "style": "normal",
+    "file": "caveat-400.woff2"
+  },
+  {
+    "id": "roboto-flex",
+    "family": "Roboto Flex",
+    "weight": "100 1000",
+    "style": "normal",
+    "file": "roboto-flex-100.woff2"
+  },
+  {
+    "id": "instrument-serif",
+    "family": "Instrument Serif",
+    "weight": "400",
+    "style": "italic",
+    "file": "instrument-serif-400-italic.woff2"
+  },
+  {
+    "id": "instrument-serif",
+    "family": "Instrument Serif",
+    "weight": "400",
+    "style": "normal",
+    "file": "instrument-serif-400.woff2"
+  }
+]

@@ -1,0 +1,113 @@
+/**
+ * DevDocX 0.37 API expansion.
+ *
+ * Every row links to the provider's own documentation. Free tiers, card
+ * requirements and CORS are marked `unknown` unless the provider states them;
+ * no quota, price or commercial condition is invented. Playground stays false
+ * until a read-only endpoint is implemented and validated on the server.
+ */
+import type { ApiEntry, ApiAuth, ApiCategory, ApiCommercial, ApiFreeTier, ApiPricing, ApiProtocol } from "./apis";
+
+const VERIFIED = "2026-12-10";
+
+type Row = [
+  id: string,
+  name: string,
+  category: ApiCategory,
+  summaryPt: string,
+  summaryEn: string,
+  docsUrl: string,
+  baseUrl: string,
+  auth: ApiAuth,
+  pricing: ApiPricing,
+  freeTier: ApiFreeTier,
+  card: ApiFreeTier,
+  cors: ApiFreeTier,
+  protocols: ApiProtocol[],
+  formats: string[],
+  sdk: string[],
+  dataLicense: string,
+  commercial: ApiCommercial,
+  alternatives: string[],
+];
+
+const ROWS: Row[] = [
+  ["pubmed", "PubMed E-utilities", "science", "Pesquisa e metadados de artigos biomédicos indexados pela NCBI.", "Search and metadata for biomedical articles indexed by NCBI.", "https://www.ncbi.nlm.nih.gov/books/NBK25497/", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/", "none", "free", "yes", "no", "unknown", ["REST"], ["XML", "JSON"], [], "Termos da NCBI; confirma as condições de utilização.", "check", ["openalex", "crossref"]],
+  ["usgs-earthquake", "USGS Earthquake", "science", "Catálogo de sismos com filtros por data, magnitude e região.", "Earthquake catalogue with date, magnitude and region filters.", "https://earthquake.usgs.gov/fdsnws/event/1/", "https://earthquake.usgs.gov/fdsnws/event/1/", "none", "free", "yes", "no", "yes", ["REST"], ["GeoJSON", "JSON", "XML"], [], "Dados públicos do USGS; confirma os termos.", "check", ["nasa"]],
+  ["spacex", "SpaceX API", "science", "Lançamentos, foguetes, cápsulas e dados históricos da SpaceX.", "SpaceX launches, rockets, capsules and historical data.", "https://github.com/r-spacex/SpaceX-API", "https://api.spacexdata.com/v4/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados comunitários; confirma a licença do repositório.", "check", ["nasa"]],
+  ["tvmaze", "TVmaze", "film", "Programas de televisão, episódios, elenco e horários.", "Television shows, episodes, cast and schedules.", "https://www.tvmaze.com/api", "https://api.tvmaze.com/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Termos do TVmaze; atribuição necessária.", "check", ["tmdb", "omdb"]],
+  ["listenbrainz", "ListenBrainz", "music", "Histórico de audições e estatísticas musicais abertas.", "Open music listening history and statistics.", "https://listenbrainz.readthedocs.io/", "https://api.listenbrainz.org/1/", "key", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados abertos; confirma a licença por conjunto.", "check", ["musicbrainz", "lastfm"]],
+  ["lyrics-ovh", "Lyrics.ovh", "music", "Letras de músicas por artista e título.", "Song lyrics by artist and title.", "https://lyricsovh.docs.apiary.io/", "https://api.lyrics.ovh/v1/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Conteúdo de terceiros; confirma os direitos antes de redistribuir.", "check", ["musicbrainz"]],
+  ["swapi", "SWAPI", "games", "Dados da saga Star Wars: filmes, personagens, planetas e naves.", "Star Wars films, characters, planets and starships.", "https://swapi.dev/documentation", "https://swapi.dev/api/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados de fãs; confirma a licença do projeto.", "check", ["pokeapi"]],
+  ["riot-games", "Riot Games API", "games", "Dados de jogos Riot, como League of Legends e Valorant.", "Riot game data, including League of Legends and Valorant.", "https://developer.riotgames.com/apis", "https://developer.riotgames.com/", "key", "free", "limited", "unknown", "unknown", ["REST"], ["JSON"], [], "Termos da Riot; chaves de desenvolvimento têm limites.", "check", ["steam", "rawg"]],
+  ["guardian", "The Guardian Open Platform", "news", "Notícias, secções e arquivo do jornal The Guardian.", "News, sections and archive from The Guardian.", "https://open-platform.theguardian.com/documentation/", "https://content.guardianapis.com/", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], [], "Termos do Guardian; atribuição necessária.", "check", ["newsapi"]],
+  ["devto", "DEV API", "news", "Artigos, tags e perfis publicados na comunidade DEV.", "Articles, tags and profiles published on DEV.", "https://developers.forem.com/api", "https://dev.to/api/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Conteúdo dos autores; confirma a licença de cada artigo.", "check", ["hackernews"]],
+  ["hackernews", "Hacker News API", "news", "Notícias, comentários e pontuações do Hacker News.", "Hacker News stories, comments and scores.", "https://github.com/HackerNews/API", "https://hacker-news.firebaseio.com/v0/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Conteúdo da comunidade; confirma os termos.", "check", ["devto"]],
+  ["crates-io", "crates.io API", "development", "Metadados de crates, versões, dependências e proprietários.", "Crate metadata, versions, dependencies and owners.", "https://crates.io/data-access", "https://crates.io/api/v1/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados do registo; confirma a licença de cada crate.", "check", ["npm-registry", "pypi"]],
+  ["docker-hub", "Docker Hub API", "development", "Repositórios, tags e metadados de imagens no Docker Hub.", "Repositories, tags and image metadata on Docker Hub.", "https://docs.docker.com/docker-hub/api/latest/", "https://hub.docker.com/v2/", "none", "free", "yes", "no", "unknown", ["REST"], ["JSON"], [], "Termos do Docker Hub; limites de pedidos aplicáveis.", "check", ["github"]],
+  ["shields", "Shields.io", "development", "Distintivos SVG com estado de builds, versões e métricas públicas.", "SVG badges for build status, versions and public metrics.", "https://shields.io/", "https://img.shields.io/", "none", "free", "yes", "no", "yes", ["REST"], ["SVG", "JSON"], [], "Serviço aberto; confirma os termos e limites.", "check", ["github"]],
+  ["qr-server", "QR Server", "development", "Geração de códigos QR em PNG, SVG e outros formatos.", "QR code generation in PNG, SVG and other formats.", "https://goqr.me/api/", "https://api.qrserver.com/v1/", "none", "free", "yes", "no", "yes", ["REST"], ["PNG", "SVG", "JPEG"], [], "Termos do goQR.me; confirma os limites de utilização.", "check", ["shields"]],
+  ["dummyjson", "DummyJSON", "testing", "Dados fictícios para produtos, utilizadores, carrinhos e posts.", "Fictional data for products, users, carts and posts.", "https://dummyjson.com/docs", "https://dummyjson.com/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados de demonstração; confirma a licença do projeto.", "check", ["jsonplaceholder", "reqres"]],
+  ["reqres", "ReqRes", "testing", "API de exemplo com utilizadores, recursos e respostas paginadas.", "Sample API with users, resources and paginated responses.", "https://reqres.in/", "https://reqres.in/api/", "key", "free", "limited", "no", "yes", ["REST"], ["JSON"], [], "Serviço de demonstração; confirma a chave e os termos.", "check", ["jsonplaceholder", "dummyjson"]],
+  ["geonames", "GeoNames", "maps", "Nomes de lugares, países, elevações e dados geográficos.", "Place names, countries, elevations and geographic data.", "https://www.geonames.org/export/web-services.html", "https://api.geonames.org/", "key", "free", "limited", "no", "unknown", ["REST"], ["JSON", "XML"], [], "CC BY 4.0; atribuição ao GeoNames.", "check", ["openstreetmap"]],
+  ["ipapi", "ipapi.co", "maps", "Geolocalização aproximada de endereços IP.", "Approximate IP address geolocation.", "https://ipapi.co/api/", "https://ipapi.co/", "none", "freemium", "limited", "no", "yes", ["REST"], ["JSON"], [], "Termos do ipapi; confirma os limites gratuitos.", "check", ["ipinfo", "ipify"]],
+  ["abstract-ip", "Abstract IP Geolocation", "maps", "Geolocalização de IP com país, cidade e fuso horário.", "IP geolocation with country, city and time zone.", "https://docs.abstractapi.com/api/ip-geolocation", "https://ipgeolocation.abstractapi.com/v1/", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], [], "Termos da Abstract; confirma o plano gratuito.", "check", ["ipapi", "ipinfo"]],
+  ["thecolorapi", "The Color API", "development", "Conversão de cores, esquemas e nomes a partir de um valor.", "Colour conversion, schemes and names from a value.", "https://www.thecolorapi.com/docs", "https://www.thecolorapi.com/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Serviço aberto; confirma os termos.", "check", ["colormind"]],
+  ["colormind", "Colormind", "development", "Geração de paletas de cores a partir de um modelo.", "Colour palette generation from a model.", "https://colormind.io/api-access/", "https://colormind.io/api/", "none", "free", "yes", "no", "unknown", ["REST"], ["JSON"], [], "Termos do Colormind; confirma a utilização comercial.", "check", ["thecolorapi"]],
+  ["pexels", "Pexels API", "images", "Fotografias e vídeos gratuitos com pesquisa e coleções.", "Free photos and videos with search and collections.", "https://www.pexels.com/api/documentation/", "https://api.pexels.com/v1/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Licença Pexels; atribuição recomendada.", "check", ["unsplash", "openverse"]],
+  ["unsplash", "Unsplash API", "images", "Fotografias de alta resolução, coleções e tópicos.", "High-resolution photos, collections and topics.", "https://unsplash.com/documentation", "https://api.unsplash.com/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Licença Unsplash; atribuição necessária.", "check", ["pexels", "openverse"]],
+  ["giphy", "GIPHY API", "images", "GIFs, stickers e trending com pesquisa e metadados.", "GIFs, stickers and trending content with search and metadata.", "https://developers.giphy.com/docs/api/", "https://api.giphy.com/v1/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos da GIPHY; atribuição necessária.", "check", ["openverse"]],
+  ["openverse", "Openverse API", "images", "Pesquisa de imagens e áudio com licenças abertas.", "Search openly licensed images and audio.", "https://api.openverse.org/v1/", "https://api.openverse.org/v1/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Licenças por item; confirma antes de reutilizar.", "check", ["pexels", "unsplash"]],
+  ["openaq", "OpenAQ", "science", "Medições de qualidade do ar de estações públicas.", "Air quality measurements from public stations.", "https://docs.openaq.org/", "https://api.openaq.org/v3/", "key", "free", "limited", "no", "yes", ["REST"], ["JSON"], [], "Dados abertos; confirma a licença por fonte.", "check", ["open-meteo"]],
+  ["carbon-intensity", "Carbon Intensity", "science", "Intensidade de carbono da rede elétrica britânica.", "Carbon intensity of the British electricity grid.", "https://carbon-intensity.github.io/api-definitions/", "https://api.carbonintensity.org.uk/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados abertos do National Grid ESO.", "check", ["openaq"]],
+  ["uk-police", "UK Police Data", "public-data", "Crimes, forças policiais e resultados por localização.", "Crimes, police forces and outcomes by location.", "https://data.police.uk/docs/", "https://data.police.uk/api/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Open Government Licence; atribuição necessária.", "check", ["data-gov"]],
+  ["data-gov", "Data.gov", "public-data", "Catálogo de conjuntos de dados públicos dos Estados Unidos. A API CKAN antiga é só leitura; o Catalog API é a via atual.", "Catalogue of United States public datasets. The old CKAN API is read-only; the Catalog API is the current route.", "https://resources.data.gov/catalog-api", "https://api.gsa.gov/technology/datagov/v4/", "key", "free", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos federais; confirma a licença por conjunto.", "check", ["data-europa"]],
+  ["data-europa", "data.europa.eu", "public-data", "Catálogo europeu de dados abertos e metadados.", "European open data catalogue and metadata.", "https://data.europa.eu/api/hub/search/", "https://data.europa.eu/api/hub/search/", "none", "free", "yes", "no", "unknown", ["REST"], ["JSON"], [], "Licenças por conjunto; confirma antes de reutilizar.", "check", ["data-gov"]],
+  ["football-data", "football-data.org", "games", "Competições, equipas e resultados de futebol.", "Football competitions, teams and results.", "https://www.football-data.org/documentation/quickstart", "https://api.football-data.org/v4/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma a licença dos dados.", "check", ["balldontlie"]],
+  ["balldontlie", "Ball Dont Lie", "games", "Equipas, jogadores e estatísticas da NBA.", "NBA teams, players and statistics.", "https://www.balldontlie.io/", "https://api.balldontlie.io/v1/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma a licença dos dados.", "check", ["football-data"]],
+  ["jolpica", "Jolpica F1", "games", "Dados históricos de Fórmula 1 no formato Ergast.", "Historical Formula 1 data in the Ergast format.", "https://github.com/jolpica/jolpica-f1", "https://api.jolpi.ca/ergast/f1/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados abertos; confirma a licença do projeto.", "check", ["football-data"]],
+  ["openfoodfacts", "Open Food Facts", "public-data", "Produtos alimentares, ingredientes e informação nutricional.", "Food products, ingredients and nutrition information.", "https://openfoodfacts.github.io/openfoodfacts-server/api/", "https://world.openfoodfacts.org/api/v2/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Open Database License; atribuição necessária.", "check", ["openbrewerydb"]],
+  ["openbrewerydb", "Open Brewery DB", "public-data", "Cervejarias, localizações e tipos de estabelecimento.", "Breweries, locations and establishment types.", "https://www.openbrewerydb.org/documentation", "https://api.openbrewerydb.org/v1/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados abertos; confirma a licença do projeto.", "check", ["openfoodfacts"]],
+  ["cocktaildb", "TheCocktailDB", "public-data", "Receitas de cocktails, ingredientes e copos.", "Cocktail recipes, ingredients and glassware.", "https://www.thecocktaildb.com/api.php", "https://www.thecocktaildb.com/api/json/v1/1/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma a chave de teste.", "check", ["themealdb"]],
+  ["themealdb", "TheMealDB", "public-data", "Receitas, categorias e ingredientes de refeições.", "Meal recipes, categories and ingredients.", "https://www.themealdb.com/api.php", "https://www.themealdb.com/api/json/v1/1/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma a chave de teste.", "check", ["cocktaildb"]],
+  ["quotable", "Quotable", "public-data", "Citações, autores e tags para conteúdo editorial.", "Quotes, authors and tags for editorial content.", "https://github.com/lukePeavey/quotable", "https://api.quotable.io/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados abertos; confirma a licença do projeto.", "check", ["zenquotes"]],
+  ["zenquotes", "ZenQuotes", "public-data", "Citações inspiradoras e autores.", "Inspirational quotes and authors.", "https://zenquotes.io/", "https://zenquotes.io/api/", "none", "free", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma os limites.", "check", ["quotable"]],
+  ["advice-slip", "Advice Slip", "public-data", "Pequenos conselhos aleatórios com pesquisa.", "Small random advice entries with search.", "https://api.adviceslip.com/", "https://api.adviceslip.com/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma a licença.", "check", ["quotable"]],
+  ["dog-ceo", "Dog CEO", "public-data", "Imagens de cães por raça e sub-raça.", "Dog images by breed and sub-breed.", "https://dog.ceo/dog-api/documentation/", "https://dog.ceo/api/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Imagens de fontes públicas; confirma a licença.", "check", ["cat-fact"]],
+  ["cat-fact", "Cat Fact", "public-data", "Factos aleatórios sobre gatos.", "Random facts about cats.", "https://catfact.ninja/", "https://catfact.ninja/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma a licença.", "check", ["dog-ceo"]],
+  ["randomuser", "Random User Generator", "testing", "Utilizadores fictícios com nomes, moradas e fotografias.", "Fictional users with names, addresses and photos.", "https://randomuser.me/documentation", "https://randomuser.me/api/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON"], [], "Dados fictícios; confirma os termos.", "check", ["dummyjson"]],
+  ["ipify", "ipify", "development", "Devolve o endereço IP público do cliente.", "Returns the client's public IP address.", "https://www.ipify.org/", "https://api.ipify.org/", "none", "free", "yes", "no", "yes", ["REST"], ["JSON", "text"], [], "Serviço aberto; confirma os limites.", "check", ["ipinfo"]],
+  ["ipinfo", "IPinfo", "maps", "Geolocalização, ASN e dados de rede por endereço IP.", "Geolocation, ASN and network data by IP address.", "https://ipinfo.io/developers", "https://ipinfo.io/", "key", "freemium", "limited", "no", "unknown", ["REST"], ["JSON"], [], "Termos do IPinfo; confirma o plano gratuito.", "check", ["ipapi"]],
+  ["exchangerate-host", "ExchangeRate.host", "finance", "Taxas de câmbio e conversão entre moedas.", "Exchange rates and currency conversion.", "https://exchangerate.host/documentation", "https://api.exchangerate.host/", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma a licença das taxas.", "check", ["frankfurter", "fixer"]],
+  ["fixer", "Fixer", "finance", "Taxas de câmbio históricas e atuais.", "Historical and current exchange rates.", "https://fixer.io/documentation", "https://data.fixer.io/api/", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], [], "Termos do fornecedor; confirma o plano gratuito.", "check", ["frankfurter", "exchangerate-host"]],
+  ["mistral", "Mistral API", "llm", "Modelos Mistral para texto, embeddings e ferramentas.", "Mistral models for text, embeddings and tools.", "https://docs.mistral.ai/", "https://api.mistral.ai/v1", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], ["mistral-ts", "mistral-python"], "Termos do fornecedor.", "check", ["openai", "anthropic"]],
+  ["cohere", "Cohere API", "llm", "Geração, embeddings e reranking para aplicações de linguagem.", "Generation, embeddings and reranking for language applications.", "https://docs.cohere.com/", "https://api.cohere.com/v2", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], ["cohere-ts", "cohere-python"], "Termos do fornecedor.", "check", ["openai", "mistral"]],
+  ["deepgram", "Deepgram API", "audio", "Transcrição, diarização e voz em tempo real.", "Transcription, diarisation and real-time voice.", "https://developers.deepgram.com/", "https://api.deepgram.com/v1", "key", "freemium", "limited", "unknown", "unknown", ["REST", "WebSocket"], ["JSON"], ["deepgram-js", "deepgram-python"], "Termos do fornecedor.", "check", ["assemblyai", "elevenlabs"]],
+  ["assemblyai", "AssemblyAI API", "audio", "Transcrição, resumos e análise de áudio.", "Transcription, summaries and audio analysis.", "https://www.assemblyai.com/docs/", "https://api.assemblyai.com/v2", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], ["assemblyai-js", "assemblyai-python"], "Termos do fornecedor.", "check", ["deepgram"]],
+  ["stability", "Stability AI API", "images", "Geração e edição de imagens com modelos Stability.", "Image generation and editing with Stability models.", "https://platform.stability.ai/docs/api-reference", "https://api.stability.ai/v2beta", "key", "freemium", "limited", "unknown", "unknown", ["REST"], ["JSON"], ["stability-python"], "Termos do fornecedor.", "check", ["fal", "replicate"]],
+];
+
+export const APIS_037: ApiEntry[] = ROWS.map(
+  ([id, name, category, summaryPt, summaryEn, docsUrl, baseUrl, auth, pricing, freeTier, cardRequired, cors, protocols, formats, sdk, dataLicense, commercial, alternatives]) => ({
+    id,
+    name,
+    category,
+    summaryPt,
+    summaryEn,
+    docsUrl,
+    baseUrl,
+    auth,
+    pricing,
+    freeTier,
+    cardRequired,
+    cors,
+    protocols,
+    formats,
+    sdk,
+    dataLicense,
+    commercial,
+    playground: false,
+    verifiedAt: VERIFIED,
+    alternatives,
+  }),
+);

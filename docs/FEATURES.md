@@ -1,0 +1,118 @@
+# Features and honest state — 0.69.0 public edition
+
+Counts below are derived from the catalogue modules (`lib/stats.ts` / `scripts/catalog-stats.mjs`)
+on 2026-12-15. They come from the data in this tree, not from older notes.
+
+## Catalogue and discovery
+
+| Area | State | Scale |
+| --- | --- | --- |
+| Universal catalogue | implemented, typed, unit-tested | **1,131 unique resources** (1,149 raw rows, 18 duplicate URLs skipped), 647 open source, 942 free to use |
+| Resource pages | implemented | stable slug page per resource, JSON-LD, official links, metadata, verification state |
+| Search and command palette | implemented, unit-tested | PT/EN synonyms, intent expansion, filters by price, licence, platform, tag and compatibility |
+| Editorial selections | implemented | criteria and rationale shown per pick; `/collections` |
+| Favourites, compare, stack builder, packs | implemented | local-only; up to 4 in compare |
+| Link verification | implemented, pipeline executed | `lib/data/verification.json`; ok, redirect, restricted, TLS and network failure are distinct |
+
+## Catalogue breadth (from `STATS`)
+
+| Domain | Entries |
+| --- | ---: |
+| Developer tools | 738 |
+| Skills / agents | 289 |
+| APIs | 105 |
+| Prompts | 103 |
+| Documentation | 91 |
+| SDKs | 73 |
+| Packages | 61 |
+| Services | 60 |
+| Communities | 60 |
+| MCPs | 47 |
+| Effects | 45 |
+| Repositories | 30 |
+| Ideas | 29 |
+| Motion presets | 24 |
+| Feed items / sources | 24 / 12 |
+| Styles | 23 |
+| Materials | 18 |
+| Career | 15 |
+| Textures | 13 |
+| Challenges | 12 |
+| Typefaces / palettes | 12 / 8 |
+| Icon index | 45,669 icons across 9 sets |
+| Fonts | 16 WOFF2 files, 12 families |
+
+## Universal library
+
+| Area | State | Scale |
+| --- | --- | --- |
+| Library total | implemented | **736 entries**: 119 interactive demos, 617 verified external references; 466 components, 77 effects, 30 video, 96 inspiration, 67 3D |
+| Previews in the public edition | implemented, policy | third-party website captures are **not redistributed**; cards show an honest pending-preview state with the official link |
+| Brand marks in the public edition | implemented, policy | third-party logos are **not redistributed**; self-drawn monograms and text names are used (`/brands` explains the policy) |
+| Repository cards in the public edition | implemented, policy | OpenGraph images excluded; cards show name, description and official link |
+
+## Creative and media
+
+| Area | State | Scale |
+| --- | --- | --- |
+| Effect Atlas | implemented | **45 effects** with self-hosted live demos, families, cost and reduced-motion fallback |
+| Signature Lab | implemented | 20 advanced demos (WebGL, Canvas, CSS) and presets |
+| Video Playground | implemented | 24 motion presets, local PNG/WebM export where supported |
+| Creative Mixer | implemented | scene, palette, material, typography and motion; deterministic CSS/HTML export with `--mx-*` tokens |
+| Creative Boards | implemented | saved collections with note, tags, full prompt, spec and JSON/CSS/tokens/Markdown export; hand-off to Build My Vision / Workspace |
+| Prompt Studio and glossary | implemented | 103 original prompts with variables, copy, export and local studio |
+
+## Security hub
+
+| Area | State | Scale |
+| --- | --- | --- |
+| Security taxonomy | implemented | **20 areas**, 79 classified resources |
+| Security trails | implemented, locally progressive | 12 beginner-to-advanced trails with exercises and self-assessment |
+| Security Lab | implemented, local-only | **13 labs**, fictional data, bilingual diagrams, no offensive tools |
+| Security prompts | implemented, bilingual | **14 prompts** with scope and stop conditions |
+| Research cases | editorial only | 4 cases, no download or circumvention links |
+
+## Assistant
+
+| Area | State |
+| --- | --- |
+| Retrieval | local BM25 + intents + domain hints; no embedding service |
+| Security rule | threat-analysis references are excluded from recommendations and beginner rankings; tested |
+| Structured answers | recommendation, why, steps, parameters, verification, limits |
+| No provider / public default | deterministic catalogue-search fallback; no invented answer; `AI_DISABLED=1` returns 503 |
+| History | opt-in, local only |
+| Provider control | `AI_DISABLED=1`; server-only keys; never in `NEXT_PUBLIC_*` |
+
+## Project architect and Workspace
+
+| Area | State |
+| --- | --- |
+| Build My Vision (`/vision`) | deterministic plan from a natural-language idea with real catalogue sources, steps and acceptance criteria; stores nothing remotely |
+| Build project (`/build`) | guided project creation from idea to Workspace |
+| Workspace | local projects, tools, notes, tasks; Markdown/JSON export and import; no accounts or sync |
+
+## Platform
+
+| Area | State |
+| --- | --- |
+| Themes | Matrix Dark and Light, ink/paper variants, text-size and transparency controls |
+| Motion | quality tiers, reduced-motion support, Matrix rain and particles switch off together |
+| Internationalisation | PT-PT default, EN edition; rendered-route audit for key routes |
+| PWA | manifest, icons, production service worker; no offline write promises |
+| Accessibility | axe audit on public routes; WCAG A/AA targets; no screen-reader validation |
+| Data portability | local JSON export/import for settings, favourites, saved items and workspace |
+| Privacy | no accounts, no analytics, no remote fonts; see `docs/PRIVACY.md` |
+| Systems and compatibility | `/systems` shows declared OS, browser-platform and runtime targets; declared is not tested |
+
+## Known limitations
+
+- Link verification confirms reachability, not that a product still does what the summary says.
+- Some resources are deliberately marked for review: restricted bot access, TLS chains the
+  local store cannot validate, or an unverified licence.
+- Public edition: third-party brand marks, website captures and repository cards are excluded.
+- The AI provider path is disabled publicly; it was exercised on the development seed and its
+  quality report is not part of this public repository.
+- CSP still needs `'unsafe-inline'`; a public multi-instance AI deployment is not approved.
+- WebKit in Playwright is not Safari; no physical phone, physical GPU or screen-reader review.
+- The dedicated rigid-body physics demo is not implemented; spring/magnetic interactions and
+  fluid motion are.

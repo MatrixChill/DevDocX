@@ -1,0 +1,2474 @@
+@import "tailwindcss";
+@import "./styles/interaction.css";
+@import "./styles/motion.css";
+@import "./styles/experience.css";
+@import "./styles/showcase.css";
+@import "./styles/preview.css";
+@import "./styles/controls.css";
+
+/* nexus.css and designlab.css are route-scoped: only the pages that render
+   them import them, so every other page ships less blocking CSS. */
+
+/* ------------------------------------------------------------------
+   DevDocX design tokens
+   Three themes: ink (default dark), paper (light), amoled (pure black).
+   Identity: Matrix green signal (#00FF41) on charcoal, with a deeper
+   secondary green (#00C853) and a near-black green tint in surfaces.
+   Accent means interaction, never decoration.
+------------------------------------------------------------------ */
+
+:root {
+  --bg: #080b09;
+  --bg-deep: #050806;
+  --surface: #0b0f0c;
+  --surface-2: #101511;
+  --surface-3: #161c17;
+  --line: rgba(214, 255, 226, 0.09);
+  --line-strong: rgba(214, 255, 226, 0.17);
+  --fg: #eef4ee;
+  --fg-muted: #b3bfb5;
+  --fg-faint: #98a59c;
+  --accent: #00ff41;
+  --accent-ink: #03140a;
+  --accent-soft: rgba(0, 255, 65, 0.1);
+  --accent-2: #00c853;
+  --accent-deep: #003b15;
+  --copper: #7fd6a0;
+  --ok: #4ade80;
+  --warn: #e8c56a;
+  --danger: #f2796b;
+  --ring: rgba(0, 255, 65, 0.5);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  --glass: rgba(11, 15, 12, 0.62);
+  /* Type scale multiplier, driven by the text-size preference. */
+  --ts: 1;
+  color-scheme: dark;
+}
+
+/* Text size preference. Only type scales: spacing and layout stay fixed,
+   so a larger scale never produces overlapping chrome. */
+[data-textsize="comfortable"] { --ts: 1.08; }
+[data-textsize="large"] { --ts: 1.16; }
+
+[data-theme="paper"] {
+  --bg: #f1f5ef;
+  --bg-deep: #e7ede4;
+  --surface: #fbfdf9;
+  --surface-2: #eef3ea;
+  --surface-3: #e2e9dd;
+  --line: rgba(12, 40, 22, 0.12);
+  --line-strong: rgba(12, 40, 22, 0.24);
+  --fg: #0d1a12;
+  --fg-muted: #3d4d42;
+  --fg-faint: #52624f;
+  --accent: #056a2c;
+  --accent-ink: #f2fff5;
+  --accent-soft: rgba(6, 122, 51, 0.1);
+  --accent-2: #07723a;
+  --accent-deep: #d6ecdb;
+  --copper: #276b46;
+  --ok: #106b3a;
+  --warn: #7d5a08;
+  --danger: #b0362a;
+  --ring: rgba(6, 122, 51, 0.45);
+  --shadow: 0 24px 50px -32px rgba(20, 40, 25, 0.28);
+  --glass: rgba(251, 253, 249, 0.72);
+  color-scheme: light;
+}
+
+/* Stage-scoped palette. A preview or a 3D scene may keep its own colour
+   scheme in either page theme; text inside it must never inherit a foreground
+   intended for the page surface. These tokens are the only source for the
+   spatial hero and for demo stages that need an isolated palette. */
+:root,
+[data-theme="ink"],
+[data-theme="amoled"] {
+  --stage-bg: #040806;
+  --stage-bg-deep: #020604;
+  --stage-surface: rgba(5, 14, 9, 0.74);
+  --stage-glass: rgba(8, 22, 14, 0.56);
+  --stage-fg: #f3fff7;
+  --stage-muted: #c3d8c8;
+  --stage-faint: #9db4a6;
+  --stage-line: rgba(205, 255, 224, 0.2);
+  --stage-line-strong: rgba(205, 255, 224, 0.36);
+  --stage-accent: #00ff41;
+  --stage-accent-ink: #03140a;
+  --stage-accent-soft: rgba(0, 255, 65, 0.14);
+  --stage-shadow: rgba(0, 0, 0, 0.55);
+  --stage-overlay: rgba(3, 8, 5, 0.9);
+  --stage-overlay-soft: rgba(3, 8, 5, 0.5);
+  --stage-sheen: rgba(255, 255, 255, 0.4);
+  --stage-grid: rgba(0, 255, 65, 0.11);
+  --stage-code: rgba(4, 8, 6, 0.9);
+  --stage-legend-metal: #d5e3d8;
+  --stage-legend-glass: #9ef7c2;
+  --stage-legend-holo: #73dfff;
+  --stage-scan: rgba(0, 0, 0, 0.16);
+}
+
+/* Matrix Light is not an inversion: it is a daylight optical stage with
+   emerald signal, pale glass and soft contact shadows. */
+[data-theme="paper"] {
+  --stage-bg: #e8f1e7;
+  --stage-bg-deep: #dce8dc;
+  --stage-surface: rgba(255, 255, 255, 0.78);
+  --stage-glass: rgba(255, 255, 255, 0.62);
+  --stage-fg: #0a2415;
+  --stage-muted: #2f4d3a;
+  --stage-faint: #3f5f4a;
+  --stage-line: rgba(8, 70, 32, 0.18);
+  --stage-line-strong: rgba(8, 70, 32, 0.34);
+  --stage-accent: #067a33;
+  --stage-accent-ink: #f2fff5;
+  --stage-accent-soft: rgba(6, 122, 51, 0.12);
+  --stage-shadow: rgba(16, 55, 34, 0.26);
+  --stage-overlay: rgba(240, 248, 241, 0.92);
+  --stage-overlay-soft: rgba(240, 248, 241, 0.55);
+  --stage-sheen: rgba(255, 255, 255, 0.85);
+  --stage-grid: rgba(6, 122, 51, 0.14);
+  --stage-code: rgba(250, 255, 250, 0.92);
+  --stage-legend-metal: #3f5f4a;
+  --stage-legend-glass: #067a33;
+  --stage-legend-holo: #0b6f8a;
+  --stage-scan: rgba(8, 55, 30, 0.07);
+}
+
+[data-theme="amoled"] {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --surface: #060607;
+  --surface-2: #0b0b0d;
+  --surface-3: #121214;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --fg: #f4f3ee;
+  --fg-muted: #a1a6ab;
+  --fg-faint: #8d9298;
+  --accent: #00ff41;
+  --accent-ink: #021207;
+  --accent-soft: rgba(0, 255, 65, 0.1);
+  --accent-2: #00c853;
+  --copper: #7fd6a0;
+  --glass: rgba(6, 6, 7, 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-accent-deep: var(--accent-deep);
+  --color-copper: var(--copper);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-display), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    /* No global smooth scroll: it made filter changes and "back" feel like a
+       long slide instead of an instant, predictable move. Anchor targets below
+       opt in with `scroll-behavior: smooth` when motion is allowed. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html {
+    background: var(--bg);
+  }
+
+  body {
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300ff41' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px 6px;
+    padding-right: 28px;
+  }
+
+  img, svg {
+    display: block;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+    border: 3px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--fg-faint);
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: calc(12px * var(--ts));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+
+  /* ----------------------------------------------------------------
+     Semantic type roles. Every one multiplies --ts, so the text-size
+     preference scales type without touching spacing or layout.
+  ---------------------------------------------------------------- */
+  .t-hero {
+    font-family: var(--font-serif);
+    font-size: calc(clamp(2.9rem, 5.6vw, 4rem) * var(--ts));
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .t-page {
+    font-family: var(--font-serif);
+    font-size: calc(clamp(2rem, 3.6vw, 2.5rem) * var(--ts));
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+  .t-section {
+    font-family: var(--font-serif);
+    font-size: calc(clamp(1.45rem, 2.2vw, 1.75rem) * var(--ts));
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+  .t-card {
+    font-size: calc(1.0625rem * var(--ts));
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+  .t-body {
+    font-size: calc(1rem * var(--ts));
+    line-height: 1.7;
+    color: var(--fg-muted);
+  }
+  .t-small {
+    font-size: calc(0.875rem * var(--ts));
+    line-height: 1.6;
+    color: var(--fg-muted);
+  }
+  .t-label {
+    font-size: calc(0.75rem * var(--ts));
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    color: var(--fg-faint);
+  }
+  .measure { max-width: 66ch; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid var(--line);
+  }
+
+  /* Liquid-glass inspired edge: specular top highlight + inset rim.
+     Deliberately subtle so dense tables stay readable. */
+  .glass-edge {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.34),
+      rgba(255, 255, 255, 0.05) 28%,
+      transparent 55%,
+      rgba(201, 242, 77, 0.18)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .dotgrid {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--fg) 11%, transparent) 0.6px,
+      transparent 0.6px
+    );
+    background-size: 18px 18px;
+  }
+
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), transparent);
+  }
+
+  .prose-tight p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    font-size: calc(1rem * var(--ts));
+    color: var(--fg-muted);
+  }
+
+  .prose-tight a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line-strong);
+  }
+  .prose-tight a:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .surface-hover {
+    transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out);
+  }
+  .surface-hover:hover {
+    background: var(--surface-2);
+    border-color: var(--line-strong);
+  }
+  .lift {
+    transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+  }
+  .clip-fade {
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+}
+
+@keyframes ddx-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ddx-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes ddx-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(220%); }
+}
+
+@keyframes ddx-spin {
+  to { transform: rotate(360deg); }
+}
+
+.anim-in {
+  animation: ddx-fade-up 420ms var(--ease-out) both;
+}
+
+.live-dot {
+  animation: ddx-pulse 2.6s ease-in-out infinite;
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    color-mix(in oklab, var(--fg) 8%, transparent),
+    transparent
+  );
+  animation: ddx-sweep 1.6s linear infinite;
+}
+
+/* ------------------------------------------------------------------
+   Atmosphere: ambient light behind the whole app.
+   Static layers only; motion is a slow CSS transform, never a JS loop.
+------------------------------------------------------------------ */
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.atmosphere-grid {
+  position: absolute;
+  inset: -1px;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 10%, transparent 70%);
+  opacity: 0.5;
+}
+
+.atmosphere-orb {
+  position: absolute;
+  border-radius: 999px;
+  /* The radial gradient already has a soft falloff. A 90px blur over a 620px
+     layer forced the compositor to re-blur a large surface every frame. */
+  will-change: transform;
+}
+
+.atmosphere-orb-a {
+  left: -220px;
+  top: -180px;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle at 45% 45%, color-mix(in oklab, var(--accent) 26%, transparent), transparent 66%);
+  opacity: 0.55;
+  animation: ddx-drift-a 30s ease-in-out infinite alternate;
+}
+
+.atmosphere-orb-b {
+  right: -240px;
+  top: 14%;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle at 55% 40%, color-mix(in oklab, var(--accent-2) 20%, transparent), transparent 68%);
+  opacity: 0.4;
+  animation: ddx-drift-b 38s ease-in-out infinite alternate;
+}
+
+.atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="paper"] .atmosphere-orb-a { opacity: 0.32; }
+[data-theme="paper"] .atmosphere-orb-b { opacity: 0.22; }
+[data-theme="paper"] .atmosphere-grain { opacity: 0.02; }
+
+/* ------------------------------------------------------------------
+   Glass surfaces. Three tiers, used deliberately:
+   - glass-bar    persistent chrome (header, command palette)
+   - glass-panel  one or two focal panels per page
+   - glass-chip   small inline controls
+------------------------------------------------------------------ */
+
+.glass-panel {
+  position: relative;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--surface) 80%, transparent),
+    color-mix(in oklab, var(--surface-2) 64%, transparent)
+  );
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 40px 90px -60px rgba(0, 0, 0, 0.85);
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.04) 30%,
+    transparent 60%,
+    color-mix(in oklab, var(--accent) 22%, transparent)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+[data-theme="paper"] .glass-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(244, 242, 234, 0.72));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 60px -48px rgba(30, 30, 20, 0.45);
+}
+
+.glass-bar {
+  background: color-mix(in oklab, var(--bg) 72%, transparent);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+}
+
+.glass-chip {
+  background: color-mix(in oklab, var(--surface-2) 70%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* A moving sheen for focal cards. Opacity only on hover, so it is free at rest. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.07) 46%, transparent 58%);
+  transform: translateX(-60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
+}
+.sheen:hover::after {
+  opacity: 1;
+  animation: ddx-sheen 1.1s var(--ease-out);
+}
+
+.edge-glow {
+  position: relative;
+}
+.edge-glow::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 55%, transparent), transparent);
+  pointer-events: none;
+}
+
+.hero-type {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.01;
+  font-size: calc(clamp(2.9rem, 5.6vw, 4.05rem) * var(--ts));
+  text-wrap: balance;
+}
+
+.accent-underline {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--accent) 62%, transparent),
+    color-mix(in oklab, var(--accent) 24%, transparent)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 0.12em;
+  background-position: 0 96%;
+  padding-bottom: 0.04em;
+}
+
+/* Guides vs direct mode: the same content, two densities. */
+[data-level="guided"] .level-direct-only { display: none !important; }
+[data-level="direct"] .level-guided-only { display: none !important; }
+
+@keyframes ddx-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(60px, 50px, 0) scale(1.08); }
+}
+
+@keyframes ddx-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(-70px, -40px, 0) scale(0.96); }
+}
+
+@keyframes ddx-sheen {
+  from { transform: translateX(-60%); }
+  to { transform: translateX(60%); }
+}
+
+@keyframes ddx-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ddx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.reveal {
+  animation: ddx-reveal 620ms var(--ease-out) both;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-scroll {
+      animation: ddx-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 26%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Liquid glass surface (components/glass.tsx)
+   Three layers: tinted body, refracted rim, pointer-tracked specular.
+   The rim is distorted by an SVG displacement filter, which is what
+   makes the edge read as a lens instead of a 1px border.
+------------------------------------------------------------------- */
+.ddx-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    158deg,
+    color-mix(in oklab, var(--surface) 78%, transparent),
+    color-mix(in oklab, var(--surface-2) 58%, transparent)
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 30px 80px -60px rgba(0, 0, 0, 0.9);
+}
+
+.ddx-glass__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.06) 28%,
+    transparent 58%,
+    color-mix(in oklab, var(--accent) 30%, transparent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.85;
+}
+
+.ddx-glass--refract .ddx-glass__rim {
+  filter: url(#ddx-refract);
+}
+
+.ddx-glass__specular {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    240px circle at var(--gx) var(--gy),
+    color-mix(in oklab, var(--accent) 22%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 0;
+}
+
+.ddx-glass:hover .ddx-glass__specular,
+.ddx-glass:focus-within .ddx-glass__specular {
+  opacity: 0.75;
+}
+
+.ddx-glass__content {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="paper"] .ddx-glass {
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.86), rgba(244, 242, 234, 0.7));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 26px 60px -52px rgba(30, 30, 20, 0.45);
+}
+
+/* ------------------------------------------------------------------
+   Orbit core (components/orbit-core.tsx)
+   A CSS 3D scene: three orbital planes, a translucent core and six
+   domain chips. No canvas, no WebGL, no per-frame JavaScript.
+------------------------------------------------------------------- */
+.orbit-frame {
+  overflow: hidden;
+}
+
+.orbit-scene {
+  position: relative;
+  display: flex;
+  min-height: 372px;
+  align-items: center;
+  justify-content: center;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --shift-x: 0px;
+  --shift-y: 0px;
+}
+
+.orbit-halo {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 30%,
+    color-mix(in oklab, var(--accent) 20%, transparent),
+    transparent 66%
+  );
+  filter: blur(34px);
+  opacity: 0.9;
+}
+
+.orbit-stage {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translate3d(var(--shift-x), var(--shift-y), 0);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--fg) 14%, transparent);
+  transform-style: preserve-3d;
+}
+
+.orbit-ring--outer {
+  inset: 5%;
+  transform: rotateX(74deg) rotateZ(0deg);
+  animation: orbit-spin 42s linear infinite;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 8%, transparent);
+}
+
+.orbit-ring--mid {
+  inset: 18%;
+  transform: rotateX(64deg) rotateY(18deg) rotateZ(20deg);
+  animation: orbit-spin-reverse 32s linear infinite;
+  border-color: color-mix(in oklab, var(--accent) 26%, transparent);
+}
+
+.orbit-ring--inner {
+  inset: 30%;
+  transform: rotateX(78deg) rotateZ(-14deg);
+  animation: orbit-spin 24s linear infinite;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--fg) 20%, transparent);
+}
+
+.orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  height: 92px;
+  width: 92px;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, var(--line));
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.4), transparent 42%),
+    radial-gradient(circle at 70% 80%, color-mix(in oklab, var(--accent) 32%, transparent), transparent 58%),
+    linear-gradient(160deg, color-mix(in oklab, var(--surface-3) 92%, transparent), var(--surface));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -14px 26px -18px rgba(0, 0, 0, 0.7),
+    0 24px 60px -28px color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+.orbit-core__glow {
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent), transparent 62%);
+  filter: blur(16px);
+}
+
+.orbit-core__mark {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--fg);
+  opacity: 0.92;
+}
+
+.orbit-core__shine {
+  position: absolute;
+  left: 18%;
+  top: 12%;
+  height: 22%;
+  width: 36%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+  filter: blur(5px);
+}
+
+.orbit-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--surface-2) 72%, transparent);
+  backdrop-filter: blur(10px);
+  padding: 4px 9px;
+  font-family: var(--font-code), monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  animation: orbit-bob 9s ease-in-out infinite;
+  box-shadow: 0 10px 24px -20px rgba(0, 0, 0, 0.9);
+}
+
+.orbit-node--a {
+  border-color: color-mix(in oklab, var(--accent) 34%, var(--line));
+  color: var(--fg);
+}
+
+.orbit-node--b {
+  border-color: color-mix(in oklab, var(--copper) 32%, var(--line));
+}
+
+.orbit-node--c {
+  border-color: color-mix(in oklab, var(--accent-2) 34%, var(--line));
+}
+
+.orbit-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-code), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotateX(74deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(74deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotateX(64deg) rotateY(18deg) rotateZ(20deg);
+  }
+  to {
+    transform: rotateX(64deg) rotateY(18deg) rotateZ(-340deg);
+  }
+}
+
+@keyframes orbit-bob {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -6px;
+  }
+}
+
+/* Manual "reduce effects" switch and reduced-motion safety net. */
+[data-effects="reduced"] .orbit-ring,
+[data-effects="reduced"] .orbit-node {
+  animation: none !important;
+}
+
+[data-effects="reduced"] .orbit-stage {
+  transform: none;
+  transition: none;
+}
+
+[data-effects="reduced"] .ddx-glass__specular {
+  display: none;
+}
+
+[data-effects="reduced"] .ddx-glass--refract .ddx-glass__rim {
+  filter: none;
+}
+
+[data-effects="reduced"] .orbit-halo {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-node {
+    animation: none !important;
+  }
+  .orbit-stage {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Matrix digital rain (components/digital-rain.tsx)
+   One decorative layer in the hero, fading out before it reaches text.
+------------------------------------------------------------------- */
+.hero-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 92%);
+}
+
+.digital-rain {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep the left column readable over the rain and the atmosphere. */
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -2rem -3rem -3rem;
+  z-index: -1;
+  background: radial-gradient(
+    120% 90% at 10% 30%,
+    color-mix(in oklab, var(--bg) 82%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+[data-effects="reduced"] .hero-rain {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rain {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Preference modes
+   data-transparency="reduced" keeps every surface opaque; data-focus="on"
+   removes decorative layers entirely. Both are real alternatives, not
+   hidden settings: the layout does not move when they change.
+------------------------------------------------------------------- */
+
+[data-transparency="reduced"] .ddx-glass,
+[data-transparency="reduced"] .glass-panel,
+[data-transparency="reduced"] .glass-bar,
+[data-transparency="reduced"] .glass-chip,
+[data-transparency="reduced"] .glass {
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+[data-transparency="reduced"] .ddx-glass__rim,
+[data-transparency="reduced"] .ddx-glass__specular,
+[data-transparency="reduced"] .glass-panel::before,
+[data-transparency="reduced"] .glass-edge::before {
+  display: none;
+}
+
+[data-transparency="reduced"] .ddx-glass--refract .ddx-glass__rim {
+  filter: none;
+}
+
+[data-focus="on"] .atmosphere,
+[data-focus="on"] .hero-rain,
+[data-focus="on"] .sheen::after,
+[data-focus="on"] .edge-glow::after {
+  display: none !important;
+}
+
+[data-focus="on"] .reveal,
+[data-focus="on"] .reveal-scroll,
+[data-focus="on"] .anim-in {
+  animation: none !important;
+}
+
+[data-focus="on"] .lift:hover,
+[data-focus="on"] .surface-hover:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-focus="on"] .focus-hide {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------
+   Optical orb (components/glass-orb.tsx)
+   A layered glass sphere: a lit core, a refractive shell, three orbital
+   rings, a slow specular sweep and a soft contact shadow. CSS only, so it
+   costs nothing on the main thread and degrades to a still image.
+------------------------------------------------------------------- */
+
+.orb-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 430px;
+  isolation: isolate;
+  --orb-tilt-x: 0deg;
+  --orb-tilt-y: 0deg;
+}
+
+.orb-aura {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 55%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 62%),
+    radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--accent-2) 18%, transparent), transparent 72%);
+  filter: blur(46px);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.orb-shell {
+  position: relative;
+  width: min(76%, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--orb-tilt-x)) rotateY(var(--orb-tilt-y));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.3), transparent 34%),
+    radial-gradient(circle at 68% 78%, color-mix(in oklab, var(--accent) 26%, transparent), transparent 56%),
+    conic-gradient(from 210deg, #07130c, #113524 22%, #040a06 46%, #0e2a1b 68%, #061009 90%, #07130c);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -30px 60px -30px rgba(0, 0, 0, 0.9),
+    inset 14px 0 40px -30px color-mix(in oklab, var(--accent) 60%, transparent),
+    0 50px 90px -50px rgba(0, 0, 0, 1),
+    0 0 90px -30px color-mix(in oklab, var(--accent) 40%, transparent);
+  z-index: 1;
+}
+
+.orb-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    color-mix(in oklab, var(--accent) 26%, transparent) 40deg,
+    transparent 120deg,
+    rgba(255, 255, 255, 0.16) 210deg,
+    transparent 290deg,
+    color-mix(in oklab, var(--accent-2) 20%, transparent) 340deg,
+    transparent 360deg
+  );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: orb-sheen 18s linear infinite;
+}
+
+.orb-shell::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08) 24%,
+    transparent 46%,
+    color-mix(in oklab, var(--accent) 55%, transparent) 78%,
+    rgba(255, 255, 255, 0.2)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.orb-core {
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 36%, rgba(210, 255, 220, 0.75), transparent 26%),
+    radial-gradient(circle at 55% 58%, color-mix(in oklab, var(--accent) 62%, transparent), transparent 62%),
+    radial-gradient(circle at 50% 50%, #0a2415, #030906 74%);
+  box-shadow:
+    0 0 40px -6px color-mix(in oklab, var(--accent) 45%, transparent),
+    inset 0 0 26px rgba(0, 0, 0, 0.7);
+  filter: blur(0.4px);
+  opacity: 0.92;
+}
+
+.orb-core::after {
+  content: "";
+  position: absolute;
+  inset: 8% 30% 70% 16%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(7px);
+  opacity: 0.6;
+}
+
+.orb-caustic {
+  position: absolute;
+  inset: 14% 12% 54% 30%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 40%, rgba(255, 255, 255, 0.3), transparent 62%);
+  filter: blur(14px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.orb-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 108%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--fg) 13%, transparent);
+  transform: rotateX(76deg) rotateZ(var(--ring-rot, 0deg));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orb-ring--a {
+  width: 106%;
+  border-color: color-mix(in oklab, var(--accent) 26%, transparent);
+  animation: orb-ring-a 40s linear infinite;
+}
+
+.orb-ring--b {
+  width: 92%;
+  transform: rotateX(64deg) rotateY(16deg) rotateZ(28deg);
+  border-color: color-mix(in oklab, var(--accent-2) 24%, transparent);
+  animation: orb-ring-b 54s linear infinite reverse;
+}
+
+.orb-ring--c {
+  width: 78%;
+  transform: rotateX(82deg) rotateZ(-16deg);
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--fg) 20%, transparent);
+  animation: orb-ring-c 34s linear infinite;
+}
+
+.orb-spark {
+  position: absolute;
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px 2px color-mix(in oklab, var(--accent) 60%, transparent);
+  z-index: 3;
+}
+
+.orb-spark--a { left: 12%; top: 38%; }
+.orb-spark--b { right: 9%; top: 58%; background: var(--accent-2); }
+.orb-spark--c { left: 46%; bottom: 6%; opacity: 0.7; }
+
+.orb-grid {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 30%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 18%, transparent 68%);
+  opacity: 0.28;
+  z-index: 4;
+  animation: orb-grid-drift 24s linear infinite;
+}
+
+.orb-shadow {
+  position: absolute;
+  bottom: 4%;
+  width: 54%;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.75), transparent 70%);
+  filter: blur(12px);
+  z-index: 0;
+}
+
+.orb-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: calc(12.5px * var(--ts));
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+@keyframes orb-sheen {
+  to { rotate: 360deg; }
+}
+@keyframes orb-ring-a {
+  from { transform: rotateX(76deg) rotateZ(0deg); }
+  to { transform: rotateX(76deg) rotateZ(360deg); }
+}
+@keyframes orb-ring-b {
+  from { transform: rotateX(64deg) rotateY(16deg) rotateZ(28deg); }
+  to { transform: rotateX(64deg) rotateY(16deg) rotateZ(388deg); }
+}
+@keyframes orb-ring-c {
+  from { transform: rotateX(82deg) rotateZ(-16deg); }
+  to { transform: rotateX(82deg) rotateZ(344deg); }
+}
+@keyframes orb-grid-drift {
+  to { background-position: 34px 34px; }
+}
+
+[data-effects="reduced"] .orb-shell::before,
+[data-effects="reduced"] .orb-ring,
+[data-effects="reduced"] .orb-grid {
+  animation: none !important;
+}
+
+[data-effects="reduced"] .orb-shell {
+  transform: none;
+  transition: none;
+}
+
+[data-effects="reduced"] .orb-aura {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-shell::before,
+  .orb-ring,
+  .orb-grid {
+    animation: none !important;
+  }
+  .orb-shell {
+    transform: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .orb-stage { max-height: 320px; }
+  .orb-shell { width: min(58%, 240px); }
+  .has-bottom-nav { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  /* The bar is a sibling of <main>, so its padding did not protect the
+     footer: at full scroll the last line sat 38 px under the bar at 390 px. */
+  .site-footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
+/* The bottom bar must never let dense page text bleed through a tap target. */
+.mobile-nav {
+  background: color-mix(in oklab, var(--bg) 96%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@media (max-width: 1023px) {
+  .orb-stage { max-height: 360px; }
+}
+
+/*
+ * WCAG 2.2 AA 2.5.8 (Target Size, Minimum): every pointer target is at least
+ * 24 × 24 CSS px. Inline links in prose are unaffected (min-height does not
+ * apply to non-replaced inline elements); chips, nav links and icon buttons
+ * gain the minimum hit area without changing their visual weight.
+ */
+:where(button, select, a[class], [role="button"]) {
+  min-height: 24px;
+}
+
+:where(button, [role="button"]) {
+  min-width: 24px;
+}
+
+
+/* ------------------------------------------------------------------
+   Route light (components/route-atmosphere.tsx)
+   Each section gets its own pair of hues; the palette, chrome and
+   typography stay the same. Static gradients: one paint, no loop.
+------------------------------------------------------------------ */
+:root {
+  --route-a: var(--accent);
+  --route-b: var(--accent-2);
+}
+
+[data-route="effects"] { --route-a: #00ffb2; --route-b: #22c9ff; }
+[data-route="vision"] { --route-a: #c8ff5e; --route-b: #00ff9d; }
+[data-route="skills"] { --route-a: #5cff9d; --route-b: #00c2a8; }
+[data-route="workspace"] { --route-a: #7fe3c0; --route-b: #3a8bff; }
+[data-route="nexus"] { --route-a: #00e0ff; --route-b: #7cffd4; }
+[data-route="prompts"] { --route-a: #b6ff6a; --route-b: #00ff41; }
+[data-route="learn"] { --route-a: #9ae6b4; --route-b: #37d67a; }
+[data-route="design"] { --route-a: #ffd479; --route-b: #ff8a5c; }
+[data-route="catalogue"] { --route-a: #a8ff60; --route-b: #00c853; }
+[data-route="assistant"] { --route-a: #00ff41; --route-b: #00d4ff; }
+[data-route="tools"] { --route-a: #d6ff8a; --route-b: #4ade80; }
+
+.route-light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 42% at 8% -6%, color-mix(in oklab, var(--route-a) 17%, transparent), transparent 68%),
+    radial-gradient(46% 38% at 96% 4%, color-mix(in oklab, var(--route-b) 13%, transparent), transparent 72%),
+    conic-gradient(from 200deg at 50% -12%, transparent 20%, color-mix(in oklab, var(--route-a) 6%, transparent) 46%, transparent 62%);
+  transition: background 600ms var(--ease-out);
+}
+
+[data-theme="paper"] .route-light { opacity: 0.5; }
+
+[data-transparency="reduced"] .route-light,
+[data-effects="off"] .route-light { display: none; }
+
+/* ------------------------------------------------------------------
+   Glass, second pass
+   A thicker rim, a caustic band that follows the pointer, and a
+   per-section tint. Text is never inside a filtered layer.
+------------------------------------------------------------------ */
+.ddx-glass {
+  background:
+    linear-gradient(158deg, color-mix(in oklab, var(--surface) 76%, transparent), color-mix(in oklab, var(--surface-2) 54%, transparent)),
+    radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--route-a) 8%, transparent), transparent 58%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    inset 0 0 48px -28px color-mix(in oklab, var(--route-a) 42%, transparent),
+    0 30px 80px -60px rgba(0, 0, 0, 0.9);
+}
+
+.ddx-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.9;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    color-mix(in oklab, var(--route-a) 10%, transparent) 44%,
+    transparent 60%
+  );
+  background-size: 220% 220%;
+  background-position: calc(var(--gx) * 0.85) calc(var(--gy) * 0.85);
+  mix-blend-mode: screen;
+}
+
+.ddx-glass__rim {
+  padding: 1.5px;
+  opacity: 0.95;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.08) 26%,
+    transparent 56%,
+    color-mix(in oklab, var(--route-a) 40%, transparent)
+  );
+}
+
+[data-theme="paper"] .ddx-glass::after { mix-blend-mode: multiply; opacity: 0.5; }
+
+/* A lighter glass for lists and grids that cannot mount the React surface. */
+.surface-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(162deg, color-mix(in oklab, var(--surface) 82%, transparent), color-mix(in oklab, var(--surface-2) 52%, transparent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 44px -38px rgba(0, 0, 0, 0.9);
+  transition: transform 240ms var(--ease-out), border-color 200ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface-card:hover,
+  .surface-card:focus-within {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--route-a) 30%, var(--line));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 26px 60px -40px rgba(0, 0, 0, 0.95),
+      0 0 0 1px color-mix(in oklab, var(--route-a) 12%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Titles and route transitions
+   The name `page-in` / `page-out` is what app/template.tsx hands to
+   React's ViewTransition; without these keyframes navigation would be
+   instantaneous (which is a valid fallback, not an error).
+------------------------------------------------------------------ */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes page-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+/* Transform only. Starting the title at opacity 0 made the LCP element
+   invisible for the whole animation, which pushed LCP by ~0.6 s. */
+@keyframes ddx-title-in {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .display {
+    animation: ddx-title-in 620ms var(--ease-out) both;
+    text-wrap: balance;
+  }
+}
+
+[data-effects="off"] .display,
+[data-effects="reduced"] .display {
+  animation: none;
+}
+
+/* ------------------------------------------------------------------
+   Page heroes
+   Every section header shares one structure; the class gives it the
+   route light, a masked grid and a single accent hairline so the top
+   of each page reads as designed rather than as a plain band.
+------------------------------------------------------------------ */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 150% at 6% -35%, color-mix(in oklab, var(--route-a) 13%, transparent), transparent 62%),
+    radial-gradient(80% 120% at 100% -20%, color-mix(in oklab, var(--route-b) 9%, transparent), transparent 66%);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 72% 96% at 72% 0%, #000 8%, transparent 74%);
+  opacity: 0.55;
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--route-a) 50%, transparent), transparent);
+  opacity: 0.7;
+}
+
+/* No text-shadow here: a 70px glow on the largest heading forced an expensive
+   paint on the element Lighthouse picks as LCP. The hero gradient already
+   carries the light. */
+
+[data-theme="paper"] .page-hero::before { opacity: 0.35; }
+
+
+/* ---------------------------------------------------------------- assistant */
+.assistant-thread {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% 0%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 100% 100%, color-mix(in oklab, var(--route-a, var(--accent)) 6%, transparent), transparent 72%);
+}
+
+.composer-glow {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.composer-glow:focus-within {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent) 42%, transparent),
+    0 12px 40px -24px color-mix(in oklab, var(--accent) 70%, transparent);
+}
+
+.send-orb {
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.send-orb:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.send-orb:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.stream-caret {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  margin-top: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  animation: caret-blink 1s steps(2, start) infinite;
+}
+
+.shimmer-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--accent) 22%, transparent),
+    transparent
+  );
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-caret,
+  .shimmer-line::after {
+    animation: none;
+  }
+  .send-orb:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion pass 1.1 — click-origin routes, word reveals, page motifs
+   All of it is decorative, transforms/clip-paths only, and every piece
+   disappears with reduced motion or a reduced graphics level.
+------------------------------------------------------------------ */
+
+.route-veil {
+  --veil-accent: var(--accent);
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  animation: route-veil-out 660ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
+}
+
+.route-veil[data-tone="copper"] { --veil-accent: #ecc47a; }
+.route-veil[data-tone="cyan"] { --veil-accent: #6fe6ff; }
+.route-veil[data-tone="teal"] { --veil-accent: #62e6c0; }
+.route-veil[data-tone="gold"] { --veil-accent: #ffd477; }
+
+.route-veil__wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at var(--veil-x) var(--veil-y), color-mix(in oklab, var(--veil-accent) 22%, transparent), transparent 38%),
+    repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in oklab, var(--veil-accent) 11%, transparent) 3px 4px),
+    color-mix(in oklab, var(--bg) 88%, transparent);
+  clip-path: circle(0 at var(--veil-x) var(--veil-y));
+  animation: route-veil-wash 660ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: clip-path, opacity;
+}
+
+.route-veil__mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 2px;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+
+.route-veil__mask i {
+  flex: 1;
+  background:
+    linear-gradient(180deg, transparent, color-mix(in oklab, var(--veil-accent) 28%, transparent) 32%, transparent 82%),
+    repeating-linear-gradient(180deg, transparent 0 13px, color-mix(in oklab, var(--veil-accent) 11%, transparent) 13px 14px);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: route-slat 430ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--slat) * 18ms) both;
+}
+
+.route-veil__scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--veil-accent);
+  box-shadow: 0 0 30px 8px color-mix(in oklab, var(--veil-accent) 45%, transparent);
+  opacity: 0.8;
+  animation: route-scan 560ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.route-veil__ring {
+  position: absolute;
+  left: var(--veil-x);
+  top: var(--veil-y);
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid color-mix(in oklab, var(--veil-accent) 75%, white);
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: route-ring 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.route-veil__particles { position: absolute; inset: 0; }
+
+.route-veil__particles i {
+  position: absolute;
+  left: var(--veil-x);
+  top: var(--veil-y);
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--veil-accent) 72%, white);
+  box-shadow: 0 0 9px color-mix(in oklab, var(--veil-accent) 70%, transparent);
+  animation: route-particle 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--p-delay) both;
+}
+
+.route-veil__type {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: min(86vw, 620px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  animation: route-type 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.route-veil__type b {
+  color: color-mix(in oklab, var(--veil-accent) 80%, white);
+  font-family: var(--font-code), monospace;
+  font-size: calc(10.5px * var(--ts));
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-shadow: 1px 0 color-mix(in oklab, var(--accent) 30%, transparent), -1px 0 color-mix(in oklab, #6fe6ff 28%, transparent);
+}
+
+.route-veil__type em {
+  color: color-mix(in oklab, var(--fg) 90%, white);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: clamp(30px, 7vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  text-transform: uppercase;
+  text-shadow: 0 0 38px color-mix(in oklab, var(--veil-accent) 25%, transparent);
+  animation: route-word 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes route-veil-out {
+  0%, 64% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes route-veil-wash {
+  0% { clip-path: circle(0 at var(--veil-x) var(--veil-y)); opacity: 0.98; }
+  58% { clip-path: circle(95vmax at var(--veil-x) var(--veil-y)); opacity: 0.52; }
+  100% { clip-path: circle(150vmax at var(--veil-x) var(--veil-y)); opacity: 0; }
+}
+
+@keyframes route-slat {
+  0% { transform: scaleY(0); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+@keyframes route-scan {
+  0% { transform: translateY(0); opacity: 0.9; }
+  100% { transform: translateY(100dvh); opacity: 0; }
+}
+
+@keyframes route-ring {
+  0% { transform: scale(0.2); opacity: 1; }
+  70% { opacity: 0.55; }
+  100% { transform: scale(48); opacity: 0; }
+}
+
+@keyframes route-particle {
+  0% { transform: translate(0, 0) scale(1.4); opacity: 0; }
+  22% { opacity: 1; }
+  100% { transform: translate(var(--px), var(--py)) scale(0.2); opacity: 0; }
+}
+
+@keyframes route-type {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.06); filter: blur(5px); }
+  36% { opacity: 1; }
+  72% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.98); filter: blur(0); }
+}
+
+@keyframes route-word {
+  0% { transform: scaleX(1.22); opacity: 0; letter-spacing: 0.04em; }
+  48% { transform: scaleX(1); opacity: 1; }
+  100% { opacity: 0; letter-spacing: -0.08em; }
+}
+
+[data-effects="reduced"] .route-veil,
+[data-effects="off"] .route-veil {
+  display: none;
+}
+
+/* Shared title: the heading keeps its identity between routes. */
+@supports (view-transition-name: none) {
+  .page-title,
+  .page-hero h1.display {
+    view-transition-name: page-title;
+  }
+
+  ::view-transition-old(page-title) {
+    animation: title-leave 260ms var(--ease-out) both;
+  }
+
+  ::view-transition-new(page-title) {
+    animation: title-arrive 460ms var(--ease-out) both;
+  }
+}
+
+@keyframes title-leave {
+  from { opacity: 1; transform: translateY(0); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-8px); filter: blur(3px); }
+}
+
+@keyframes title-arrive {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Word-by-word entrance. Transform only: the heading is never invisible. */
+.reveal-words {
+  display: inline;
+}
+
+.reveal-word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: word-unfold 620ms var(--ease-out) both;
+  animation-delay: calc(var(--word-index, 0) * 42ms);
+}
+
+@keyframes word-unfold {
+  from { transform: translate3d(0, 0.42em, 0) rotateX(-32deg); }
+  to { transform: translate3d(0, 0, 0) rotateX(0); }
+}
+
+[data-effects="reduced"] .reveal-word,
+[data-effects="off"] .reveal-word,
+[data-focus="on"] .reveal-word {
+  animation: none;
+}
+
+/* ---------------------------------------------------------- hero motifs */
+
+.hero-motif {
+  position: absolute;
+  right: max(1.5rem, 4vw);
+  top: 50%;
+  z-index: -1;
+  width: 340px;
+  height: 210px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.85;
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 82%, transparent);
+}
+
+@media (max-width: 900px) {
+  .hero-motif { display: none; }
+}
+
+.hero-motif--atlas .atlas-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border: 1px solid color-mix(in oklab, var(--accent) 34%, transparent);
+  border-radius: 50%;
+  transform: rotateX(64deg);
+  animation: atlas-spin 14s linear infinite;
+}
+
+.hero-motif--atlas .atlas-ring--b {
+  width: 210px;
+  height: 210px;
+  margin: -105px 0 0 -105px;
+  border-color: color-mix(in oklab, var(--accent-2) 26%, transparent);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+.hero-motif--atlas .atlas-ring--c {
+  width: 272px;
+  height: 272px;
+  margin: -136px 0 0 -136px;
+  border-color: color-mix(in oklab, var(--accent) 14%, transparent);
+  animation-duration: 30s;
+}
+
+.hero-motif--atlas .atlas-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, color-mix(in oklab, var(--accent) 75%, transparent), transparent 68%);
+  filter: blur(2px);
+  animation: atlas-breathe 5s ease-in-out infinite;
+}
+
+.hero-motif--atlas .atlas-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--accent) 70%, transparent);
+  animation: atlas-orbit 9s linear infinite;
+}
+
+.hero-motif--atlas .atlas-particle--1 { animation-duration: 13s; animation-delay: -3s; }
+.hero-motif--atlas .atlas-particle--2 { animation-duration: 7s; animation-delay: -1s; }
+.hero-motif--atlas .atlas-particle--3 { animation-duration: 17s; animation-delay: -6s; opacity: 0.6; }
+.hero-motif--atlas .atlas-particle--4 { animation-duration: 11s; animation-delay: -4s; opacity: 0.45; }
+
+@keyframes atlas-spin { to { transform: rotateX(64deg) rotateZ(360deg); } }
+@keyframes atlas-breathe { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } }
+
+@keyframes atlas-orbit {
+  from { transform: rotate(0deg) translateX(118px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(118px) rotate(-360deg); }
+}
+
+.hero-motif--constellation svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.constellation-line {
+  fill: none;
+  stroke: color-mix(in oklab, var(--accent) 55%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: constellation-draw 1.8s var(--ease-out) 180ms forwards;
+}
+
+.constellation-line--soft {
+  stroke: color-mix(in oklab, var(--accent-2) 28%, transparent);
+  animation-delay: 420ms;
+}
+
+.constellation-node {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--accent) 65%, transparent));
+  opacity: 0;
+  animation: constellation-node 500ms var(--ease-out) 900ms forwards;
+}
+
+@keyframes constellation-draw { to { stroke-dashoffset: 0; } }
+@keyframes constellation-node { to { opacity: 1; } }
+
+.prompt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+  height: 100%;
+  padding-left: 74px;
+}
+
+.prompt-block {
+  display: block;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in oklab, var(--accent) 26%, transparent);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  color: color-mix(in oklab, var(--fg) 70%, transparent);
+  font-family: var(--font-code), monospace;
+  font-size: calc(12px * var(--ts));
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateX(-18px);
+  animation: prompt-block-in 560ms var(--ease-out) forwards;
+}
+
+.prompt-block--1 { width: 86%; animation-delay: 160ms; }
+.prompt-block--2 { width: 72%; animation-delay: 300ms; }
+.prompt-block--3 { width: 92%; animation-delay: 440ms; border-color: color-mix(in oklab, var(--accent) 55%, transparent); color: var(--accent); }
+
+@keyframes prompt-block-in { to { opacity: 1; transform: translateX(0); } }
+
+.vision-path {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  justify-content: center;
+  height: 100%;
+  padding-left: 96px;
+  position: relative;
+}
+
+.vision-path::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  top: 28%;
+  bottom: 28%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--accent) 60%, transparent), transparent);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: vision-line 900ms var(--ease-out) 200ms forwards;
+}
+
+.vision-node {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-code), monospace;
+  font-size: calc(12px * var(--ts));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--fg) 62%, transparent);
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: vision-node-in 520ms var(--ease-out) forwards;
+}
+
+.vision-node:nth-child(2) { animation-delay: 260ms; }
+.vision-node:nth-child(3) { animation-delay: 520ms; color: var(--accent); }
+
+.vision-node::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+@keyframes vision-node-in { to { opacity: 1; transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .route-veil,
+  .hero-motif--atlas .atlas-ring,
+  .hero-motif--atlas .atlas-core,
+  .hero-motif--atlas .atlas-particle,
+  .constellation-line,
+  .constellation-node,
+  .prompt-block,
+  .vision-path::before,
+  .vision-node {
+    animation: none !important;
+  }
+  .prompt-block,
+  .constellation-node,
+  .vision-node { opacity: 1; transform: none; }
+  .constellation-line { stroke-dashoffset: 0; }
+  .vision-path::before { transform: scaleY(1); }
+}
+
+[data-effects="reduced"] .hero-motif,
+[data-effects="off"] .hero-motif,
+[data-focus="on"] .hero-motif {
+  display: none;
+}
+
+.workspace-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: center;
+  height: 100%;
+  padding-left: 74px;
+}
+
+.workspace-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid color-mix(in oklab, var(--accent) 24%, transparent);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--surface) 58%, transparent);
+  color: color-mix(in oklab, var(--fg) 68%, transparent);
+  font-family: var(--font-code), monospace;
+  font-size: calc(12px * var(--ts));
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  animation: workspace-tile-in 540ms var(--ease-out) forwards;
+}
+
+.workspace-tile:nth-child(2) { animation-delay: 110ms; }
+.workspace-tile:nth-child(3) { animation-delay: 220ms; }
+.workspace-tile:nth-child(4) { animation-delay: 330ms; color: var(--accent); border-color: color-mix(in oklab, var(--accent) 48%, transparent); }
+
+@keyframes workspace-tile-in { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-tile { animation: none; opacity: 1; transform: none; }
+}
+
+.hero-motif--atlas::before {
+  content: "";
+  position: absolute;
+  inset: 12% 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent), transparent 68%);
+  filter: blur(14px);
+}
+
+/* PT / EN is a display preference; it never changes a resource id or URL. */
+.locale-toggle {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--surface-2) 70%, transparent);
+}
+
+.locale-toggle button {
+  display: inline-flex;
+  min-width: 30px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: var(--fg-faint);
+  font-family: var(--font-code), monospace;
+  font-size: calc(10.5px * var(--ts));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.locale-toggle button:hover {
+  color: var(--fg);
+}
+
+.locale-toggle button.is-active {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.locale-toggle.is-compact button {
+  min-width: 28px;
+  height: 26px;
+  font-size: calc(9.5px * var(--ts));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locale-toggle button { transition: none; }
+}
+
+.home-library__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-library__card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface-2) 88%, transparent);
+  color: inherit;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.home-library__card:hover {
+  border-color: color-mix(in oklab, var(--accent) 38%, var(--line));
+  transform: translateY(-2px);
+}
+
+.home-library__art {
+  position: relative;
+  display: flex;
+  height: 116px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(60% 90% at 50% 30%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 70%),
+    var(--bg-deep);
+}
+
+.home-library__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 50% 50%, #000, transparent 78%);
+}
+
+.home-library__art.art-video {
+  background:
+    radial-gradient(60% 90% at 50% 30%, color-mix(in oklab, #7a00ff 20%, transparent), transparent 70%),
+    var(--bg-deep);
+}
+
+.home-library__art.art-inspiration {
+  background:
+    radial-gradient(60% 90% at 50% 30%, color-mix(in oklab, #00b8ff 16%, transparent), transparent 70%),
+    var(--bg-deep);
+}
+
+.home-library__art span {
+  position: relative;
+  z-index: 1;
+  color: var(--accent);
+  font-family: var(--font-code), monospace;
+  font-size: 34px;
+  letter-spacing: -0.08em;
+  text-shadow: 0 0 24px color-mix(in oklab, var(--accent) 34%, transparent);
+}
+
+.home-library__art--demo {
+  padding: 0;
+}
+
+/* The wrapper had no size rule, so its demo collapsed to the width of its
+   content (177×77, 101×47, even 0×0) inside a 413×116 art frame. The stage owns
+   the box; the demo fills it. */
+.home-library__art--demo .library-card__preview-demo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.home-library__art--demo .library-card__preview-demo .ddx-demo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-library__art--demo .ddx-demo-label {
+  font-size: 9px;
+}
+
+.home-library__art small {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 1;
+  color: var(--fg-faint);
+  font-family: var(--font-code), monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.home-library__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 12px 13px 13px;
+}
+
+.home-library__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  color: var(--fg-faint);
+  font-family: var(--font-code), monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.home-library__preview {
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.home-library__preview.is-interactive {
+  border-color: color-mix(in oklab, var(--accent) 38%, var(--line));
+  color: var(--accent);
+}
+
+.home-library__body h3 {
+  margin: 6px 0 0;
+  color: var(--fg);
+  font-size: calc(14px * var(--ts));
+  font-weight: 600;
+}
+
+.home-library__body p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 5px 0 0;
+  color: var(--fg-muted);
+  font-size: calc(11.5px * var(--ts));
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.home-library__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--accent);
+  font-family: var(--font-code), monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 860px) {
+  .home-library__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .home-library__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-library__art {
+    height: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-library__card { transition: none; }
+  .home-library__card:hover { transform: none; }
+}
+
+/* ------------------------------------------------------------------ badges
+ * Shared label pill. The class was used across the API hub, communities and
+ * the 0.30 pages before it existed, so the labels rendered as plain body text.
+ * Defined here once, with the theme tokens, so every surface gets the same pill.
+ */
+@layer components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg-muted);
+    font-size: calc(11px * var(--ts));
+    line-height: 1.25;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .badge--accent {
+    border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: var(--accent);
+  }
+  a.badge:hover {
+    border-color: color-mix(in oklab, var(--accent) 35%, var(--line));
+    color: var(--fg);
+  }
+}

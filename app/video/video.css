@@ -1,0 +1,498 @@
+/* ---------------------------------------------------------------- video lab */
+
+.video-page {
+  min-height: 100vh;
+}
+
+.video-hero {
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 24px 20px 20px;
+}
+
+.video-back {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(12.5px * var(--ts));
+  color: var(--fg-muted);
+}
+
+.video-back:hover { color: var(--fg); }
+
+.video-hero h1 {
+  margin-top: 8px;
+  max-width: 22ch;
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+
+.video-hero__intro {
+  margin-top: 12px;
+  max-width: 74ch;
+  font-size: calc(14.5px * var(--ts));
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+.video-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.video-hero__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-family: var(--mono);
+  font-size: calc(10px * var(--ts));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.video-body {
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 0 20px 64px;
+}
+
+.video-page__honest {
+  margin-top: 12px;
+  max-width: 90ch;
+  font-size: calc(12.5px * var(--ts));
+  line-height: 1.6;
+  color: var(--fg-faint);
+}
+
+.video-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface-2) 92%, transparent);
+}
+
+.video-lab__stage-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background:
+    radial-gradient(90% 80% at 30% 0%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 62%),
+    var(--bg-deep);
+}
+
+.video-lab__stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 18px;
+  min-height: 300px;
+}
+
+.video-lab__canvas {
+  display: block;
+  height: auto;
+  max-height: 62vh;
+  width: auto;
+  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 34px 80px -44px rgba(0, 0, 0, 0.95);
+  background: #05070a;
+}
+
+.video-lab__stage[data-ratio="9:16"] .video-lab__canvas { max-height: 56vh; }
+.video-lab__stage[data-ratio="1:1"] .video-lab__canvas { max-height: 54vh; }
+
+.video-lab__frame {
+  pointer-events: none;
+}
+
+.video-lab__transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 10px 12px;
+  background: color-mix(in oklab, var(--surface-2) 90%, transparent);
+}
+
+.video-lab__primary,
+.video-lab__ghost,
+.video-lab__actions button,
+.video-lab__save button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: calc(12px * var(--ts));
+  color: var(--fg-muted);
+}
+
+.video-lab__primary {
+  border-color: color-mix(in oklab, var(--accent) 50%, var(--line));
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  color: var(--fg);
+}
+
+.video-lab__primary:hover { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+.video-lab__ghost:hover,
+.video-lab__actions button:hover,
+.video-lab__save button:hover { border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); color: var(--fg); }
+
+.video-lab__timeline {
+  display: flex;
+  min-width: 200px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-lab__timeline input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.video-lab__timeline output {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: calc(10.5px * var(--ts));
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.video-lab__panel {
+  display: flex;
+  min-width: 0;
+  max-height: 78vh;
+  flex-direction: column;
+  gap: 0;
+  overflow: auto;
+}
+
+.video-lab__panel > section {
+  padding: 13px 14px 15px;
+}
+
+.video-lab__panel > section + section {
+  border-top: 1px solid var(--line);
+}
+
+.video-lab__label {
+  font-family: var(--mono);
+  font-size: calc(10px * var(--ts));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.video-lab__presets {
+  display: grid;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.video-lab__presets button {
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  text-align: left;
+}
+
+.video-lab__presets button strong {
+  font-size: calc(12.5px * var(--ts));
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.video-lab__presets button span {
+  font-size: calc(11px * var(--ts));
+  line-height: 1.4;
+  color: var(--fg-faint);
+}
+
+.video-lab__presets button.is-active {
+  border-color: color-mix(in oklab, var(--accent) 52%, var(--line));
+  background: color-mix(in oklab, var(--accent) 9%, transparent);
+}
+
+.video-lab__field {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: calc(11px * var(--ts));
+  color: var(--fg-faint);
+}
+
+.video-lab__field input[type="text"],
+.video-lab__field input:not([type]) {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 6px 8px;
+  font-size: calc(12px * var(--ts));
+  color: var(--fg);
+  outline: none;
+}
+
+.video-lab__field input:not([type="range"]):not([type="color"]) {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 6px 8px;
+  font-size: calc(12px * var(--ts));
+  color: var(--fg);
+  outline: none;
+}
+
+.video-lab__field input:focus { border-color: color-mix(in oklab, var(--accent) 50%, var(--line)); }
+
+.video-lab__field input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.video-lab__field input[type="color"] {
+  height: 30px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 2px;
+}
+
+.video-lab__field strong { color: var(--fg); font-weight: 500; }
+
+.video-lab__row {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 10px;
+}
+
+.video-lab__ratios {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.video-lab__ratios button {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px;
+  font-family: var(--mono);
+  font-size: calc(10.5px * var(--ts));
+  color: var(--fg-faint);
+}
+
+.video-lab__ratios button.is-active {
+  border-color: color-mix(in oklab, var(--accent) 50%, var(--line));
+  color: var(--fg);
+}
+
+.video-lab__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.video-lab__actions button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.video-lab__note {
+  margin-top: 9px;
+  font-size: calc(11px * var(--ts));
+  line-height: 1.55;
+  color: var(--fg-faint);
+}
+
+.video-lab__save {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.video-lab__save input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 6px 8px;
+  font-size: calc(12px * var(--ts));
+  color: var(--fg);
+  outline: none;
+}
+
+.video-lab__saved {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.video-lab__saved li {
+  display: flex;
+  gap: 4px;
+}
+
+.video-lab__saved li > button:first-child {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px 8px;
+  text-align: left;
+}
+
+.video-lab__saved strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(11.5px * var(--ts));
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.video-lab__saved span {
+  font-family: var(--mono);
+  font-size: calc(9.5px * var(--ts));
+  color: var(--fg-faint);
+}
+
+.video-lab__saved li > button:last-child {
+  display: grid;
+  width: 30px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--fg-faint);
+}
+
+.video-lab__status {
+  margin-top: 8px;
+  font-size: calc(11.5px * var(--ts));
+  color: var(--accent);
+}
+
+.video-lab__link {
+  display: inline-flex;
+  margin-top: 10px;
+  align-items: center;
+  gap: 5px;
+  font-size: calc(11.5px * var(--ts));
+  color: var(--accent);
+}
+
+.video-tools {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.video-tools h2 {
+  font-family: var(--display);
+  font-size: calc(18px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.video-tools__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.video-tools__grid a {
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.video-tools__grid a:hover { border-color: color-mix(in oklab, var(--accent) 40%, var(--line)); }
+.video-tools__grid strong { font-size: calc(13px * var(--ts)); color: var(--fg); }
+.video-tools__grid span { font-size: calc(11.5px * var(--ts)); color: var(--fg-faint); }
+
+@media (max-width: 980px) {
+  .video-lab {
+    grid-template-columns: 1fr;
+  }
+
+  .video-lab__stage-col {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .video-lab__panel {
+    max-height: none;
+  }
+
+  /* 24 presets stacked made the phone page several screens long and pushed
+     the text controls far below the stage. One snap-scrolling row keeps the
+     stage, the transport and the controls close together; every button stays
+     focusable, so the keyboard still reaches the whole list. */
+  .video-lab__presets {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(180px, 72%);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .video-lab__presets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .video-lab__presets button {
+    scroll-snap-align: start;
+  }
+
+  .video-lab__canvas { max-height: 46vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-lab__primary,
+  .video-lab__ghost {
+    transition: none;
+  }
+}
+
+.video-lab__field select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 6px 8px;
+  font-size: calc(12px * var(--ts));
+  color: var(--fg);
+  outline: none;
+}
+
+.video-lab__field select:focus {
+  border-color: color-mix(in oklab, var(--accent) 50%, var(--line));
+}

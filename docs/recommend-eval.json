@@ -1,0 +1,583 @@
+{
+  "generatedAt": "2026-12-15T15:37:42.210Z",
+  "cases": 13,
+  "hitAt5": {
+    "engine": 1,
+    "baseline": 0.5384615384615384
+  },
+  "freeOnly": {
+    "cases": 2,
+    "correct": 2
+  },
+  "nonsenseResults": 0,
+  "ambiguousTopScore": 6.241845236775315,
+  "strongTopScore": 90,
+  "maxSameFamily": 2,
+  "reasonsCoverage": true,
+  "byCategory": {
+    "aprendizagem": {
+      "engine": true,
+      "baseline": false
+    },
+    "desempenho": {
+      "engine": true,
+      "baseline": true
+    },
+    "design": {
+      "engine": true,
+      "baseline": false
+    },
+    "agentes": {
+      "engine": true,
+      "baseline": false
+    },
+    "mcp": {
+      "engine": true,
+      "baseline": true
+    },
+    "dados": {
+      "engine": true,
+      "baseline": true
+    },
+    "testes": {
+      "engine": true,
+      "baseline": true
+    },
+    "publicação": {
+      "engine": true,
+      "baseline": false
+    },
+    "3d": {
+      "engine": true,
+      "baseline": true
+    },
+    "editor": {
+      "engine": true,
+      "baseline": true
+    },
+    "open source": {
+      "engine": true,
+      "baseline": false
+    },
+    "skills": {
+      "engine": true,
+      "baseline": true
+    },
+    "sistema operativo": {
+      "engine": true,
+      "baseline": false
+    }
+  },
+  "details": [
+    {
+      "id": "learn-free",
+      "category": "aprendizagem",
+      "query": "Quero aprender a programar de graça, por onde começo?",
+      "expectedAny": [
+        "freecodecamp",
+        "mdn-learn",
+        "exercism",
+        "roadmap-sh"
+      ],
+      "engineTop": [
+        "visual-studio-code",
+        "python",
+        "github",
+        "free-programming-books",
+        "mdn-learn"
+      ],
+      "baselineTop": [
+        "remotion",
+        "ghostty"
+      ],
+      "engineHit": true,
+      "baselineHit": false,
+      "reasons": [
+        "Área do pedido: Primeiros passos",
+        "Escolha editorial da área",
+        "Área do pedido: Primeiros passos",
+        "Escolha editorial da área",
+        "Área do pedido: Primeiros passos",
+        "Escolha editorial da área",
+        "Gratuito",
+        "Feito para aprender",
+        "Manutenção ativa",
+        "Gratuito",
+        "Feito para aprender",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "light-editor",
+      "category": "desempenho",
+      "query": "Um editor leve para um portátil fraco, sem Electron",
+      "expectedAny": [
+        "zed",
+        "helix",
+        "lapce",
+        "sublime-text"
+      ],
+      "engineTop": [
+        "electron",
+        "sublime-text",
+        "fleet",
+        "zed",
+        "visual-studio-code"
+      ],
+      "baselineTop": [
+        "visual-studio-code",
+        "cursor",
+        "zed",
+        "uv",
+        "react"
+      ],
+      "engineHit": true,
+      "baselineHit": true,
+      "reasons": [
+        "Tecnologia mencionada: Electron",
+        "Ficha verificada no catálogo",
+        "Editor ou IDE",
+        "Pensada para máquinas modestas",
+        "Editor ou IDE",
+        "Editor ou IDE",
+        "Manutenção ativa",
+        "Editor ou IDE",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "ui-design",
+      "category": "design",
+      "query": "Ferramenta para desenhar interfaces e protótipos",
+      "expectedAny": [
+        "figma",
+        "penpot"
+      ],
+      "engineTop": [
+        "dear-imgui",
+        "penpot",
+        "cavalry",
+        "inter-typeface",
+        "gimp"
+      ],
+      "baselineTop": [
+        "dear-imgui"
+      ],
+      "engineHit": true,
+      "baselineHit": false,
+      "reasons": [
+        "Descrição corresponde à pesquisa",
+        "Manutenção ativa",
+        "Categoria de design",
+        "Manutenção ativa",
+        "Categoria de design",
+        "Manutenção ativa",
+        "Categoria de design",
+        "Manutenção ativa",
+        "Categoria de design",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "terminal-agent",
+      "category": "agentes",
+      "query": "Agente de código que corre no terminal",
+      "expectedAny": [
+        "claude-code",
+        "codex-cli",
+        "opencode",
+        "aider"
+      ],
+      "engineTop": [
+        "skills-comunidade",
+        "claude-code",
+        "aider",
+        "codex-cli",
+        "opencode"
+      ],
+      "baselineTop": [
+        "core-web-vitals-chrome",
+        "voltagent-core-reference-voltagent",
+        "auth0-aspnetcore-api-auth0",
+        "gsap-core-gsap",
+        "bruno-cli"
+      ],
+      "engineHit": true,
+      "baselineHit": false,
+      "reasons": [
+        "Área do pedido: Agentes e skills",
+        "Escolha editorial da área",
+        "Área do pedido: Agentes e skills",
+        "Escolha editorial da área",
+        "Ferramenta de IA",
+        "Agente de programação",
+        "Manutenção ativa",
+        "Ferramenta de IA",
+        "Agente de programação",
+        "Manutenção ativa",
+        "Ferramenta de IA",
+        "Agente de programação",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "mcp-docs",
+      "category": "mcp",
+      "query": "Servidor MCP para documentação atualizada de bibliotecas",
+      "expectedAny": [
+        "context7"
+      ],
+      "engineTop": [
+        "github-mcp-server",
+        "context7",
+        "aws-mcp-servers",
+        "mongodb-mcp-server",
+        "notion-mcp-server"
+      ],
+      "baselineTop": [
+        "pre-push-gate-mcp",
+        "context7",
+        "aws-mcp-servers",
+        "mcp-inspector",
+        "mcp-postgresql-server"
+      ],
+      "engineHit": true,
+      "baselineHit": true,
+      "reasons": [
+        "Área do pedido: MCP",
+        "Escolha editorial da área",
+        "Servidor MCP",
+        "Manutenção ativa",
+        "Servidor MCP",
+        "Manutenção ativa",
+        "Servidor MCP",
+        "Manutenção ativa",
+        "Servidor MCP",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "database",
+      "category": "dados",
+      "query": "Base de dados relacional open source para começar",
+      "expectedAny": [
+        "postgresql",
+        "sqlite",
+        "mariadb",
+        "mysql"
+      ],
+      "engineTop": [
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "kysely",
+        "beekeeper-studio"
+      ],
+      "baselineTop": [
+        "sqlite",
+        "chdb-datastore-clickhouse",
+        "mysql",
+        "postgresql",
+        "beekeeper-studio"
+      ],
+      "engineHit": true,
+      "baselineHit": true,
+      "reasons": [
+        "Área do pedido: Base de dados",
+        "Escolha editorial da área",
+        "Open source",
+        "Base de dados",
+        "Manutenção ativa",
+        "Open source",
+        "Base de dados",
+        "Manutenção ativa",
+        "Open source",
+        "Base de dados",
+        "Manutenção ativa",
+        "Open source",
+        "Base de dados",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "browser-tests",
+      "category": "testes",
+      "query": "Testar uma aplicação web em vários browsers",
+      "expectedAny": [
+        "playwright"
+      ],
+      "engineTop": [
+        "testing-library",
+        "playwright",
+        "cypress",
+        "agent-browser-vercel",
+        "vitest"
+      ],
+      "baselineTop": [
+        "agent-browser-vercel",
+        "playwright",
+        "playwright-openai",
+        "raindrop-io",
+        "browserbase-mcp"
+      ],
+      "engineHit": true,
+      "baselineHit": true,
+      "reasons": [
+        "Ajuda a testar ou depurar",
+        "Testa em browsers reais",
+        "Manutenção ativa",
+        "Ajuda a testar ou depurar",
+        "Testa em browsers reais",
+        "Manutenção ativa",
+        "Ajuda a testar ou depurar",
+        "Testa em browsers reais",
+        "Manutenção ativa",
+        "Ajuda a testar ou depurar",
+        "Testa em browsers reais",
+        "Manutenção ativa",
+        "Ajuda a testar ou depurar",
+        "Testa em browsers reais",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "publish-free",
+      "category": "publicação",
+      "query": "Publicar um site sem pagar alojamento",
+      "expectedAny": [
+        "vercel",
+        "netlify",
+        "cloudflare-workers",
+        "coolify"
+      ],
+      "engineTop": [
+        "next-js",
+        "react",
+        "vercel",
+        "awwwards-quality-sites-meng-to",
+        "firebase-app-hosting-basics-firebase"
+      ],
+      "baselineTop": [
+        "deploy-to-vercel-vercel",
+        "cloudflare-deploy-openai",
+        "netlify-deploy-openai",
+        "firebase-app-hosting-basics-firebase",
+        "expo-deployment-expo"
+      ],
+      "engineHit": true,
+      "baselineHit": false,
+      "reasons": [
+        "Área do pedido: Site",
+        "Escolha editorial da área",
+        "Área do pedido: Site",
+        "Escolha editorial da área",
+        "Área do pedido: Publicação",
+        "Escolha editorial da área",
+        "Gratuito",
+        "Manutenção ativa",
+        "Gratuito"
+      ]
+    },
+    {
+      "id": "3d",
+      "category": "3d",
+      "query": "Animações 3D no browser com React",
+      "expectedAny": [
+        "three-js",
+        "react-three-fiber",
+        "spline"
+      ],
+      "engineTop": [
+        "react",
+        "react-three-fiber",
+        "drei",
+        "spline",
+        "shadertoy"
+      ],
+      "baselineTop": [
+        "react-three-fiber",
+        "react-developer-tools",
+        "mixamo",
+        "drei",
+        "spline"
+      ],
+      "engineHit": true,
+      "baselineHit": true,
+      "reasons": [
+        "Tecnologia mencionada: React",
+        "Ficha verificada no catálogo",
+        "Categoria de design",
+        "Trabalha com 3D ou WebGL",
+        "Manutenção ativa",
+        "Categoria de design",
+        "Trabalha com 3D ou WebGL",
+        "Manutenção ativa",
+        "Categoria de design",
+        "Trabalha com 3D ou WebGL",
+        "Manutenção ativa",
+        "Categoria de design",
+        "Trabalha com 3D ou WebGL",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "vscode",
+      "category": "editor",
+      "query": "Extensões úteis para VS Code",
+      "expectedAny": [
+        "gitlens",
+        "error-lens",
+        "docker-vs-code",
+        "tailwind-css-intellisense",
+        "vitest-vs-code"
+      ],
+      "engineTop": [
+        "visual-studio-code",
+        "jest-vs-code",
+        "python-vs-code",
+        "vitest-vs-code",
+        "catppuccin-for-vs-code"
+      ],
+      "baselineTop": [
+        "visual-studio-code",
+        "catppuccin-for-vs-code",
+        "docker-vs-code",
+        "jest-vs-code",
+        "playwright-test-vs-code"
+      ],
+      "engineHit": true,
+      "baselineHit": true,
+      "reasons": [
+        "Tecnologia mencionada: VS Code",
+        "Ficha verificada no catálogo",
+        "Descrição corresponde à pesquisa",
+        "Manutenção ativa",
+        "Descrição corresponde à pesquisa",
+        "Manutenção ativa",
+        "Descrição corresponde à pesquisa",
+        "Manutenção ativa",
+        "Descrição corresponde à pesquisa",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "figma-alt",
+      "category": "open source",
+      "query": "Alternativa open source ao Figma",
+      "expectedAny": [
+        "penpot"
+      ],
+      "engineTop": [
+        "figma",
+        "penpot",
+        "blender",
+        "tldraw",
+        "mermaid"
+      ],
+      "baselineTop": [
+        "figma-community",
+        "figma-code-connect-components-figma",
+        "figma-create-design-system-rules-figma",
+        "figma-create-new-file-figma",
+        "figma-generate-design-figma"
+      ],
+      "engineHit": true,
+      "baselineHit": false,
+      "reasons": [
+        "Tecnologia mencionada: Figma",
+        "Ficha verificada no catálogo",
+        "Open source",
+        "Alternativa open source na mesma categoria",
+        "Manutenção ativa",
+        "Open source",
+        "Alternativa open source na mesma categoria",
+        "Manutenção ativa",
+        "Open source",
+        "Alternativa open source na mesma categoria",
+        "Manutenção ativa",
+        "Open source",
+        "Alternativa open source na mesma categoria",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "skills",
+      "category": "skills",
+      "query": "Skills para agentes que mudem o comportamento",
+      "expectedAny": [
+        "impeccable",
+        "agent-skills",
+        "superpowers",
+        "verification-before-completion-superpowers"
+      ],
+      "engineTop": [
+        "skills-comunidade",
+        "claude-code",
+        "skill-creator-anthropic",
+        "find-skills-vercel",
+        "impeccable"
+      ],
+      "baselineTop": [
+        "grill-me-matt-pocock",
+        "impeccable",
+        "agent-skills",
+        "claude-code-agents",
+        "claude-code-subagents"
+      ],
+      "engineHit": true,
+      "baselineHit": true,
+      "reasons": [
+        "Área do pedido: Agentes e skills",
+        "Escolha editorial da área",
+        "Área do pedido: Agentes e skills",
+        "Escolha editorial da área",
+        "Skill de agente",
+        "Ferramenta de IA",
+        "Skill de agente",
+        "Manutenção ativa",
+        "Skill de agente",
+        "Manutenção ativa"
+      ]
+    },
+    {
+      "id": "windows",
+      "category": "sistema operativo",
+      "query": "IDE para Windows com suporte a C#",
+      "expectedAny": [
+        "visual-studio",
+        "visual-studio-code",
+        "rider"
+      ],
+      "engineTop": [
+        "c-sharp",
+        "visual-studio",
+        "rider",
+        "windows-terminal",
+        "fleet"
+      ],
+      "baselineTop": [
+        "fleet",
+        "lapce",
+        "opencode",
+        "phpstorm",
+        "pycharm"
+      ],
+      "engineHit": true,
+      "baselineHit": false,
+      "reasons": [
+        "Tecnologia mencionada: C#",
+        "Ficha verificada no catálogo",
+        "Editor ou IDE",
+        "Corre em Windows",
+        "Manutenção ativa",
+        "Editor ou IDE",
+        "Corre em Windows",
+        "Manutenção ativa",
+        "Corre em Windows",
+        "Manutenção ativa",
+        "Editor ou IDE",
+        "Corre em Windows"
+      ]
+    }
+  ]
+}

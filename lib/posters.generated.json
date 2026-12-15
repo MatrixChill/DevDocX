@@ -1,0 +1,58 @@
+[
+  {
+    "id": "effect-liquid-glass",
+    "demo": "glass",
+    "src": "/posters/showcase-effect-liquid-glass.webp",
+    "width": 640,
+    "height": 581
+  },
+  {
+    "id": "effect-orbs",
+    "demo": "orb",
+    "src": "/posters/showcase-effect-orbs.webp",
+    "width": 640,
+    "height": 246
+  },
+  {
+    "id": "effect-particles",
+    "demo": "particles",
+    "src": "/posters/showcase-effect-particles.webp",
+    "width": 640,
+    "height": 482
+  },
+  {
+    "id": "effect-aurora",
+    "demo": "aurora",
+    "src": "/posters/showcase-effect-aurora.webp",
+    "width": 640,
+    "height": 482
+  },
+  {
+    "id": "effect-refraction",
+    "demo": "refraction",
+    "src": "/posters/showcase-effect-refraction.webp",
+    "width": 640,
+    "height": 482
+  },
+  {
+    "id": "effect-text-animations",
+    "demo": "reveal",
+    "src": "/posters/showcase-effect-text-animations.webp",
+    "width": 640,
+    "height": 482
+  },
+  {
+    "id": "effect-depth-3d",
+    "demo": "depth",
+    "src": "/posters/showcase-effect-depth-3d.webp",
+    "width": 640,
+    "height": 482
+  },
+  {
+    "id": "effect-transitions",
+    "demo": "transition",
+    "src": "/posters/showcase-effect-transitions.webp",
+    "width": 640,
+    "height": 482
+  }
+]

@@ -1,0 +1,14 @@
+import type { Row } from "./rows";
+
+/** Quality: performance measurement, accessibility auditing and references. */
+export const qualityRows: Row[] = [
+  ["web.dev — Core Web Vitals", "https://web.dev/articles/vitals", "quality/performance", "Definição oficial de LCP, INP e CLS, com limiares e como medir.", "free", "CC-BY-4.0", "web", "performance docs vitals", { docs: "https://web.dev/articles/vitals", src: ["web.dev"], maint: "active", feat: true }],
+  ["Lighthouse", "https://developer.chrome.com/docs/lighthouse/overview", "quality/performance", "Auditoria automatizada de desempenho, acessibilidade e SEO.", "free", "Apache-2.0", "win mac linux cli", "performance audit accessibility", { repo: "https://github.com/GoogleChrome/lighthouse", docs: "https://developer.chrome.com/docs/lighthouse/overview", install: [["npm", "npm install -g lighthouse"]], maint: "active" }],
+  ["PageSpeed Insights", "https://pagespeed.web.dev", "quality/performance", "Mede desempenho real e de laboratório de qualquer URL.", "free", "proprietary", "web", "performance audit", { docs: "https://developers.google.com/speed/docs/insights/v5/about", maint: "active" }],
+  ["WebPageTest", "https://www.webpagetest.org", "quality/performance", "Testes de carregamento detalhados a partir de localizações e dispositivos reais.", "free", "proprietary", "web", "performance audit network", { docs: "https://docs.webpagetest.org", maint: "active" }],
+  ["Bundlephobia", "https://bundlephobia.com", "quality/performance", "Mostra o tamanho e custo de instalação de pacotes npm.", "free", "MIT", "web", "performance npm bundle", { repo: "https://github.com/pastelsky/bundlephobia", maint: "steady" }],
+  ["W3C WAI", "https://www.w3.org/WAI/", "quality/accessibility", "Recursos oficiais de acessibilidade web, incluindo WCAG e técnicas.", "free", "CC-BY-4.0", "web", "accessibility docs wcag", { docs: "https://www.w3.org/WAI/standards-guidelines/wcag/", maint: "active", feat: true }],
+  ["axe DevTools", "https://www.deque.com/axe/devtools/", "quality/accessibility", "Testes de acessibilidade no browser com regras axe-core.", "freemium", "proprietary", "web", "accessibility audit testing", { repo: "https://github.com/dequelabs/axe-core", free: "Extensão gratuita com limites; funcionalidades Pro pagas.", maint: "active" }],
+  ["WAVE", "https://wave.webaim.org", "quality/accessibility", "Avaliação visual de acessibilidade com erros e sugestões.", "free", "proprietary", "web", "accessibility audit", { docs: "https://wave.webaim.org/api/", maint: "active" }],
+  ["Web Almanac", "https://almanac.httparchive.org", "quality/performance", "Relatório anual sobre o estado da web, baseado em dados reais.", "free", "Apache-2.0", "web", "performance research data", { repo: "https://github.com/HTTPArchive/almanac.httparchive.org", maint: "active" }],
+];
