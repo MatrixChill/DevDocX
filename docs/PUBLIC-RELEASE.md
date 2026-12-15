@@ -77,8 +77,12 @@ COOP and CORP headers are present.
 - Project created 2026-12-15; settings set to Next.js, Node 24.x, install `npm ci`, build
   `npm run build`; environment variables `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off` in
   Production, Preview and Development. No Groq key or other secret was added.
-- Deployment Protection: Standard Protection / Vercel Authentication is enabled
-  (`ssoProtection` covers deployments; previews require Vercel login).
+- Deployment Protection: Vercel Authentication is set to **All Deployments**. Anonymous
+  requests to the preview URL and to the automatically created production URL return 302 to
+  `vercel.com/sso-api`. The first deployment was assigned to production by Vercel and is
+  protected too; no public production release was made.
+- Vercel Toolbar feedback is disabled with `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` so the CSP is
+  not relaxed to allow `vercel.live`.
 - No paid plan, domain or trial is contracted. Hobby fair-use limits and WAF rate-limit
   availability (1 rule on Hobby) are documented in `docs/HOSTING.md`.
 - AI is disabled, so there is no provider cost; no outbound playground traffic.
@@ -102,18 +106,33 @@ COOP and CORP headers are present.
 | Public routes checked | `/`, `/library`, `/assistant`, `/mixer`, `/brands`, `/open-source`, `/library/coverage`, `/workspace`, `/systems`, manifest, service worker, APIs: 200; `/brands/react.svg`: 200 |
 | Runtime policy | `/api/chat` 503 `disabled`; `/api/playground` 503 `network-disabled`; `/api/ai/health` `configured:false`, `mode:"local"` |
 | Visual recovery | `/explore` and `/resources/react` captures match the local development copy byte-for-byte; `/brands` reports 465 resources with an official mark and 445 local SVG marks |
+| Vercel project | `devdocx` in `caiocesarpudim5-9667s-projects`, Hobby; Next.js, Node 24.x, `npm ci`, `npm run build`; env `AI_DISABLED=1`, `PLAYGROUND_NETWORK=off`, `VERCEL_PREVIEW_FEEDBACK_ENABLED=0`; no Groq key |
+| Vercel build | `npm ci` 433 packages/0 vulnerabilities; 2,522 static pages generated; deployment Ready |
+| Preview protection | anonymous `/` and `/api/ai/health` → 302 to Vercel login; authenticated/bypass checks → 200 |
+| Preview routes and assets | `/`, `/library`, `/assistant`, `/mixer`, `/brands`, `/open-source`, `/library/coverage`, `/workspace`, `/systems`, `/resources/react`, `/brands/react.svg`, manifest, service worker, palette API, settings → 200; WOFF2, WebP poster, PWA icons → 200 |
+| Preview runtime policy | `/api/chat` 503 `disabled`; `/api/playground` 503 `network-disabled`; `/api/ai/health` `configured:false`; EN cookie renders `lang="en"` |
+| Playwright Chromium on Vercel preview | 193/202 passed; 9 English-locale failures from hardcoded `127.0.0.1` test cookies; 11/11 affected scenarios passed when re-run with the preview host |
+| Lighthouse mobile on Vercel preview (3 runs/page) | median `/` 94 (LCP 1.47 s), `/library` 96 (LCP 2.07 s), `/mixer` 100 (LCP 1.30 s), `/assistant` 100 (LCP 1.31 s); accessibility 100; SEO low on preview because of `X-Robots-Tag: noindex`; Best Practices 92 from the blocked Vercel Toolbar script (feedback now disabled) |
 | Development seed 0.69.0 (local) | Vitest 680/680; Playwright Chromium 202/202, Firefox 189+13 skipped, WebKit 189+13 skipped; Lighthouse medians 99/95/91/99 |
 
 ## Blockers and remaining steps
 
-1. Protected Vercel preview deployment is pending validation; results are recorded in
-   `docs/TESTING.md` after the deployment exists.
-2. Hobby eligibility for a competition with monetary prizes is not confirmed by Vercel;
-   production deployment on Hobby waits for resolution.
-3. The GitHub repository `MatrixChill/DevDocX` does not exist yet and nothing has been pushed.
-4. Public release, production deployment, GitHub Website field, README production URL and
-   the MIT + CC BY 4.0 licence proposal need explicit final approval after the protected
+1. Hobby eligibility for a competition with monetary prizes is not confirmed by Vercel;
+   production deployment on Hobby waits for resolution/approval.
+2. The GitHub repository `MatrixChill/DevDocX` does not exist yet and nothing has been pushed.
+3. Public release, production deployment (and its switch to a public production URL),
+   GitHub Website field, README production URL, GitHub description/topics and the
+   MIT + CC BY 4.0 licence proposal need explicit final approval after the protected
    preview is validated.
-5. Known limits: no independent legal/security audit; third-party website captures and
+4. Known limits: no independent legal/security audit; third-party website captures and
    repository cards excluded; AI/network playground disabled publicly; CSP `'unsafe-inline'`;
    in-memory rate limit not global.
+
+## Proposed licences for approval
+
+- **Code and original documentation:** MIT, © 2026 MatrixChill and DevDocX contributors.
+- **Original catalogue metadata** (descriptions, classifications, curation notes): CC BY 4.0,
+  attribution “DevDocX contributors”.
+- **Excluded from both licences:** brand marks, fonts, icons, dependencies and any third-party
+  content, which keep their own licences and trademark status (texts in `licenses/`,
+  `public/fonts/licenses/` and `NOTICE.md`).

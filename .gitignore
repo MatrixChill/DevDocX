@@ -40,3 +40,4 @@ data/reports/library-links-cache.json
 .claude/
 skills-lock.json
 .env*
+!.env.example

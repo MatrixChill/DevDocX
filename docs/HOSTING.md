@@ -44,9 +44,12 @@ connected through the official GitHub integration.
 - **Install command:** `npm ci`.
 - **Build command:** `npm run build`.
 - **Environment variables:** `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`. Do not add a Groq
-  key or any secret.
-- **Deployment Protection:** Standard Protection / Vercel Authentication for preview
-  deployments (available on Hobby). Password Protection is not available on Hobby.
+  key or any secret. Set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` so Vercel Toolbar's
+  `vercel.live` script is not injected (it is blocked by the strict CSP).
+- **Deployment Protection:** Vercel Authentication for preview deployments (available on
+  Hobby). Password Protection is not available on Hobby. If a protected preview must also
+  keep an automatically created production URL private, use All Deployments until the
+  project is ready to publish.
 - **Git integration:** pushes to `main` can deploy to production once approved; preview
   deployments protect work before approval. Do not enable automatic production deployment
   before the final public-release confirmation.

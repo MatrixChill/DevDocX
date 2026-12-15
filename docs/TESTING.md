@@ -1,7 +1,8 @@
 # Testing and evidence — 0.69.0 public edition
 
 Updated: 2026-12-15. Results below were measured on this machine (Windows, Node 24.13.0,
-npm 11.6.2) from measured runs. Nothing in this file is inferred from an earlier release.
+npm 11.6.2) and on the protected Vercel preview. Nothing in this file is inferred from an
+earlier release.
 
 ## Public-edition gates
 
@@ -17,7 +18,7 @@ Run in the clean public export with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`
 | Runtime policy | `POST /api/chat` | **503** `{"error":"disabled",...}` |
 | Runtime policy | `POST /api/playground` | **503** `{"error":"network-disabled"}` |
 | Runtime policy | `GET /api/ai/health` | **200** `configured:false`, `mode:"local"` |
-| Routes | `/`, `/library`, `/assistant`, `/mixer`, `/open-source`, `/brands`, `/library/coverage`, `/workspace`, `/systems`, `/manifest.webmanifest`, `/sw.js`, `/api/palette?q=react` | **200** |
+| Routes | `/`, `/library`, `/assistant`, `/mixer`, `/brands`, `/open-source`, `/library/coverage`, `/workspace`, `/systems`, `/manifest.webmanifest`, `/sw.js`, `/api/palette?q=react` | **200** |
 | Security headers | production server response | CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, Referrer-Policy, Permissions-Policy, COOP/CORP present |
 
 The brand registry suites were restored with the 445 licensed local SVG marks (SVG Logos,
@@ -40,6 +41,33 @@ sent before pressing the send button, one request is sent on press, and the page
 - **Firefox / WebKit:** the public asset policy changes cover brand marks, excluded captures,
   pending states and test expectations; the three-engine matrix below was executed on the
   0.69.0 development build, not re-run on the public copy.
+
+### Protected Vercel preview (2026-12-15)
+
+Project `devdocx` in `caiocesarpudim5-9667s-projects` (Vercel Hobby): framework Next.js,
+Node 24.x, install `npm ci`, build `npm run build`. Environment variables:
+`AI_DISABLED=1`, `PLAYGROUND_NETWORK=off`, `VERCEL_PREVIEW_FEEDBACK_ENABLED=0`; no
+`GROQ_API_KEY` and no other secret. Vercel Authentication is set to **All Deployments**:
+anonymous requests to both the preview URL and the (auto-created) production URL return
+**302** to `vercel.com/sso-api`. The production deployment was created automatically by
+Vercel for the project's first deployment and is protected; it was not made public. Access
+for the checks below used a temporary automation bypass secret that is not stored in this
+repository, in the docs or in logs.
+
+| Check | Result |
+| --- | --- |
+| Build on Vercel | `npm ci` added 433 packages, 0 vulnerabilities; `next build` compiled and generated 2,522 static pages; deployment Ready (about 2 min first build, 53 s preview) |
+| Routes | `/`, `/library`, `/assistant`, `/mixer`, `/brands`, `/open-source`, `/library/coverage`, `/workspace`, `/systems`, `/resources/react`, `/brands/react.svg`, `/manifest.webmanifest`, `/sw.js`, `/api/palette?q=react`, `/settings` → **200** |
+| Fonts and images | WOFF2 preload → **200** `font/woff2`; `/posters/showcase-effect-aurora.webp` → **200** `image/webp`; `/brands/react.svg` → **200**; `/icons/icon-192.png` and `/icons/icon-512.png` → **200** |
+| PWA | manifest served with icons, `start_url: /`, `display: standalone`; service worker served |
+| i18n | `ddx-locale=en` cookie serves `<html lang="en">` and the English title/copy |
+| Runtime policy | `/api/chat` → **503** `disabled`; `/api/playground` (valid allow-listed endpoint) → **503** `network-disabled`; `/api/ai/health` → `configured:false` |
+| Security headers | CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, Referrer-Policy, Permissions-Policy, COOP/CORP present on the deployment |
+| Playwright Chromium on preview | **193/202 passed** in 10.6 min; the 9 failures were English-locale tests that set their cookie on hardcoded domain `127.0.0.1`, not a product failure |
+| English-locale rerun on preview | The affected scenarios were re-run with the preview host as the cookie domain: **11/11 passed** (i18n 8, security lab 1, component studios 2) |
+| Lighthouse mobile on preview (3 runs/page before the toolbar feedback setting) | median `/` **94** (LCP 1.47 s, TBT 200 ms, CLS 0.032, 640 KiB), `/library` **96** (LCP 2.07 s, TBT 92 ms, CLS 0.000, 729 KiB), `/mixer` **100** (LCP 1.30 s, TBT 31 ms, 433 KiB), `/assistant` **100** (LCP 1.31 s, TBT 53 ms, 434 KiB); accessibility **100** on all four |
+| Preview-only Lighthouse notes | SEO 54–58 is caused by Vercel's preview `X-Robots-Tag: noindex` and the protected `robots.txt`; Best Practices 92 is caused by Vercel Toolbar's `vercel.live` script being blocked by the strict CSP (the only console error). `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` was added to the project so the toolbar is not injected; the CSP was not relaxed |
+| Logs | `vercel inspect --logs` reviewed: build warnings only (Node engines range notice, npm deprecations, esbuild postinstall notice), build and deployment completed; `vercel logs` returned 0 runtime entries in the CLI window and Hobby retention rejected a 2-hour range, so no runtime log history is available to cite |
 
 ### Development seed 0.69.0 (preserved locally, not part of this repository)
 
@@ -80,20 +108,23 @@ failures. WebKit is Playwright WebKit, not Safari.
   profiles, traces or temporary files in the repository.
 - The public export was created with a fresh Git history (`git init -b main`), so old
   development history and the original third-party assets are not present in it.
-- Public policy confirmed live: `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off` return 503 on the
-  generation and network routes with no outbound call.
+- Public policy confirmed live on the local public build and on the Vercel preview:
+  `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off` return 503 on the generation and network
+  routes with no outbound call.
 - `npm audit --audit-level=high`: 0 vulnerabilities in the lockfile.
 
 ## What was not verified
 
-- A real Vercel build/deployment before the public preview step; it will be recorded here
-  after the Vercel preview is available and verified.
+- A public production deployment and custom domain: waiting for explicit approval; the
+  Vercel production URL created automatically for the first deployment stays behind Vercel
+  Authentication.
+- Vercel Hobby eligibility for a competition with monetary prizes: not confirmed by Vercel.
 - Real Safari, Edge, iOS, physical phone, physical GPU and screen-reader review.
 - A strict CSP without `'unsafe-inline'`.
 - A distributed/global AI rate limiter (AI stays disabled publicly).
 - Independent security audit, penetration test or load test.
-- Lighthouse on the public edition and on Vercel; the Lighthouse numbers above are from the
-  development seed build and are labelled as such.
+- Runtime log history on Hobby (the CLI returned no entries and retention rejected a 2-hour
+  window); build logs were reviewed instead.
 - Link availability beyond HTTP reachability, or licence facts beyond cited sources.
 
 ## Reproduce
