@@ -14,11 +14,11 @@ Texto exato a usar:
 
 ## Homepage
 
-O campo Website deve ficar **vazio** até o deployment de produção na Vercel ser validado.
-Depois da validação, colocar o URL público real (por exemplo, o domínio `*.vercel.app`
-atribuído ao projeto `devdocx`) e atualizar o README (PT e EN) com esse mesmo endereço.
+URL público validado:
 
-Não inventar nem pré-preencher um URL de produção antes de existir.
+https://devdocx-lilac.vercel.app
+
+Colocar este endereço no campo Website do GitHub e manter o mesmo endereço nos README PT e EN.
 
 ## Imagem de apresentação
 

@@ -6,9 +6,9 @@
 
 [Português](README.md) · [English](README.en.md)
 
-**Version 0.69.0** · **Code licence:** MIT · **Languages:** Portuguese (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
+**Version 0.69.0 — public beta** · **Code licence:** MIT · **Languages:** Portuguese (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
 
-> **Website:** the production address will be published here after the final validation of the Vercel deployment.
+> **Website (public beta):** https://devdocx-lilac.vercel.app
 
 ---
 
@@ -19,6 +19,34 @@ DevDocX was born from the motivation provided by the CodeNexus community and its
 Community: https://discord.gg/ePtEsMMUd
 
 > DevDocX is an independent open-source project. CodeNexus is the motivation and the community of origin; there is no official partnership, sponsorship or endorsement.
+
+---
+
+## Public beta
+
+DevDocX is available as a **public beta** at https://devdocx-lilac.vercel.app. Anyone can use it without an account or sign-in.
+
+**Features disabled for safety in this beta:**
+
+- Generative AI assistant (`AI_DISABLED=1`): `POST /api/chat` returns `503 {"error":"disabled"}` and `/api/ai/health` reports `configured:false`.
+- Network playground (`PLAYGROUND_NETWORK=off`): `POST /api/playground` returns `503 {"error":"network-disabled"}`.
+- No telemetry, analytics, accounts or advertising.
+
+**Suggested tester paths:**
+
+1. `/` and global search (`Ctrl/⌘ K`) — search for "react", "tailwind", "ai".
+2. `/resources/react` and `/resources/tailwind-css` — record, licence, price and platforms.
+3. `/library` — components, effects, video, inspiration and 3D; pending preview states.
+4. `/mixer` — compose a recipe and export HTML.
+5. `/favorites` → create a Creative Board → export JSON/CSS/Markdown.
+6. `/vision` — turn an idea into a plan and send it to `/workspace`.
+7. `/effects` and `/security` — local demos and labs.
+8. `/brands` — 445 local marks from open sets.
+9. `/settings` — version, build and themes.
+
+**Report issues or suggestions:** use GitHub Issues (templates in `.github/ISSUE_TEMPLATE/`), in Portuguese or English. Include the URL, browser, steps and a screenshot if possible. Do not include personal data.
+
+This beta collects feedback before any official competition submission.
 
 ---
 

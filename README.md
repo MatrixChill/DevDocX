@@ -6,9 +6,9 @@
 
 [Português](README.md) · [English](README.en.md)
 
-**Versão 0.69.0** · **Licença do código:** MIT · **Idiomas:** Português (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
+**Versão 0.69.0 — beta pública** · **Licença do código:** MIT · **Idiomas:** Português (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
 
-> **Website:** o endereço público de produção será publicado neste campo depois da validação final do deployment na Vercel.
+> **Website (beta pública):** https://devdocx-lilac.vercel.app
 
 ---
 
@@ -19,6 +19,34 @@ O DevDocX nasceu da motivação proporcionada pela comunidade CodeNexus e pela s
 Comunidade: https://discord.gg/ePtEsMMUd
 
 > O DevDocX é um projeto independente e open source. A CodeNexus é a motivação e a comunidade de origem; não existe parceria oficial, patrocínio ou endosso.
+
+---
+
+## Beta pública
+
+O DevDocX está disponível como **beta pública** em https://devdocx-lilac.vercel.app. Qualquer pessoa pode usar sem conta nem início de sessão.
+
+**Funcionalidades desativadas por segurança nesta beta:**
+
+- Assistente de IA generativa (`AI_DISABLED=1`): `POST /api/chat` responde `503 {"error":"disabled"}` e `/api/ai/health` indica `configured:false`.
+- Playground de rede (`PLAYGROUND_NETWORK=off`): `POST /api/playground` responde `503 {"error":"network-disabled"}`.
+- Não existe telemetria, analytics, contas ou publicidade.
+
+**Percursos sugeridos para testadores:**
+
+1. `/` e pesquisa global (`Ctrl/⌘ K`) — pesquisar "react", "tailwind", "ai".
+2. `/resources/react` e `/resources/tailwind-css` — ficha, licença, preço e plataformas.
+3. `/library` — componentes, efeitos, vídeo, inspiração e 3D; estados de preview pendente.
+4. `/mixer` — compor uma receita e exportar HTML.
+5. `/favorites` → criar Creative Board → exportar JSON/CSS/Markdown.
+6. `/vision` — transformar uma ideia num plano e enviar para `/workspace`.
+7. `/effects` e `/security` — demonstrações e laboratórios locais.
+8. `/brands` — 445 marcas locais de conjuntos abertos.
+9. `/settings` — versão, build e temas.
+
+**Reportar problemas ou sugestões:** use as Issues do GitHub (templates em `.github/ISSUE_TEMPLATE/`), em português ou inglês. Inclua URL, navegador, passos e captura de ecrã se possível. Não inclua dados pessoais.
+
+Esta beta destina-se a recolher feedback antes de qualquer submissão oficial à competição.
 
 ---
 
