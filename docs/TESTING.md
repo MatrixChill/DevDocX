@@ -8,14 +8,19 @@ earlier release.
 > o estado com `AI_DISABLED=1`. Em 2026-12-16 o assistente foi ativado em produção com a chave
 > Groq numa variável secreta da Vercel e limites em camadas (Vercel Bot Protection + WAF +
 > aplicação + conta Groq), mantendo o fallback determinístico. Gates locais medidos em
-> 2026-12-16: `npx tsc --noEmit` 0, `npx eslint .` 0, `npx vitest run` **692/692**
-> (93 ficheiros), `npm run build` exit 0; teste real local com 7/7 perguntas PT/EN, 429 com
-> `retry-after`, 502 com fornecedor indisponível e contador Upstash validado em base
-> temporária. Detalhes em [`AI-ASSISTANT.md`](AI-ASSISTANT.md). Em produção (2026-12-16, código
-> `f42f314`): `GET /api/chat` e `/api/ai/health` com `configured:true`, `reachable:true` e
-> `store:"memory"`; respostas reais PT/EN 200 com `openai/gpt-oss-120b`; Bot Protection em
-> `Challenge`; rajada travada pela WAF (429, `X-Vercel-Mitigated: deny`); mobile 390 px sem
-> overflow. Playwright Chromium no build de produção local: **202/202** (4,0 min).
+> 2026-12-16: `npx tsc --noEmit` 0, `npx eslint .` 0, `npx vitest run` **699/699**
+> (93 ficheiros), `npm run build` exit 0; Playwright Chromium no build de produção local
+> **204/204** (3,4 min); teste real local com 7/7 perguntas PT/EN, 429 com `retry-after`, 502 com
+> fornecedor indisponível e contador Upstash validado em base temporária. Detalhes em
+> [`AI-ASSISTANT.md`](AI-ASSISTANT.md). Em produção (2026-12-16, código `9d1dad3`):
+> `GET /api/chat` com `configured:true`, `store:"shared"`, `globalPerDay:75`,
+> `tokenBudgetPerMinute:6000` e `tokenBudgetPerDay:160000`; `/api/ai/health` com
+> `configured:true` e `reachable:true`; respostas reais PT/EN 200 com `openai/gpt-oss-120b`;
+> 3.º pedido com 429 da aplicação (`retry-after: 54`) e fallback determinístico; contadores
+> confirmados na base Upstash (2 pedidos, 4772 tokens reservados; o 429 não incrementou);
+> mobile 390 px sem overflow e badge visível; Bot Protection em `Challenge` e WAF de 8/60 s.
+> Upstash for Redis ativo em Production pelo Marketplace da Vercel (`KV_REST_API_URL`/
+> `KV_REST_API_TOKEN`).
 
 ## Public-edition gates
 

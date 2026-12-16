@@ -252,10 +252,10 @@ Measured results on this public variant:
 | `npx vitest run` | **699/699** (93 files), 0 failures (2026-12-16) |
 | `npm run build` | exit 0 (2026-12-16) |
 | `npm audit --audit-level=high` | 0 vulnerabilities |
-| Playwright Chromium (local production build) | **202/202** (4.0 min, 2026-12-16), 0 failures |
+| Playwright Chromium (local production build) | **204/204** (3.4 min, 2026-12-16), 0 failures |
 | 0.69.0 development build | TypeScript, ESLint, Vitest 680/680, Playwright 3 engines, Lighthouse 99/95/91/99 (medians) — details in `docs/TESTING.md` |
 
-E2E tests deterministically disable AI and the network playground. Live local validation of the AI (2026-12-16): 7/7 PT/EN questions, 429 with `retry-after`, 502 with the provider unavailable and a shared Upstash counter test; details in [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md) (Portuguese). Production validation (2026-12-16, code `f42f314`): real PT/EN answers returned 200 on `openai/gpt-oss-120b` with no key leak, Bot Protection in `Challenge` mode, a burst was stopped by the WAF (429), and the 390 px mobile layout had no overflow; the shared Upstash counter is not configured (`store:"memory"`). Results, limits and what was not verified are in [`docs/TESTING.md`](docs/TESTING.md) (Portuguese).
+E2E tests deterministically disable AI and the network playground. Live local validation of the AI (2026-12-16): 7/7 PT/EN questions, 429 with `retry-after`, 502 with the provider unavailable and a shared Upstash counter test; details in [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md) (Portuguese). Production validation (2026-12-16, code `9d1dad3`): `GET /api/chat` reported `store:"shared"` and limits 75/6000/160000, real PT/EN answers returned 200 on `openai/gpt-oss-120b` with no key leak, a third request returned the app 429 (`retry-after: 54`) with deterministic fallback, Upstash counters were confirmed, and the 390 px mobile layout had no overflow; Bot Protection in `Challenge` mode and an 8/60 s WAF. Results, limits and what was not verified are in [`docs/TESTING.md`](docs/TESTING.md) (Portuguese).
 
 ## Security and privacy
 

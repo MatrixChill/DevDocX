@@ -79,7 +79,7 @@ Remaining limitations, documented rather than hidden:
 ## Not verified
 
 - No independent penetration test, fuzzing or load test.
-- Real Groq requests were validated locally on 2026-12-16 (7/7 PT/EN, 429 and 502 fallbacks); see `docs/AI-ASSISTANT.md`. Production checks are recorded there as they run.
+- Real Groq requests were validated locally on 2026-12-16 (7/7 PT/EN, 429 and 502 fallbacks) and in Production on code `9d1dad3` (PT/EN 200, app 429 with fallback, shared Upstash counters verified); see `docs/AI-ASSISTANT.md`.
 - No strict CSP without `'unsafe-inline'`.
 - No Safari, physical phone or screen-reader review.
 - No verification that Vercel's logs drop IPs after a stated period; that is outside this

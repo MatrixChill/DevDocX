@@ -47,20 +47,19 @@ Estado: **ativo** na beta pública desde 2026-12-16. A chave Groq existe apenas 
 
 ## Validação local (2026-12-16)
 
-- `npx tsc --noEmit` 0 erros; `npx eslint .` 0 erros/avisos; `npx vitest run` 699/699 (93 ficheiros); `npm run build` exit 0.
+- `npx tsc --noEmit` 0 erros; `npx eslint .` 0 erros/avisos; `npx vitest run` 699/699 (93 ficheiros); `npm run build` exit 0; Playwright Chromium no build de produção local 204/204 (3,4 min).
 - Servidor local com Groq real: 7/7 perguntas PT/EN (principiante, API REST Node, liquid glass em React, cibersegurança defensiva, APIs gratuitas sem cartão, skills, MCPs) devolveram 200, modelo `openai/gpt-oss-120b`, respostas fundamentadas no catálogo, sem fuga de chave.
 - Rajada de pedidos: 429 com `retry-after: 58` e mensagens claras PT/EN.
 - Fornecedor indisponível: 502 `unreachable` com mensagem de fallback.
 - Guardas: origem cruzada 403; mensagem com 4001 caracteres 400; role `system` 400.
 - Upstash temporário: janelas por IP/global, orçamento de tokens, script atómico check-first e slots de concorrência corretos.
 
-## Validação em produção (2026-12-16, código `f42f314`)
+## Validação em produção (2026-12-16, código `9d1dad3`)
 
-- Deployment Vercel Production Ready. `GET /api/chat` → `configured:true`, `disabled:false`, `provider:"groq"`, `model:"openai/gpt-oss-120b"`, `fallbackModels:["openai/gpt-oss-20b"]`, `maxOutputTokens:600`, `limits:{perTenMinutes:4,perDay:12,globalPerMinute:2,globalPerDay:40,concurrentStreams:2,store:"memory"}`.
-- `GET /api/ai/health` → 200, `configured:true`, `mode:"provider"`, `reachable:true`, `configuredModelServed:true`, `warning:null`; `openai/gpt-oss-120b` e `openai/gpt-oss-20b` constam de `servedModels`.
-- Chromium real em `https://devdocx-web.vercel.app/assistant`: pergunta PT (IDE gratuita para começar) → 200, 1135 caracteres, `openai/gpt-oss-120b`, recomendação Visual Studio Code; pergunta EN (defensive cybersecurity with free labs) → 200, 2239 caracteres, `openai/gpt-oss-120b`, recomendações TryHackMe, OWASP WebGoat e PortSwigger; sem a chave nas respostas.
-- Pedido sem browser a `POST /api/chat` → 429 com `X-Vercel-Mitigated: challenge` (Vercel Bot Protection).
-- Rajada imediata após 2 respostas (mesmo IP, janela de 60 s): 2 × 429 da Vercel com `X-Vercel-Mitigated: deny` (regra WAF de 3 pedidos/60 s por IP), aplicada na borda antes da rota.
-- Layout mobile 390×844 em `/assistant`: `scrollWidth 390 = innerWidth 390`, sem overflow horizontal.
-- Limites da aplicação (429 PT/EN com `retry-after`, slots de concorrência e fallback) validados localmente e nos testes; em produção a rajada foi travada pela WAF antes de chegar à rota, por isso o 429 da aplicação não foi observado isoladamente. Upstash não está configurado em Production (`store:"memory"`).
-- Playwright Chromium no build de produção local (`AI_DISABLED=1`, 2026-12-16): 202/202, 4,0 min.
+- Deployment Vercel Production Ready. `GET /api/chat` num browser real → 200: `configured:true`, `disabled:false`, `provider:"groq"`, `model:"openai/gpt-oss-120b"`, `fallbackModels:["openai/gpt-oss-20b"]`, `maxOutputTokens:600`, `limits:{perTenMinutes:4,perDay:12,globalPerMinute:2,globalPerDay:75,tokenBudgetPerMinute:6000,tokenBudgetPerDay:160000,concurrentStreams:2,store:"shared"}`.
+- `GET /api/ai/health` → 200: `configured:true`, `mode:"provider"`, `reachable:true`, `configuredModelServed:true`, `warning:null`; `openai/gpt-oss-120b` e `openai/gpt-oss-20b` em `servedModels`.
+- Chromium em `https://devdocx-web.vercel.app/assistant`: pergunta PT ("Que IDE gratuita recomendas para começar?") → 200, 1497 caracteres, `openai/gpt-oss-120b`, recomendação Eclipse IDE; pergunta EN ("Recommend a free defensive cybersecurity lab for beginners") → 200, 2215 caracteres, `openai/gpt-oss-120b`, recomendação TryHackMe; sem a chave nas respostas.
+- 3.º pedido imediato no mesmo IP → **429 da aplicação** (`rate_limited`, mensagem PT, `retry-after: 54`, `mode:"local"`, sem `X-Vercel-Mitigated`), com a UI a manter a pesquisa determinística (modo de pesquisa local e recursos do catálogo).
+- Contadores Upstash lidos diretamente na base após os testes: `devdocx:rl:chat:day:2026-12-16 = 2` (limite 75), `chat:ip:10m = 2`, `chat:ip:day = 2` (limite 12) e `chat:tokens:day:2026-12-16 = 4772` (orçamento de 160 000). O pedido rejeitado com 429 não incrementou nenhum contador diário nem o de tokens; as chaves de minuto expiraram após a janela de 60 s.
+- Layout mobile 390×844 com UA de iPhone em Chromium: badge `IA ativa · openai/gpt-oss-120b` visível, `scrollWidth - innerWidth = 0`; sem challenge para o browser legítimo. Firewall ativo: Bot Protection `Challenge`, AI Bots `Allow`, 1 regra (8 pedidos/60 s por IP).
+- Playwright Chromium no build de produção local (`AI_DISABLED=1`, 2026-12-16): **204/204** (3,4 min), incluindo 4/4 focados em `e2e/assistant.spec.ts` (fallback sem fornecedor, erro explicado, quota diária 429 com fallback determinístico e estado mobile sem overflow).
