@@ -251,10 +251,10 @@ Resultados medidos nesta variante pública:
 | `npx vitest run` | **692/692** (93 ficheiros), 0 falhas (2026-12-16) |
 | `npm run build` | exit 0 (2026-12-16) |
 | `npm audit --audit-level=high` | 0 vulnerabilidades |
-| Playwright Chromium (edição pública) | **202/202** (3,6 min), 0 falhas |
+| Playwright Chromium (build de produção local) | **202/202** (4,0 min, 2026-12-16), 0 falhas |
 | Build 0.69.0 de desenvolvimento | TypeScript, ESLint, Vitest 680/680, Playwright 3 motores, Lighthouse 99/95/91/99 (medianas) — detalhes em `docs/TESTING.md` |
 
-Os testes E2E usam a IA desativada e o playground de rede desligado de forma determinística. Validação real da IA (local, 2026-12-16): 7/7 perguntas PT/EN, 429 com `retry-after`, 502 com fornecedor indisponível e contador Upstash testado; detalhes em [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md). Resultados, limitações e o que não foi verificado estão em [`docs/TESTING.md`](docs/TESTING.md).
+Os testes E2E usam a IA desativada e o playground de rede desligado de forma determinística. Validação real da IA (local, 2026-12-16): 7/7 perguntas PT/EN, 429 com `retry-after`, 502 com fornecedor indisponível e contador Upstash testado; detalhes em [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md). Validação em produção (2026-12-16, código `f42f314`): respostas reais PT/EN 200 com `openai/gpt-oss-120b` sem fuga de chave, Bot Protection em `Challenge`, rajada travada pela WAF (429) e layout mobile 390 px sem overflow; o contador partilhado Upstash não está configurado (`store:"memory"`). Resultados, limitações e o que não foi verificado estão em [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Segurança e privacidade
 

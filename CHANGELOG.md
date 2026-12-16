@@ -23,6 +23,10 @@ for the application (`0.x` until a stable `1.0`).
 
 - TypeScript 0, ESLint 0, Vitest 692/692 (93 files), build exit 0; live local Groq test 7/7
   PT/EN; 429, 502 and guard checks passed; temporary Upstash database test passed.
+- Production validation on 2026-12-16 (code `f42f314`): Chromium PT/EN answers returned 200 on
+  `openai/gpt-oss-120b` with no key leak; Vercel Bot Protection challenged a non-browser
+  request; a burst hit the Vercel WAF 429 (`X-Vercel-Mitigated: deny`); mobile 390 px had no
+  overflow. Playwright Chromium on the local production build: 202/202 (4.0 min).
 
 ## 0.69.0 — 2026-12-15
 

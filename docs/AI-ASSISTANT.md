@@ -46,3 +46,14 @@ Estado: **ativo** na beta pública desde 2026-12-16. A chave Groq existe apenas 
 - Fornecedor indisponível: 502 `unreachable` com mensagem de fallback.
 - Guardas: origem cruzada 403; mensagem com 4001 caracteres 400; role `system` 400.
 - Upstash temporário: janelas por IP/global e slots de concorrência corretos (1.º slot ok, 2.º negado, após release ok).
+
+## Validação em produção (2026-12-16, código `f42f314`)
+
+- Deployment Vercel Production Ready. `GET /api/chat` → `configured:true`, `disabled:false`, `provider:"groq"`, `model:"openai/gpt-oss-120b"`, `fallbackModels:["openai/gpt-oss-20b"]`, `maxOutputTokens:600`, `limits:{perTenMinutes:4,perDay:12,globalPerMinute:2,globalPerDay:40,concurrentStreams:2,store:"memory"}`.
+- `GET /api/ai/health` → 200, `configured:true`, `mode:"provider"`, `reachable:true`, `configuredModelServed:true`, `warning:null`; `openai/gpt-oss-120b` e `openai/gpt-oss-20b` constam de `servedModels`.
+- Chromium real em `https://devdocx-web.vercel.app/assistant`: pergunta PT (IDE gratuita para começar) → 200, 1135 caracteres, `openai/gpt-oss-120b`, recomendação Visual Studio Code; pergunta EN (defensive cybersecurity with free labs) → 200, 2239 caracteres, `openai/gpt-oss-120b`, recomendações TryHackMe, OWASP WebGoat e PortSwigger; sem a chave nas respostas.
+- Pedido sem browser a `POST /api/chat` → 429 com `X-Vercel-Mitigated: challenge` (Vercel Bot Protection).
+- Rajada imediata após 2 respostas (mesmo IP, janela de 60 s): 2 × 429 da Vercel com `X-Vercel-Mitigated: deny` (regra WAF de 3 pedidos/60 s por IP), aplicada na borda antes da rota.
+- Layout mobile 390×844 em `/assistant`: `scrollWidth 390 = innerWidth 390`, sem overflow horizontal.
+- Limites da aplicação (429 PT/EN com `retry-after`, slots de concorrência e fallback) validados localmente e nos testes; em produção a rajada foi travada pela WAF antes de chegar à rota, por isso o 429 da aplicação não foi observado isoladamente. Upstash não está configurado em Production (`store:"memory"`).
+- Playwright Chromium no build de produção local (`AI_DISABLED=1`, 2026-12-16): 202/202, 4,0 min.
