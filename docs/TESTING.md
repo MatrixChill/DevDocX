@@ -4,6 +4,15 @@ Updated: 2026-12-15. Results below were measured on this machine (Windows, Node 
 npm 11.6.2) and on the protected Vercel preview. Nothing in this file is inferred from an
 earlier release.
 
+> **Atualização 2026-12-16 — IA ativa na beta pública:** o registo abaixo (2026-12-15) descreve
+> o estado com `AI_DISABLED=1`. Em 2026-12-16 o assistente foi ativado em produção com a chave
+> Groq numa variável secreta da Vercel e limites em camadas (Vercel Bot Protection + WAF +
+> aplicação + conta Groq), mantendo o fallback determinístico. Gates locais medidos em
+> 2026-12-16: `npx tsc --noEmit` 0, `npx eslint .` 0, `npx vitest run` **692/692**
+> (93 ficheiros), `npm run build` exit 0; teste real local com 7/7 perguntas PT/EN, 429 com
+> `retry-after`, 502 com fornecedor indisponível e contador Upstash validado em base
+> temporária. Detalhes em [`AI-ASSISTANT.md`](AI-ASSISTANT.md).
+
 ## Public-edition gates
 
 Run in the clean public export with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`:
@@ -116,13 +125,14 @@ failures. WebKit is Playwright WebKit, not Safari.
 
 ## What was not verified
 
-- A public production deployment and custom domain: waiting for explicit approval; the
-  Vercel production URL created automatically for the first deployment stays behind Vercel
-  Authentication.
+- A public production deployment and custom domain were not part of the 2026-12-15 validation;
+  the public beta is live at https://devdocx-web.vercel.app.
 - Vercel Hobby eligibility for a competition with monetary prizes: not confirmed by Vercel.
 - Real Safari, Edge, iOS, physical phone, physical GPU and screen-reader review.
 - A strict CSP without `'unsafe-inline'`.
-- A distributed/global AI rate limiter (AI stays disabled publicly).
+- A distributed/global AI rate limiter was not verified in the 0.69.0 public preview (AI was
+  disabled there); the 2026-12-16 beta activation added layered controls documented in
+  [`AI-ASSISTANT.md`](AI-ASSISTANT.md).
 - Independent security audit, penetration test or load test.
 - Runtime log history on Hobby (the CLI returned no entries and retention rejected a 2-hour
   window); build logs were reviewed instead.

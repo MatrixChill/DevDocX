@@ -1,17 +1,17 @@
 # Privacy policy — DevDocX
 
-Last updated: 2026-12-15. This describes the software in this repository, not a hosted service
+Last updated: 2026-12-16. This describes the software in this repository, not a hosted service
 operated by someone else. A hosting operator must publish their own contact and retention terms.
-In the public edition, generative AI and the network playground are disabled by default
-(`AI_DISABLED=1`, `PLAYGROUND_NETWORK=off`), so the assistant does not send questions to a
-third-party provider.
+In the public beta, the generative AI assistant is active with Groq and layered limits, so a
+question you submit is sent to that provider. The network playground stays disabled
+(`PLAYGROUND_NETWORK=off`). With `AI_DISABLED=1` the assistant does not call any provider.
 
 ## Summary
 
 - No accounts, no advertising, no analytics, no telemetry, no cross-site tracking.
 - Settings, favourites, progress, notes and drafts stay in your browser's `localStorage`.
 - The only data sent to a server are the questions and profile fields you submit to the assistant,
-  and only when an AI provider is configured.
+  and only when an AI provider is configured (active in the public beta with Groq).
 - One cookie stores your language choice.
 - The service worker caches pages and static assets in your browser so the catalogue can load
   offline.
@@ -60,26 +60,31 @@ policy.
 guarantee what a third-party model provider does with them.
 
 Without a key, or with `AI_DISABLED=1`, the assistant makes no outbound request and answers with
-local catalogue retrieval only.
+local catalogue retrieval only. In the public beta the assistant is active with Groq; a question
+is sent to the provider only when the visitor submits it in the assistant.
 
 ## Server-side data
 
 The application has no database and writes no user records. In memory, the rate limiter holds:
 
 - the client IP derived from `x-forwarded-for` or `x-real-ip`;
-- a request count and a reset timestamp.
+- a request count and a reset timestamp;
+- a concurrency slot counter with a short expiry.
 
 These entries expire with the fixed window (10 minutes for the short limit, 24 hours for the daily
-limit) and are lost on restart. They are not written to disk. The hosting provider may keep
-standard access logs (IP, path, user agent) under its own policy; this repository does not control
-that retention.
+limit, 45 seconds for a concurrency slot) and are lost on restart. They are not written to disk.
+When the optional shared store (`UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`) is
+configured, the same client IP, counters and expiry are stored in that Upstash Redis database. The
+hosting provider may keep standard access logs (IP, path, user agent) under its own policy; this
+repository does not control that retention.
 
 ## Third parties
 
 | Party | When | Data |
 | --- | --- | --- |
 | AI provider (Groq or a configured OpenAI-compatible endpoint) | only when the assistant is used and a key is configured | the question, recent messages, profile fields and retrieved public catalogue text |
-| Hosting/CDN provider | every request | standard HTTP request data under its policy |
+| Upstash Redis REST (optional shared limiter) | only if configured and the assistant is used | client IP and rate-limit/concurrency counters with expiry |
+| Hosting/CDN provider (Vercel) | every request | standard HTTP request data, plus firewall/bot signals, under its policy |
 
 No analytics, advertising, social widgets, remote fonts or third-party scripts are loaded.
 

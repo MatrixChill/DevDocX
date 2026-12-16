@@ -1,8 +1,8 @@
 # Security review — 0.69.0 public edition
 
-Updated: 2026-12-15. This is a code and configuration review by the maintainer, not an
-independent penetration test. It covers the public edition of 0.69.0; the development seed's
-earlier review history is not part of this repository.
+Updated: 2026-12-16. This is a code and configuration review by the maintainer, not an
+independent penetration test. It covers the public edition of 0.69.0 with the 2026-12-16 AI
+activation; the development seed's earlier review history is not part of this repository.
 
 ## Verdict
 
@@ -10,17 +10,24 @@ No vulnerability was found in the shipped runtime code that allows remote code e
 authentication bypass (there are no accounts) or access to another user's local data. The
 abuse paths around the paid AI route are documented and covered by tests.
 
-The public edition keeps **both risky outbound features off by default**:
+The public beta keeps the network playground off and enables the AI route with layered controls:
 
-- `AI_DISABLED=1` — `POST /api/chat` returns **503** `{"error":"disabled"}` and
-  `/api/ai/health` reports `configured:false`, `mode:"local"`.
+- AI active in Production since 2026-12-16 with a server-only Groq key (Vercel Production
+  Secret), Vercel Bot Protection `Challenge` and a Vercel WAF rule of 3 requests/60 s per IP
+  on `POST /api/chat`, application limits (4/10 min and 12/day per IP; 2/min and 40/day global;
+  2 concurrent streams; 600 output tokens, max 1200; 3000-char history trim), optional shared
+  Upstash Redis REST counters, and Groq free-tier account caps (100 RPD, 8,000 TPM, 200,000 TPD).
+- `AI_DISABLED=1` remains the emergency off switch — `POST /api/chat` returns **503**
+  `{"error":"disabled"}` and `/api/ai/health` reports `configured:false`, `mode:"local"`
+  without calling the provider.
 - `PLAYGROUND_NETWORK=off` — `POST /api/playground` returns **503**
   `{"error":"network-disabled"}`.
 
 Remaining limitations, documented rather than hidden:
 
-1. Rate limiting is per process; it is not a global limit on Vercel's distributed
-   infrastructure. This is why AI stays disabled publicly.
+1. In-memory app counters are per process; cross-instance enforcement relies on the Vercel edge
+   controls, the optional Upstash store (not configured by default) and provider caps. WAF
+   counters are regional.
 2. CSP still needs `'unsafe-inline'` for Next's bootstrap and runtime CSS variables.
 3. No independent security audit has been performed.
 
@@ -30,7 +37,7 @@ Remaining limitations, documented rather than hidden:
 | --- | --- |
 | Route handlers (`/api/chat`, `/api/search`, `/api/resources`, `/api/discover`, `/api/library`, `/api/playground`, `/api/ai/health`) | code review, request guards, unit tests |
 | Server Actions | none exist in this version |
-| AI provider integration | code review of `app/api/chat/route.ts`; disabled publicly |
+| AI provider integration | code review of `app/api/chat/route.ts`; active publicly with layered limits and live local PT/EN validation |
 | Input validation | Zod schemas per route, body limits, parameter caps |
 | Imports | local JSON imports in settings, workspace, saved and favourites; 512 KiB cap |
 | Exports | client-side Blob downloads; no server rendering of user content |
@@ -45,8 +52,10 @@ Remaining limitations, documented rather than hidden:
 
 ## Controls and real scope
 
-- **AI route:** same-origin check, 64 KiB body cap, per-IP/daily/process-wide limits, 30 s
-  upstream timeout, 80,000-character output cap, key server-side only. Disabled publicly.
+- **AI route:** same-origin check, 64 KiB body cap, per-IP and global limits, 2 concurrent
+  streams, 30 s provider timeout, 600-token default output cap (128–1200), 3000-char history
+  trim, key server-side only, optional Upstash shared counters, Vercel Bot Protection + WAF,
+  and Groq free-tier caps. `AI_DISABLED=1` is the emergency off switch.
 - **Playground:** allow-listed endpoint ids (never client URLs), IPv4/IPv6 private range
   refusal, HTTPS only, single DNS resolution with a pinned connection, no redirects, TLS
   verification kept, timeout and byte cap, per-client limit, small body limit. Disabled
@@ -67,7 +76,7 @@ Remaining limitations, documented rather than hidden:
 ## Not verified
 
 - No independent penetration test, fuzzing or load test.
-- No real Groq request in the public build (generation disabled).
+- Real Groq requests were validated locally on 2026-12-16 (7/7 PT/EN, 429 and 502 fallbacks); see `docs/AI-ASSISTANT.md`. Production checks are recorded there as they run.
 - No strict CSP without `'unsafe-inline'`.
 - No Safari, physical phone or screen-reader review.
 - No verification that Vercel's logs drop IPs after a stated period; that is outside this
@@ -75,6 +84,7 @@ Remaining limitations, documented rather than hidden:
 
 ## Deployment guidance
 
-See `docs/SECURITY-DEPLOYMENT.md` and `docs/HOSTING.md`. The public Vercel deployment must
-keep `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off` until edge/shared rate limiting, cost limits
-and security validation are complete and approved.
+See `docs/SECURITY-DEPLOYMENT.md` and `docs/HOSTING.md`. The public Vercel deployment runs AI
+with the layered controls above; keep `PLAYGROUND_NETWORK=off` and use `AI_DISABLED=1` as the
+emergency off switch. Configure `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` when
+cross-instance app counters are required.

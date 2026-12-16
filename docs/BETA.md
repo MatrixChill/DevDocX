@@ -2,10 +2,15 @@
 
 Endereço: https://devdocx-web.vercel.app
 
-## Funcionalidades desativadas por segurança
+## Estado das funcionalidades
 
-- Assistente de IA generativa: `AI_DISABLED=1`. `POST /api/chat` responde `503 {"error":"disabled"}` e `/api/ai/health` indica `configured:false`.
-- Playground de rede: `PLAYGROUND_NETWORK=off`. `POST /api/playground` responde `503 {"error":"network-disabled"}`.
+- **Assistente de IA generativa: ativo** em `/assistant`, sem conta, com limites gratuitos:
+  - Vercel Bot Protection em `Challenge` e 3 pedidos/minuto por IP em `POST /api/chat`;
+  - 4 pedidos/10 min e 12/dia por IP; 2 respostas/minuto e 40/dia no total; 2 respostas em simultâneo;
+  - 600 tokens por resposta (máximo 1200) e histórico cortado a 3000 caracteres;
+  - quando um limite é atingido, aparece uma mensagem clara e o assistente continua com a pesquisa determinística do catálogo;
+  - respostas em português e inglês, fundamentadas no catálogo; sem chave ou com `AI_DISABLED=1`, a resposta é 503 e o modo local assume.
+- **Playground de rede: desativado** (`PLAYGROUND_NETWORK=off`). `POST /api/playground` responde `503 {"error":"network-disabled"}`.
 - Sem contas, telemetria, analytics ou publicidade.
 
 ## Percursos sugeridos para testadores
@@ -19,7 +24,8 @@ Endereço: https://devdocx-web.vercel.app
 7. `/effects` e `/security`: demonstrações e laboratórios locais.
 8. `/brands`: 445 marcas locais de conjuntos abertos.
 9. `/settings`: versão, build e temas.
+10. `/assistant`: perguntar em PT/EN sobre principiantes, programação, design, cibersegurança defensiva, APIs, skills e MCPs. Confirmar as referências ao catálogo. Testar o limite com mais de 2 perguntas no mesmo minuto ou mais de 4 em 10 minutos: deve aparecer uma mensagem clara e a pesquisa local. O limite global é 40 perguntas/dia.
 
 ## Reportar problemas
 
-Use as Issues do GitHub (templates em `.github/ISSUE_TEMPLATE/`), em português ou inglês. Inclua URL, navegador, passos e captura de ecrã se possível. Não inclua dados pessoais.
+Use as Issues do GitHub (templates em `.github/ISSUE_TEMPLATE/`), em português ou inglês. Inclua URL, navegador, passos e captura de ecrã se possível. Não inclua dados pessoais nem chaves.

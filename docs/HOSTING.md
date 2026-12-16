@@ -4,7 +4,7 @@
 
 - Node.js 20.9+ (built and tested on Node 24 LTS; `.nvmrc` pins 24)
 - npm 10+ with the committed `package-lock.json`
-- No database or external account required for the catalogue, search or tools
+- No database or external account required for the catalogue, search or tools; the public beta AI uses a server-only Groq key and optional Upstash shared counters
 
 ## Local build and run
 
@@ -21,15 +21,16 @@ proxy public traffic to it.
 
 | Variable | Public value | Meaning |
 | --- | --- | --- |
-| `AI_DISABLED` | `1` | hard off switch for generative answers; returns 503 and local search mode |
+| `AI_DISABLED` | `0` (Production beta) / `1` local default | hard off switch for generative answers; `1` returns 503 and local search mode. Vercel Production runs `0`; `.env.example` keeps `1` as the safe local default |
 | `PLAYGROUND_NETWORK` | `off` | removes outbound network access from `/api/playground`; returns 503 |
-| `GROQ_API_KEY` | **unset** | preferred provider key, local development only; server-side only |
+| `GROQ_API_KEY` | **Vercel Secret (Production)** | preferred provider key; server-side only, never in client, Git or logs |
 | `GROQ_MODEL` | optional | Groq model (default `openai/gpt-oss-120b`) |
 | `GROQ_FALLBACK_MODEL` | optional | fallback model (default `openai/gpt-oss-20b`) |
-| `AI_MAX_TOKENS` | optional | output token cap (128–1200, default 700) |
+| `AI_MAX_TOKENS` | `600` | output token cap (128–1200, default 600) |
 | `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` | unset | fallback OpenAI-compatible provider |
 | `OPENAI_API_KEY` | unset | alias used when `AI_API_KEY` is absent |
-| `TRUST_PROXY` | unset/empty | set to `1` only behind a proxy that overwrites `x-forwarded-for` |
+| `TRUST_PROXY` | `1` on Vercel | use per-IP keys from `x-forwarded-for` only behind a proxy that overwrites it; unset/empty locally |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | optional (unset) | shared Redis REST counters for per-IP/global limits and concurrency across instances; Upstash free plan, no card |
 
 Never prefix these with `NEXT_PUBLIC_*`, and never commit real values.
 
@@ -43,19 +44,24 @@ connected through the official GitHub integration.
 - **Node:** 24 from `.nvmrc`.
 - **Install command:** `npm ci`.
 - **Build command:** `npm run build`.
-- **Environment variables:** `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`. Do not add a Groq
-  key or any secret. Set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` so Vercel Toolbar's
-  `vercel.live` script is not injected (it is blocked by the strict CSP).
+- **Environment variables (Production):** `AI_DISABLED=0`, `PLAYGROUND_NETWORK=off`,
+  `GROQ_API_KEY` (Secret), `AI_MAX_TOKENS=600`, `TRUST_PROXY=1` and
+  `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` (so Vercel Toolbar's `vercel.live` script is not
+  injected, as it is blocked by the strict CSP). Optional:
+  `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` (free Upstash Redis REST, no card) for
+  shared counters across instances. Never add a key to preview/development or `NEXT_PUBLIC_*`.
 - **Deployment Protection:** Vercel Authentication for preview deployments (available on
   Hobby). Password Protection is not available on Hobby. If a protected preview must also
   keep an automatically created production URL private, use All Deployments until the
   project is ready to publish.
-- **Git integration:** pushes to `main` can deploy to production once approved; preview
-  deployments protect work before approval. Do not enable automatic production deployment
-  before the final public-release confirmation.
-- **Rate limiting:** Vercel WAF rate limiting exists on all plans; Hobby includes 1 rule with
-  a 10 s–10 min window and regional counters. It is not required while AI and outbound
-  network access are disabled; validate limits, security and cost before enabling AI.
+- **Git integration:** pushes to `main` deploy to production; preview deployments remain
+  protected. Production is live at `https://devdocx-web.vercel.app` since 2026-12-15.
+- **Rate limiting and abuse controls (live):** Vercel Bot Protection is set to `Challenge`;
+  one Vercel WAF rule limits `POST /api/chat` to 3 requests/60 s per IP (Hobby: 1 rule,
+  10 s–10 min window, regional counters). Application limits are 4/10 min and 12/day per IP,
+  2/min and 40/day global, 2 concurrent streams, 600 output tokens (128–1200) and a 3000-char
+  history trim. The Groq free tier (100 RPD, 8,000 TPM, 200,000 TPD) is the final cap.
+  Upstash sharing is optional; without it, application counters are per instance.
 - **Free-tier limits:** Hobby is for non-commercial use and has fair-use limits on fast data
   transfer, function duration and image transformations. No paid plan, domain or trial is
   required.
@@ -79,8 +85,9 @@ connected through the official GitHub integration.
 
 ## Limits of the deployment
 
-- The rate limiter is in-process (per instance). Multiple instances multiply the effective
-  limit; put a shared limiter in front if AI is ever enabled publicly.
+- The in-memory rate limiter is per instance. Configure `UPSTASH_REDIS_REST_URL` and
+  `UPSTASH_REDIS_REST_TOKEN` to share per-IP and global counters; without them, cross-instance
+  enforcement relies on Vercel Bot Protection/WAF and the Groq account caps.
 - The verification script is a maintenance task, not a runtime dependency. Run it locally or
   in CI and commit the regenerated `lib/data/verification.json`.
 - The service worker registers in production only. It caches same-origin GETs; bump the cache
@@ -90,11 +97,15 @@ connected through the official GitHub integration.
 
 - [ ] `npm run typecheck && npm run lint && npm test && npm run build`
 - [ ] `npm audit --audit-level=high`
-- [ ] Environment variables set on the host (`AI_DISABLED=1`, `PLAYGROUND_NETWORK=off`,
-      no secrets)
+- [ ] Environment variables set on the host (`AI_DISABLED=0` for the active beta,
+      `PLAYGROUND_NETWORK=off`, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`, `GROQ_API_KEY` as a
+      Secret in Production only; optional Upstash vars)
+- [ ] Firewall live: Bot Protection `Challenge` and the 3 req/60 s per-IP rule on
+      `POST /api/chat`
 - [ ] Preview with Deployment Protection verified on the deployed origin
 - [ ] Open `/`, `/library`, `/assistant`, `/mixer`, `/favorites`, `/workspace`, `/systems`,
       `/explore`, `/apis`, one `/resources/*`, `/manifest.webmanifest`, `/sw.js`
-- [ ] Confirm `/api/chat` returns 503 `disabled`, `/api/playground` returns 503
-      `network-disabled`, `/api/ai/health` reports `configured:false`
+- [ ] Confirm `/api/chat` GET reports `configured:true` and the expected limits,
+      `/api/ai/health` reports `configured:true`, and `/api/playground` returns 503
+      `network-disabled`; with `AI_DISABLED=1`, `/api/chat` returns 503 `disabled`
 - [ ] Check fonts, icons, PWA manifest/service worker, security headers and 390 px navigation

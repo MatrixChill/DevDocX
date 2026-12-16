@@ -79,9 +79,11 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
 | Retrieval | local BM25 + intents + domain hints; no embedding service |
 | Security rule | threat-analysis references are excluded from recommendations and beginner rankings; tested |
 | Structured answers | recommendation, why, steps, parameters, verification, limits |
-| No provider / public default | deterministic catalogue-search fallback; no invented answer; `AI_DISABLED=1` returns 503 |
-| History | opt-in, local only |
-| Provider control | `AI_DISABLED=1`; server-only keys; never in `NEXT_PUBLIC_*` |
+| No provider / `AI_DISABLED=1` | deterministic catalogue-search fallback; no invented answer; `AI_DISABLED=1` returns 503 without calling the provider |
+| History | opt-in, local only; trimmed to 3000 characters in chat requests |
+| Public beta (active) | Groq `openai/gpt-oss-120b` + fallback `openai/gpt-oss-20b`; 7 PT/EN scenarios validated locally; clear 429/502 fallback messages |
+| Provider control | `AI_DISABLED` as emergency off switch; server-only keys; never in `NEXT_PUBLIC_*` |
+| Abuse limits | Vercel Bot Protection `Challenge`; Vercel WAF 3 requests/60 s per IP on `POST /api/chat`; app 4/10 min and 12/day per IP, 2/min and 40/day global, 2 concurrent streams; 600 output tokens (128–1200); optional Upstash Redis REST shared counters; Groq free-tier caps 100 RPD / 8,000 TPM / 200,000 TPD |
 
 ## Project architect and Workspace
 
@@ -110,9 +112,11 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
 - Some resources are deliberately marked for review: restricted bot access, TLS chains the
   local store cannot validate, or an unverified licence.
 - Public edition: third-party brand marks, website captures and repository cards are excluded.
-- The AI provider path is disabled publicly; it was exercised on the development seed and its
-  quality report is not part of this public repository.
-- CSP still needs `'unsafe-inline'`; a public multi-instance AI deployment is not approved.
+- In the public beta, the AI provider path is active behind Vercel Bot Protection/WAF,
+  application limits and optional shared Upstash counters; the quality report remains part of
+  the development seed, not this public repository.
+- CSP still needs `'unsafe-inline'`; in-memory app counters are per instance, the shared Upstash
+  counter is optional and not configured by default, and WAF counters are regional.
 - WebKit in Playwright is not Safari; no physical phone, physical GPU or screen-reader review.
 - The dedicated rigid-body physics demo is not implemented; spring/magnetic interactions and
   fluid motion are.

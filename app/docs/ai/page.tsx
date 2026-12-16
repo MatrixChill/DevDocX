@@ -22,15 +22,17 @@ const COPY = {
       "O modelo não tem ferramentas com acesso à rede, ao sistema de ficheiros ou a variáveis de ambiente. Não pode escolher que URL abrir. A resposta é transmitida em streaming e pode ser cancelada; o cancelamento aborta também o pedido ao fornecedor.",
     limits: "Limites e falhas",
     limitsList: [
-      "· 12 pedidos por 10 minutos por IP (memória por instância).",
-      "· Timeout de 45 s para o fornecedor.",
+      "· 4 pedidos por 10 minutos e 12 por dia por IP; 2 respostas por minuto e 40 por dia no total.",
+      "· O contador global usa Redis partilhado quando configurado; a Vercel WAF e os limites da conta Groq aplicam-se sempre entre instâncias.",
+      "· Respostas limitadas a 600 tokens por omissão (máximo configurável: 1200).",
+      "· Timeout de 30 s para o fornecedor.",
       "· Erro do fornecedor devolve 502 e a UI cai para pesquisa local, mantendo o catálogo utilizável.",
-      "· 429 do fornecedor é propagado com mensagem clara, sem retry automático.",
+      "· 429 do fornecedor é propagado com mensagem clara, sem repetição automática; quando o limite diário acaba, a pesquisa local continua.",
       "· Streaming é texto simples: não há HTML injetado nem execução de conteúdo do modelo.",
     ],
     costs: "Custos",
     costsBody:
-      "Cada resposta consome tokens do fornecedor escolhido. Com modelos locais (Ollama, LM Studio, vLLM) configurados com um endpoint compatível, o custo marginal é o teu hardware. O DevDocX não impõe nenhum fornecedor pago.",
+      "Cada resposta consome tokens do fornecedor escolhido. O plano gratuito da Groq não pede cartão e tem limites fixos por minuto e por dia; o DevDocX não ativa planos pagos nem cobranças automáticas. Com modelos locais (Ollama, LM Studio, vLLM) configurados com um endpoint compatível, o custo marginal é o teu hardware.",
   },
   en: {
     title: "Configure DevDocX AI",
@@ -52,15 +54,17 @@ const COPY = {
       "The model has no tools with access to the network, the filesystem or environment variables. It cannot choose which URL to open. The answer is streamed and can be cancelled; cancelling also aborts the request to the provider.",
     limits: "Limits and failures",
     limitsList: [
-      "· 12 requests per 10 minutes per IP (in-memory, per instance).",
-      "· 45 s timeout for the provider.",
+      "· 4 requests per 10 minutes and 12 per day per IP; 2 answers per minute and 40 per day overall.",
+      "· The global counter uses shared Redis when configured; the Vercel WAF and the Groq account limits always apply across instances.",
+      "· Answers are limited to 600 tokens by default (configurable maximum: 1200).",
+      "· 30 s timeout for the provider.",
       "· A provider error returns 502 and the UI falls back to local search, keeping the catalogue usable.",
-      "· A 429 from the provider is surfaced with a clear message and no automatic retry.",
+      "· A 429 from the provider is surfaced with a clear message and no automatic retry; when the daily limit ends, local search keeps working.",
       "· Streaming is plain text: no HTML is injected and model output is never executed.",
     ],
     costs: "Costs",
     costsBody:
-      "Each answer consumes tokens from the chosen provider. With local models (Ollama, LM Studio, vLLM) behind a compatible endpoint, the marginal cost is your hardware. DevDocX does not require a paid provider.",
+      "Each answer consumes tokens from the chosen provider. Groq's free plan needs no card and has fixed per-minute and per-day limits; DevDocX does not enable paid plans or automatic charges. With local models (Ollama, LM Studio, vLLM) behind a compatible endpoint, the marginal cost is your hardware.",
   },
 } as const;
 
@@ -83,7 +87,15 @@ export default async function AiDocsPage() {
       <h2 className="mt-8 text-[15px] font-semibold">{copy.variables}</h2>
       <pre className="mt-2 overflow-x-auto rounded-lg border border-line bg-surface p-3 font-mono text-[11px] leading-relaxed text-fg-muted">{`# primary option (Groq)
 GROQ_API_KEY=...
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
+GROQ_FALLBACK_MODEL=openai/gpt-oss-20b
+AI_MAX_TOKENS=600
+AI_DISABLED=0
+TRUST_PROXY=1
+
+# optional shared limiter (Upstash Redis REST, free plan, no card)
+UPSTASH_REDIS_REST_URL=...
+UPSTASH_REDIS_REST_TOKEN=...
 
 # alternative: any OpenAI-compatible endpoint
 AI_API_KEY=...

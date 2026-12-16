@@ -1,21 +1,48 @@
-# Assistente de IA — ativação segura (rascunho)
+# Assistente de IA — beta pública
 
-Estado atual: `AI_DISABLED=1` na beta pública. A chave Groq, se existir, é lida apenas em `app/api/chat/route.ts` e nunca é exposta ao browser.
+Estado: **ativo** na beta pública desde 2026-12-16. A chave Groq existe apenas como variável secreta de Production na Vercel (`GROQ_API_KEY`) e é lida só no servidor, em `app/api/chat/route.ts` e `lib/ai/groq.ts`. O assistente funciona sem conta e mantém a pesquisa determinística do catálogo como alternativa.
 
-## Controlos existentes
+## Modelos e recuperação
 
-- Mesma origem (`isSameOriginRequest`).
-- Limites em memória: 12 pedidos por 10 minutos por chave, 60 por dia, 240 por 10 minutos por processo.
-- Corpo limitado a `MAX_CHAT_BODY_BYTES`.
-- Recuperação no catálogo antes da geração; sem chamadas de ferramentas para a rede.
-- `AI_MAX_TOKENS` com máximo de 2000.
+- Groq `openai/gpt-oss-120b`, com fallback `openai/gpt-oss-20b`; um modelo descontinuado é substituído pelo mapeamento documentado (preview só com `GROQ_ALLOW_PREVIEW=1`).
+- Recuperação no catálogo no servidor antes da geração: até 8 recursos, bloco universal e plano determinístico. O modelo não escolhe URLs nem chama ferramentas.
+- Respostas em PT/EN conforme o pedido; o catálogo é tratado como dados no prompt; a chave nunca sai do servidor, dos logs ou das respostas.
+- O histórico enviado é cortado a 3000 caracteres e o corpo a 64 KiB; mensagens até 4000 caracteres, máximo 12 mensagens.
 
-## Para ativar sem custos e sem abuso
+## Limites em vigor
 
-1. Manter `AI_DISABLED=1` até existir monitorização.
-2. Definir `TRUST_PROXY=1` apenas na Vercel, para que o limite por IP use `x-forwarded-for`.
-3. Adicionar regras do Vercel Firewall para limitar pedidos a `/api/chat` por IP, complementando o limite em memória.
-4. Definir limites de gasto na conta Groq antes de colocar a chave.
-5. Considerar um desafio leve (por exemplo, Cloudflare Turnstile) antes de ativar a IA para o público.
-6. Manter `AI_MAX_TOKENS` em 700 ou menos e usar os modelos já configurados.
-7. Registar apenas métricas agregadas; não guardar o conteúdo das perguntas nem dados pessoais.
+| Camada | Limite |
+| --- | --- |
+| Vercel Bot Protection | `Challenge` para tráfego não-browser em todo o projeto |
+| Vercel WAF | `POST /api/chat`: 3 pedidos/minuto por IP (1 regra, janela fixa de 60 s; contadores por região) |
+| Aplicação — por IP | 4 pedidos/10 min e 12/dia |
+| Aplicação — global | 2 respostas/minuto e 40/dia; 2 respostas em simultâneo |
+| Tokens | 600 por omissão (`AI_MAX_TOKENS`, 128–1200) |
+| Tempo | timeout de 30 s para o fornecedor |
+
+- Na Vercel, `TRUST_PROXY=1` é correto porque a plataforma substitui `x-forwarded-for`.
+- Os contadores da aplicação são partilhados entre instâncias quando `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN` estão definidos (Upstash Redis REST, plano gratuito sem cartão; 500 mil comandos/mês). Sem essas variáveis, usam memória por instância; os limites entre instâncias ficam garantidos pela Vercel (Bot Protection + WAF) e pelos limites da conta Groq. O limitador partilhado e os slots de concorrência foram validados contra uma base Upstash temporária real; a base não está configurada na Vercel.
+- Limites gratuitos da Groq: medidos em 2026-12-16 nos cabeçalhos da conta (`x-ratelimit-limit-requests: 100` pedidos/dia; `x-ratelimit-limit-tokens: 8000` tokens/minuto); o plano publicado indica 200.000 tokens/dia; a comunicação de 1/12/2026 indica 10 pedidos/minuto a partir de 14/12/2026. O plano gratuito não exige cartão e não tem spend limit; sem meio de pagamento não há cobrança automática.
+- Capacidade prevista: cerca de 40 perguntas/dia no total. O prompt típico medido foi de 6,1–10,5 mil caracteres (≈1,5–2,6 mil tokens) e as respostas de 1,5–2,3 mil caracteres; no pior caso típico, 40 perguntas ficam abaixo dos 200 mil tokens/dia.
+
+## Mensagens e fallback
+
+- Limite do serviço: `429` com `retry-after`, mensagem clara PT/EN e `mode:"local"`; a UI mostra a mensagem e a pesquisa determinística continua disponível.
+- Limite da Groq: `429` distingue quota diária (`x-ratelimit-remaining-requests: 0` ou `retry-after > 300`) de limitação temporária; não há retry automático.
+- Fornecedor indisponível ou timeout: `502 {"error":"unreachable","mode":"local"}` com mensagem PT/EN; a UI usa a pesquisa local.
+- Sem chave ou com `AI_DISABLED=1`: `503 {"error":"disabled","mode":"local"}` sem chamada ao fornecedor; `/api/ai/health` indica `configured:false` e não consulta a Groq quando desativado, com cache de modelos de 10 min e limite de 10 pedidos/minuto.
+
+## Custos e controlo
+
+- Groq Free: 0 €. Vercel Hobby: 0 € (a proteção inclui 1 milhão de pedidos WAF/mês; o Hobby pausa em vez de cobrar). Upstash opcional: 0 €; não adicionar cartão para não mudar para pagamento por uso.
+- Emergência: definir `AI_DISABLED=1` em Production e fazer redeploy; opcionalmente desativar a regra/Bot Protection no Firewall. Manter `PLAYGROUND_NETWORK=off`.
+- Sem telemetria nem analytics; não há registo do conteúdo das perguntas.
+
+## Validação local (2026-12-16)
+
+- `npx tsc --noEmit` 0 erros; `npx eslint .` 0 erros/avisos; `npx vitest run` 692/692 (93 ficheiros); `npm run build` exit 0.
+- Servidor local com Groq real: 7/7 perguntas PT/EN (principiante, API REST Node, liquid glass em React, cibersegurança defensiva, APIs gratuitas sem cartão, skills, MCPs) devolveram 200, modelo `openai/gpt-oss-120b`, respostas fundamentadas no catálogo, sem fuga de chave.
+- Rajada de pedidos: 429 com `retry-after: 58` e mensagens claras PT/EN.
+- Fornecedor indisponível: 502 `unreachable` com mensagem de fallback.
+- Guardas: origem cruzada 403; mensagem com 4001 caracteres 400; role `system` 400.
+- Upstash temporário: janelas por IP/global e slots de concorrência corretos (1.º slot ok, 2.º negado, após release ok).

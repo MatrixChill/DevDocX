@@ -26,10 +26,10 @@ Comunidade: https://discord.gg/ePtEsMMUd
 
 O DevDocX está disponível como **beta pública** em https://devdocx-web.vercel.app. Qualquer pessoa pode usar sem conta nem início de sessão.
 
-**Funcionalidades desativadas por segurança nesta beta:**
+**Estado das funcionalidades nesta beta:**
 
-- Assistente de IA generativa (`AI_DISABLED=1`): `POST /api/chat` responde `503 {"error":"disabled"}` e `/api/ai/health` indica `configured:false`.
-- Playground de rede (`PLAYGROUND_NETWORK=off`): `POST /api/playground` responde `503 {"error":"network-disabled"}`.
+- Assistente de IA generativa: **ativo** em `/assistant`, sem conta, com limites gratuitos. Proteção anti-bot e limite de 3 pedidos/minuto por IP na Vercel; 4/10 min e 12/dia por IP, 2 respostas/minuto e 40/dia no total na aplicação; 2 respostas em simultâneo; 600 tokens por resposta. Quando um limite é atingido, a resposta é 429 com mensagem clara e o assistente continua com a pesquisa determinística do catálogo. Sem chave ou com `AI_DISABLED=1`, responde 503 e usa o modo local. A chave Groq está apenas numa variável secreta de Production da Vercel.
+- Playground de rede: **desativado** (`PLAYGROUND_NETWORK=off`); `POST /api/playground` responde `503 {"error":"network-disabled"}`. O código mantém allow-list, validação de IP resolvido, ligação fixa (sem segundo DNS), sem redirecionamentos e limite de bytes para uso futuro controlado.
 - Não existe telemetria, analytics, contas ou publicidade.
 
 **Percursos sugeridos para testadores:**
@@ -43,6 +43,7 @@ O DevDocX está disponível como **beta pública** em https://devdocx-web.vercel
 7. `/effects` e `/security` — demonstrações e laboratórios locais.
 8. `/brands` — 445 marcas locais de conjuntos abertos.
 9. `/settings` — versão, build e temas.
+10. `/assistant` — perguntar em PT/EN sobre principiantes, programação, design, cibersegurança defensiva, APIs, skills e MCPs; confirmar as referências ao catálogo e o fallback local ao atingir o limite.
 
 **Reportar problemas ou sugestões:** use as Issues do GitHub (templates em `.github/ISSUE_TEMPLATE/`), em português ou inglês. Inclua URL, navegador, passos e captura de ecrã se possível. Não inclua dados pessoais.
 
@@ -56,7 +57,7 @@ O DevDocX reúne num só lugar o que um programador normalmente procura em dezen
 
 O objetivo é simples: **descobrir → experimentar → aprender → construir**. Cada ficha declara a origem, o preço, a licença e o estado de verificação do link. O que não foi confirmado é apresentado como não confirmado. Não há rankings inventados, contas, telemetria nem publicidade.
 
-A aplicação funciona sem chave de API. A IA generativa é opcional e, nesta edição pública, está desativada por omissão (`AI_DISABLED=1`); a pesquisa determinística do catálogo continua disponível.
+A aplicação funciona sem chave de API. Na beta pública, o assistente de IA generativa está ativo com limites gratuitos (Groq) e mantém a pesquisa determinística do catálogo como alternativa; localmente, `AI_DISABLED=1` continua a ser a predefinição segura.
 
 ## Principais funcionalidades
 
@@ -68,7 +69,7 @@ A aplicação funciona sem chave de API. A IA generativa é opcional e, nesta ed
 | **Effect Atlas** | 45 efeitos com demonstrações próprias em execução, parâmetros reais, famílias, custo e alternativa para movimento reduzido | 45 efeitos |
 | **Creative Mixer** | Composição visual determinística com cenário, paleta, material, tipografia e movimento; exportação HTML autónoma com os valores escolhidos | 8 paletas · 18 materiais · 13 texturas · 12 famílias tipográficas · 24 presets de movimento |
 | **Creative Boards** | Transforma coleções de guardados num plano de projeto, com nota, tags, prompt completo, especificação e exportação JSON/CSS/tokens/Markdown | Integrado com Guardados, Design e Workspace |
-| **Assistente de IA** | Responde com base em recursos reais do catálogo; sem fornecedor configurado usa pesquisa local determinística e di-lo claramente | Opcional, só no servidor |
+| **Assistente de IA** | Responde com base em recursos reais do catálogo; sem fornecedor configurado usa pesquisa local determinística e di-lo claramente | Ativo na beta com limites; chave só no servidor |
 | **Laboratórios interativos** | Laboratórios de segurança, estúdios de design, playground de efeitos e experiências com dados fictícios e sem execução de software local | 13 laboratórios de segurança · 20 demonstrações avançadas |
 | **Segurança** | Hub com áreas, recursos classificados, percursos, laboratórios, prompts defensivos e casos de investigação sem índice de downloads | 20 áreas · 79 recursos · 13 labs · 14 prompts · 4 casos |
 | **Arquiteto de projetos — Build My Vision** | Transforma uma ideia num plano verificável com fontes reais do catálogo, passos, critérios de aceitação e ligação ao Workspace | Determinístico, sem chamadas a modelos |
@@ -126,12 +127,12 @@ Tudo fica no `localStorage`; não há sincronização nem envio para servidores.
 
 ## Assistente de IA
 
-O assistente foi desenhado para **não inventar**: primeiro recupera recursos reais do catálogo (pesquisa local + intenções) e só depois, se existir um fornecedor configurado no servidor, gera uma resposta apoiada nesses dados. Sem chave — ou com `AI_DISABLED=1` — responde em modo de pesquisa local e explica essa limitação.
+O assistente foi desenhado para **não inventar**: primeiro recupera recursos reais do catálogo (pesquisa local + intenções) e só depois, se existir um fornecedor configurado no servidor, gera uma resposta apoiada nesses dados. Sem chave — ou com `AI_DISABLED=1` — responde em modo de pesquisa local e explica essa limitação. Na beta pública está ativo com Groq e limites em camadas; ver [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md).
 
 - A chave (`GROQ_API_KEY` ou um endpoint compatível com OpenAI) existe apenas no servidor e nunca é enviada para o browser.
 - Nunca é colocada em variáveis `NEXT_PUBLIC_*`, ficheiros versionados ou logs.
 - Não executa comandos, não instala software e não acede a URLs arbitrárias.
-- Limites por IP, diários e por processo existem no código, mas **são locais a cada processo**; por isso a edição pública está com a IA desativada até existir um limitador partilhado/edge validado.
+- Limites em camadas: Bot Protection e WAF da Vercel (3 pedidos/min por IP), limites da aplicação por IP e globais (4/10 min, 12/dia por IP; 2/min e 40/dia no total; 2 respostas em simultâneo; 600 tokens), contador partilhado opcional em Upstash Redis REST e limites da conta Groq (100 pedidos/dia, 8.000 tokens/min, 200.000 tokens/dia). Sem Upstash, os contadores da aplicação são por instância; os limites entre instâncias ficam pela Vercel e pela Groq.
 
 ## Biblioteca universal
 
@@ -211,21 +212,24 @@ cp .env.example .env.local
 ```
 
 ```dotenv
-# Predefinição pública: IA generativa e playground de rede desativados
+# Segurança local: IA e playground de rede desativados por omissão
 AI_DISABLED=1
 PLAYGROUND_NETWORK=off
 
-# Opcional, apenas para desenvolvimento local:
+# Opcional para desenvolvimento local com Groq:
 # GROQ_API_KEY=...
 # GROQ_MODEL=...
 # GROQ_FALLBACK_MODEL=...
-# AI_MAX_TOKENS=...
+# AI_MAX_TOKENS=600
 # Alternativa compatível com OpenAI: AI_API_KEY / AI_BASE_URL / AI_MODEL
+# Contador partilhado opcional (Upstash Redis REST, plano gratuito sem cartão):
+# UPSTASH_REDIS_REST_URL=...
+# UPSTASH_REDIS_REST_TOKEN=...
 ```
 
 - **Sem chave** ou com `AI_DISABLED=1`: o assistente responde com pesquisa determinística do catálogo e indica que não há fornecedor configurado.
 - **Com chave local**: a chave é lida apenas no servidor; nunca usar `NEXT_PUBLIC_*`.
-- **Na Vercel**: a edição pública mantém `AI_DISABLED=1` e `PLAYGROUND_NETWORK=off`; não existe qualquer chave Groq nas variáveis do projeto.
+- **Na Vercel (beta pública)**: `AI_DISABLED=0` em Production, `GROQ_API_KEY` como variável secreta só no servidor, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1` e `PLAYGROUND_NETWORK=off`. O Firewall da Vercel tem Bot Protection em `Challenge` e uma regra de 3 pedidos/60 s por IP em `POST /api/chat`. `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` são opcionais para partilhar os contadores entre instâncias; sem eles, os contadores da aplicação são por instância e os limites entre instâncias ficam pela Vercel e pela conta Groq. Limites e custos: [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md).
 
 ## Testes
 
@@ -244,22 +248,22 @@ Resultados medidos nesta variante pública:
 | --- | --- |
 | `npx tsc --noEmit` | 0 erros |
 | `npx eslint .` | 0 erros / 0 avisos |
-| `npx vitest run` | **676/676** (91 ficheiros), 0 falhas |
-| `npm run build` | exit 0 com `AI_DISABLED=1` e `PLAYGROUND_NETWORK=off` |
+| `npx vitest run` | **692/692** (93 ficheiros), 0 falhas (2026-12-16) |
+| `npm run build` | exit 0 (2026-12-16) |
 | `npm audit --audit-level=high` | 0 vulnerabilidades |
 | Playwright Chromium (edição pública) | **202/202** (3,6 min), 0 falhas |
 | Build 0.69.0 de desenvolvimento | TypeScript, ESLint, Vitest 680/680, Playwright 3 motores, Lighthouse 99/95/91/99 (medianas) — detalhes em `docs/TESTING.md` |
 
-Os testes E2E usam a IA desativada e o playground de rede desligado de forma determinística. Resultados, limitações e o que não foi verificado estão em [`docs/TESTING.md`](docs/TESTING.md).
+Os testes E2E usam a IA desativada e o playground de rede desligado de forma determinística. Validação real da IA (local, 2026-12-16): 7/7 perguntas PT/EN, 429 com `retry-after`, 502 com fornecedor indisponível e contador Upstash testado; detalhes em [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md). Resultados, limitações e o que não foi verificado estão em [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Segurança e privacidade
 
 - **Sem contas, sem analytics, sem telemetria, sem publicidade.** Preferências, guardados, progresso e Workspace ficam no `localStorage`.
-- **IA desativada na edição pública** (`AI_DISABLED=1`): `POST /api/chat` responde `503 {"error":"disabled"}`; `/api/ai/health` indica `configured:false`.
+- **Assistente de IA ativo na beta pública com limites em camadas**: Bot Protection da Vercel em `Challenge` e 3 pedidos/minuto por IP em `POST /api/chat`; 4/10 min e 12/dia por IP, 2/min e 40/dia globais, 2 respostas simultâneas e 600 tokens por resposta (128–1200); histórico cortado a 3000 caracteres; timeout de 30 s. Contador partilhado opcional em Upstash Redis REST (gratuito, sem cartão); sem ele, os contadores da aplicação são por instância. Os limites do plano gratuito Groq (100 pedidos/dia, 8.000 tokens/minuto, 200.000 tokens/dia) são o limite final. `AI_DISABLED=1` desliga a IA e devolve 503 com fallback local.
 - **Playground de rede desativado** (`PLAYGROUND_NETWORK=off`): `POST /api/playground` responde `503 {"error":"network-disabled"}`. O código mantém allow-list, validação de IP resolvido, ligação fixa (sem segundo DNS), sem redirecionamentos e limite de bytes para uso futuro controlado.
 - **Chaves apenas no servidor**, nunca em `NEXT_PUBLIC_*`, no repositório ou em logs.
 - **Cabeçalhos** definidos em `next.config.ts`: CSP, HSTS em produção, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP.
-- **Limitações declaradas:** a CSP necessita de `'unsafe-inline'` para o arranque do Next e variáveis CSS em runtime; o rate limit em memória é por processo e não constitui limite global numa infraestrutura distribuída; não houve auditoria de segurança independente.
+- **Limitações declaradas:** a CSP necessita de `'unsafe-inline'` para o arranque do Next e variáveis CSS em runtime; os contadores da aplicação em memória são por processo e a regra WAF por IP tem contadores regionais; o contador partilhado Upstash é opcional e não está configurado por omissão; não houve auditoria de segurança independente.
 - **Conteúdos de terceiros:** as 445 marcas locais vêm de conjuntos abertos com licença (textos em `licenses/brands/`); capturas de sites e cartões de repositórios foram excluídos desta edição pública. Ver [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md).
 
 Relato responsável de vulnerabilidades: [`SECURITY.md`](SECURITY.md). Revisão e limites: [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) e [`docs/SECURITY-DEPLOYMENT.md`](docs/SECURITY-DEPLOYMENT.md).
@@ -287,9 +291,9 @@ Relato responsável de vulnerabilidades: [`SECURITY.md`](SECURITY.md). Revisão 
 
 - **Marcas, capturas e cartões:** as 445 marcas locais vêm de conjuntos abertos com licença e continuam marcas dos titulares. As capturas de sites de terceiros e os cartões de repositórios não são redistribuídos: usam-se ligações oficiais e estados de preview pendente. A cópia local de desenvolvimento mantém os restantes recursos para trabalho interno e não faz parte desta exportação.
 - **Pré-visualizações da biblioteca** podem aparecer como pendentes quando não existe uma demonstração própria autorizada.
-- **IA generativa desativada** na edição pública; a pesquisa determinística do catálogo, estúdios, laboratórios e exportações funcionam sem rede.
+- **IA generativa ativa na beta pública com limites gratuitos**; sem chave ou com `AI_DISABLED=1` usa pesquisa determinística local; estúdios, laboratórios e exportações funcionam sem rede.
 - **Sem contas nem sincronização**: os dados locais não passam para outro dispositivo exceto por exportação/importação manual.
-- **CSP com `'unsafe-inline'`** e **rate limit em memória por processo** — adequados a instância única, insuficientes para IA pública distribuída sem proteção adicional.
+- **CSP com `'unsafe-inline'`**; os contadores da aplicação em memória são por instância e a regra WAF por IP tem contadores regionais. Na Vercel, a IA tem Bot Protection/WAF; o contador partilhado Upstash é opcional e não está configurado por omissão.
 - **Cobertura de testes e ambiente**: Playwright cobre Chromium, Firefox e WebKit (WebKit não é Safari); não foram testados Safari real, Edge, iOS, GPU física, telemóvel físico nem leitores de ecrã. O build de referência 0.69.0 foi validado localmente; o ambiente Vercel será validado após o deployment de preview.
 - **Verificação de links** confirma alcance HTTP, não substitui uma auditoria jurídica nem garante que um produto continua a fazer o que a descrição diz.
 

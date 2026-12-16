@@ -3,6 +3,27 @@
 All notable changes to DevDocX are recorded here. The project follows semantic versioning
 for the application (`0.x` until a stable `1.0`).
 
+## Unreleased — 2026-12-16
+
+### Changed
+
+- Activated the Groq-backed AI assistant in the public beta with zero-cost layered controls:
+  Vercel Bot Protection `Challenge`, Vercel WAF rule of 3 requests/60 s per IP on
+  `POST /api/chat`, app limits (4/10 min and 12/day per IP; 2/min and 40/day global; 2
+  concurrent streams), 600-token default output cap (128–1200), 3000-char history trim, 30 s
+  provider timeout, and Groq free-tier caps (100 RPD, 8,000 TPM, 200,000 TPD).
+- Added optional Upstash Redis REST shared counters (`UPSTASH_REDIS_REST_URL`/
+  `UPSTASH_REDIS_REST_TOKEN`) with in-memory fallback; clear PT/EN 429 messages with
+  `retry-after` and deterministic search fallback; daily-quota detection; health route skips
+  the provider when disabled and caches models for 10 min.
+- Production Vercel environment: `GROQ_API_KEY` (Secret), `AI_DISABLED=0`,
+  `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`, `PLAYGROUND_NETWORK=off`.
+
+### Validation
+
+- TypeScript 0, ESLint 0, Vitest 692/692 (93 files), build exit 0; live local Groq test 7/7
+  PT/EN; 429, 502 and guard checks passed; temporary Upstash database test passed.
+
 ## 0.69.0 — 2026-12-15
 
 Final 0.69.0 candidate, prepared for public release and the CodeNexus competition.

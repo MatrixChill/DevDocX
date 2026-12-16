@@ -1,6 +1,6 @@
 /**
  * Groq model policy, verified against console.groq.com/docs/models and
- * /docs/deprecations on 2026-12-04.
+ * /docs/deprecations on 2026-12-04; free-plan limits rechecked on 2026-12-16.
  *
  * - Self-serve production chat models: openai/gpt-oss-120b and
  *   openai/gpt-oss-20b.

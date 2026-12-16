@@ -44,8 +44,11 @@ PLAYGROUND_NETWORK=off
 
 # Local generation: remove AI_DISABLED (or set it to 0) and add a key
 GROQ_API_KEY=...
-# optional: GROQ_MODEL, GROQ_FALLBACK_MODEL, AI_MAX_TOKENS
+# optional: GROQ_MODEL, GROQ_FALLBACK_MODEL, AI_MAX_TOKENS=600
 # alternative OpenAI-compatible provider: AI_API_KEY / AI_BASE_URL / AI_MODEL
+# optional shared limiter (Upstash Redis REST, free plan, no card):
+# UPSTASH_REDIS_REST_URL=...
+# UPSTASH_REDIS_REST_TOKEN=...
 ```
 
 The key is read only by server code and is never included in a client bundle or returned by
@@ -54,8 +57,13 @@ an endpoint. Never prefix it with `NEXT_PUBLIC_`.
 - **Without a key**, or with `AI_DISABLED=1`: the assistant answers with deterministic
   catalogue search and says that no provider is configured.
 - **Recommended for any public installation without an edge/shared limiter**:
-  `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`.
-- The public Vercel deployment keeps both public defaults and has no provider key.
+  `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`. Multi-instance public AI requires edge
+  controls (Bot Protection/WAF) or a shared limiter (`UPSTASH_REDIS_REST_URL`/
+  `UPSTASH_REDIS_REST_TOKEN`) plus provider caps.
+- **Public Vercel beta (Production):** `AI_DISABLED=0`, `PLAYGROUND_NETWORK=off`,
+  `GROQ_API_KEY` as a Production Secret, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`; Vercel Bot
+  Protection is set to `Challenge` and a WAF rule limits `POST /api/chat` to 3 requests/60 s
+  per IP. Never place the key in preview/development or `NEXT_PUBLIC_*`.
 
 ## Production build
 
@@ -99,7 +107,7 @@ Read `docs/CATALOG.md` before adding a row. Never hand-edit `verification.json`.
 
 | Symptom | Cause | Action |
 | --- | --- | --- |
-| Assistant returns 503 `disabled` | `AI_DISABLED=1` | expected in public defaults; remove it and set a local key to test generation |
+| Assistant returns 503 `disabled` | `AI_DISABLED=1` | expected when the off switch is on (local default); the public Vercel beta uses `0` with a server key; remove it locally and set a key to test generation |
 | Playground returns 503 `network-disabled` | `PLAYGROUND_NETWORK=off` | expected in public defaults; only enable locally for allow-listed endpoint testing |
 | `next dev` cannot bind port 3000 | another process is using it | stop it or pass `--port` |
 | Playwright fails to launch Firefox/WebKit | missing native libraries or browsers | `npx playwright install --with-deps` (or install the listed distribution packages) |

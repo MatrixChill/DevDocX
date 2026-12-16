@@ -3,11 +3,12 @@ import { z } from "zod";
 import { RESOURCES, CATALOG_STATS } from "@/lib/catalog";
 import { retrieveForQuestion } from "@/lib/ai/retrieval";
 import { universalPicks, universalPromptBlock } from "@/lib/ai/universal-context";
-import { clientKey, pruneBuckets, rateLimit } from "@/lib/rate-limit";
+import { acquireConcurrencySlot, checkLimits, clientKey, sharedLimiterConfigured } from "@/lib/rate-limit";
 import { bodyExceedsLimit, isSameOriginRequest, MAX_CHAT_BODY_BYTES, readBodyCapped } from "@/lib/request-guard";
 import { groqConfig } from "@/lib/ai/groq";
 import { planProject } from "@/lib/architect";
 import { answerLanguageInstruction, detectAnswerLanguage, type AnswerLanguage } from "@/lib/question-language";
+import { CHAT_LIMITS, maxOutputTokens, trimConversation } from "@/lib/ai/limits";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,12 +44,6 @@ type Config = {
   provider: Provider | "none";
   retiredModelConfigured: boolean;
 };
-
-function maxTokens(): number {
-  const raw = Number(process.env.AI_MAX_TOKENS ?? 1000);
-  if (!Number.isFinite(raw)) return 1000;
-  return Math.min(2000, Math.max(128, Math.round(raw)));
-}
 
 /** Operators can switch the provider off without deleting the key. */
 function aiDisabled(): boolean {
@@ -262,8 +257,15 @@ export async function GET() {
     model: configured ? models[0] : null,
     fallbackModels: configured ? models.slice(1) : [],
     mode: configured ? "provider" : "local",
-    maxOutputTokens: maxTokens(),
-    limits: { perTenMinutes: 12, perDay: 60, processWidePerTenMinutes: 240 },
+    maxOutputTokens: maxOutputTokens(),
+    limits: {
+      perTenMinutes: CHAT_LIMITS.perIpTenMinutes,
+      perDay: CHAT_LIMITS.perIpDay,
+      globalPerMinute: CHAT_LIMITS.globalPerMinute,
+      globalPerDay: CHAT_LIMITS.globalPerDay,
+      concurrentStreams: CHAT_LIMITS.concurrentStreams,
+      store: sharedLimiterConfigured() ? ("shared" as const) : ("memory" as const),
+    },
     note: disabled
       ? "Fornecedor de IA desativado nesta instalação (AI_DISABLED=1). A pesquisa no catálogo continua disponível."
       : configured
@@ -285,96 +287,51 @@ function isModelUnavailable(status: number, body: string): boolean {
 
 export async function POST(request: Request) {
   const requestLocale = request.headers.get("x-ddx-locale") === "en" ? "en" : "pt";
+  const en = requestLocale === "en";
+  const jsonError = (body: Record<string, unknown>, status: number, headers: Record<string, string> = {}) =>
+    NextResponse.json(body, { status, headers: { "cache-control": "no-store", ...headers } });
 
   // A cross-site form post must never spend the operator's key. Same-origin
   // browser requests and non-browser clients without an Origin still pass.
   if (!isSameOriginRequest(request)) {
-    return NextResponse.json(
-      { error: "cross_origin", message: requestLocale === "en" ? "Cross-origin requests are not accepted." : "Pedidos de outra origem não são aceites." },
-      { status: 403, headers: { "cache-control": "no-store" } },
+    return jsonError(
+      { error: "cross_origin", message: en ? "Cross-origin requests are not accepted." : "Pedidos de outra origem não são aceites." },
+      403,
     );
   }
   if (bodyExceedsLimit(request)) {
-    return NextResponse.json(
-      { error: "body_too_large", message: requestLocale === "en" ? `Request body exceeds ${MAX_CHAT_BODY_BYTES} bytes.` : `O corpo do pedido excede ${MAX_CHAT_BODY_BYTES} bytes.` },
-      { status: 413, headers: { "cache-control": "no-store" } },
-    );
-  }
-
-  pruneBuckets();
-  const globalLimit = rateLimit("chat:process", 240, 10 * 60_000);
-  if (!globalLimit.ok) {
-    return NextResponse.json(
-      {
-        error: "rate_limited",
-        message:
-          requestLocale === "en"
-            ? "This installation is receiving too many AI requests. Use catalogue search for now."
-            : "Esta instalação está a receber demasiados pedidos de IA. Usa a pesquisa do catálogo por agora.",
-      },
-      { status: 429, headers: { "retry-after": String(Math.ceil((globalLimit.resetAt - Date.now()) / 1000)) } },
-    );
-  }
-  const key = clientKey(request);
-  const shortLimit = rateLimit(`chat:${key}`, 12, 10 * 60_000);
-  if (!shortLimit.ok) {
-    return NextResponse.json(
-      {
-        error: "rate_limited",
-        message:
-          requestLocale === "en"
-            ? "Request limit reached. Try again later."
-            : "Limite de pedidos atingido. Tenta novamente mais tarde.",
-      },
-      { status: 429, headers: { "retry-after": String(Math.ceil((shortLimit.resetAt - Date.now()) / 1000)) } },
-    );
-  }
-  const dayLimit = rateLimit(`chat-day:${key}`, 60, 24 * 60 * 60_000);
-  if (!dayLimit.ok) {
-    return NextResponse.json(
-      {
-        error: "daily_limit",
-        message:
-          requestLocale === "en"
-            ? "Daily question limit reached. Catalogue search is still available."
-            : "Limite diário de perguntas atingido. A pesquisa do catálogo continua disponível.",
-      },
-      // The short-window limit already says when to retry; the daily one did not.
-      { status: 429, headers: { "retry-after": String(Math.ceil((dayLimit.resetAt - Date.now()) / 1000)) } },
+    return jsonError(
+      { error: "body_too_large", message: en ? `Request body exceeds ${MAX_CHAT_BODY_BYTES} bytes.` : `O corpo do pedido excede ${MAX_CHAT_BODY_BYTES} bytes.` },
+      413,
     );
   }
 
   let payload: unknown;
   const rawBody = await readBodyCapped(request, MAX_CHAT_BODY_BYTES);
   if (!rawBody.ok) {
-    if (rawBody.reason === "too_large") {
-      return NextResponse.json({ error: "body_too_large" }, { status: 413 });
-    }
-    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+    if (rawBody.reason === "too_large") return jsonError({ error: "body_too_large" }, 413);
+    return jsonError({ error: "invalid_json" }, 400);
   }
   try {
     payload = JSON.parse(rawBody.text);
   } catch {
-    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+    return jsonError({ error: "invalid_json" }, 400);
   }
 
   const parsed = BodySchema.safeParse(payload);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "invalid_body", message: "Mensagens inválidas." },
-      { status: 400 },
-    );
+    return jsonError({ error: "invalid_body", message: "Mensagens inválidas." }, 400);
   }
 
-  const { messages, profile, locale = "pt" } = parsed.data;
+  const { messages, profile, locale = requestLocale } = parsed.data;
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
   if (!lastUser) {
-    return NextResponse.json({ error: "no_user_message" }, { status: 400 });
+    return jsonError({ error: "no_user_message" }, 400);
   }
 
   const { apiKey, baseUrl, models, configured, provider } = config();
   if (aiDisabled()) {
-    return NextResponse.json(
+    return jsonError(
       {
         error: "disabled",
         message:
@@ -383,11 +340,11 @@ export async function POST(request: Request) {
             : "O fornecedor de IA está desativado nesta instalação. A pesquisa do catálogo funciona sem IA.",
         mode: "local",
       },
-      { status: 503, headers: { "cache-control": "no-store" } },
+      503,
     );
   }
   if (!configured || !apiKey) {
-    return NextResponse.json(
+    return jsonError(
       {
         error: "unconfigured",
         message:
@@ -396,21 +353,116 @@ export async function POST(request: Request) {
             : "Nenhum fornecedor de IA está configurado neste servidor. Usa a pesquisa do catálogo abaixo — funciona sem IA.",
         mode: "local",
       },
-      { status: 503 },
+      503,
     );
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 30_000);
-  request.signal.addEventListener("abort", () => controller.abort());
+  // Shared when Upstash is configured, in-memory otherwise. Invalid requests
+  // were rejected above so they cannot spend budget. All four windows are
+  // incremented in one round trip when a shared store is configured.
+  const key = clientKey(request);
+  const [minuteLimit, shortLimit, ipDayLimit, globalDayLimit] = await checkLimits([
+    { key: "chat:minute", limit: CHAT_LIMITS.globalPerMinute, windowMs: 60_000 },
+    { key: `chat:ip:10m:${key}`, limit: CHAT_LIMITS.perIpTenMinutes, windowMs: 10 * 60_000 },
+    { key: `chat:ip:day:${key}`, limit: CHAT_LIMITS.perIpDay, windowMs: 24 * 60 * 60_000 },
+    { key: "chat:day", limit: CHAT_LIMITS.globalPerDay, windowMs: 24 * 60 * 60_000 },
+  ]);
+  const retryAfter = (state: { resetAt: number }) =>
+    String(Math.max(1, Math.ceil((state.resetAt - Date.now()) / 1000)));
 
-  const answerLanguage = detectAnswerLanguage(lastUser.content, locale);
-  const prompt = systemPrompt(lastUser.content, profile, locale, answerLanguage);
+  if (minuteLimit && !minuteLimit.ok) {
+    return jsonError(
+      {
+        error: "rate_limited",
+        message:
+          locale === "en"
+            ? "The assistant is receiving too many requests right now. Try again in a moment or use catalogue search."
+            : "O assistente está a receber demasiados pedidos neste momento. Tenta novamente em instantes ou usa a pesquisa do catálogo.",
+        mode: "local",
+      },
+      429,
+      { "retry-after": retryAfter(minuteLimit) },
+    );
+  }
+  if (shortLimit && !shortLimit.ok) {
+    return jsonError(
+      {
+        error: "rate_limited",
+        message:
+          locale === "en"
+            ? "Request limit reached. Try again later."
+            : "Limite de pedidos atingido. Tenta novamente mais tarde.",
+        mode: "local",
+      },
+      429,
+      { "retry-after": retryAfter(shortLimit) },
+    );
+  }
+  if (ipDayLimit && !ipDayLimit.ok) {
+    return jsonError(
+      {
+        error: "daily_limit",
+        message:
+          locale === "en"
+            ? "Daily question limit reached. Catalogue search is still available."
+            : "Limite diário de perguntas atingido. A pesquisa do catálogo continua disponível.",
+        mode: "local",
+      },
+      429,
+      { "retry-after": retryAfter(ipDayLimit) },
+    );
+  }
+  if (globalDayLimit && !globalDayLimit.ok) {
+    return jsonError(
+      {
+        error: "daily_limit",
+        message:
+          locale === "en"
+            ? "The assistant's daily beta limit was reached. Catalogue search is still available; try again tomorrow."
+            : "O limite diário do assistente na beta foi atingido. A pesquisa no catálogo continua disponível; tenta novamente amanhã.",
+        mode: "local",
+      },
+      429,
+      { "retry-after": retryAfter(globalDayLimit) },
+    );
+  }
 
+  const slot = await acquireConcurrencySlot("chat:inflight", CHAT_LIMITS.concurrentStreams);
+  if (!slot.ok) {
+    return jsonError(
+      {
+        error: "busy",
+        message:
+          locale === "en"
+            ? "The assistant is already answering other questions. Try again in a few seconds."
+            : "O assistente já está a responder a outras perguntas. Tenta novamente em alguns segundos.",
+        mode: "local",
+      },
+      429,
+      { "retry-after": "10" },
+    );
+  }
+
+  let handedOff = false;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   try {
+    const controller = new AbortController();
+    timeout = setTimeout(() => controller.abort(), CHAT_LIMITS.upstreamTimeoutMs);
+    request.signal.addEventListener("abort", () => controller.abort());
+
+    const answerLanguage = detectAnswerLanguage(lastUser.content, locale);
+    const prompt = systemPrompt(lastUser.content, profile, locale, answerLanguage);
+    // Keep the prompt inside the free-plan token budget: the latest turn is
+    // kept in full and older turns are dropped when they no longer fit.
+    const history = trimConversation(
+      messages.map((message) => ({ role: message.role, content: message.content })),
+    );
+
     let upstream: Response | null = null;
     let usedModel = models[0] ?? "unknown";
     let lastStatus = 0;
+    let lastRetryAfter: string | null = null;
+    let lastRemainingRequests: string | null = null;
 
     for (const model of models) {
       const attempt = await fetch(`${baseUrl}/chat/completions`, {
@@ -424,13 +476,13 @@ export async function POST(request: Request) {
           model,
           stream: true,
           temperature: 0.3,
-          max_tokens: maxTokens(),
+          max_tokens: maxOutputTokens(),
           // gpt-oss reasons before answering; without this the default effort
           // can consume the whole budget and stream an empty answer.
           ...(provider === "groq" ? { reasoning_effort: "low" } : {}),
           messages: [
             { role: "system", content: prompt },
-            ...messages.map((m) => ({ role: m.role, content: m.content })),
+            ...history.map((m) => ({ role: m.role, content: m.content })),
           ],
         }),
       });
@@ -443,6 +495,8 @@ export async function POST(request: Request) {
 
       const bodyText = await attempt.text().catch(() => "");
       lastStatus = attempt.status;
+      lastRetryAfter = attempt.headers.get("retry-after");
+      lastRemainingRequests = attempt.headers.get("x-ratelimit-remaining-requests");
       const retryable = isModelUnavailable(attempt.status, bodyText);
       if (!retryable) break;
       // model retired/unavailable: try the next configured model
@@ -450,19 +504,44 @@ export async function POST(request: Request) {
 
     if (!upstream) {
       const rateLimited = lastStatus === 429;
-      return NextResponse.json(
+      if (!rateLimited) {
+        return jsonError(
+          {
+            error: "upstream_error",
+            message:
+              locale === "en"
+                ? "The AI provider did not respond correctly. The catalogue is still available."
+                : "O fornecedor de IA não respondeu corretamente. O catálogo continua disponível.",
+            mode: "local",
+          },
+          502,
+        );
+      }
+      const retryAfterSeconds = Number(lastRetryAfter ?? "");
+      const dailyExhausted =
+        lastRemainingRequests === "0" || (Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 300);
+      const headers: Record<string, string> = {
+        "retry-after":
+          Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+            ? String(Math.ceil(retryAfterSeconds))
+            : dailyExhausted
+              ? "300"
+              : "10",
+      };
+      return jsonError(
         {
-          error: "upstream_error",
-          message: rateLimited
+          error: dailyExhausted ? "daily_limit" : "upstream_error",
+          message: dailyExhausted
             ? locale === "en"
-              ? "The AI provider is rate-limiting requests. Try again in a moment."
-              : "O fornecedor de IA está a limitar pedidos. Tenta novamente em instantes."
+              ? "The assistant's daily limit was reached. Catalogue search is still available; try again later."
+              : "O limite diário do assistente foi atingido. A pesquisa no catálogo continua disponível; tenta novamente mais tarde."
             : locale === "en"
-              ? "The AI provider did not respond correctly. The catalogue is still available."
-              : "O fornecedor de IA não respondeu corretamente. O catálogo continua disponível.",
+              ? "The AI provider is rate-limiting requests. Try again in a moment."
+              : "O fornecedor de IA está a limitar pedidos. Tenta novamente em instantes.",
           mode: "local",
         },
-        { status: rateLimited ? 429 : 502 },
+        429,
+        headers,
       );
     }
 
@@ -470,7 +549,7 @@ export async function POST(request: Request) {
     const decoder = new TextDecoder();
     let buffer = "";
     let sent = 0;
-    const maxChars = 80_000;
+    const maxChars = CHAT_LIMITS.maxChars;
 
     const stream = new ReadableStream<Uint8Array>({
       async start(streamController) {
@@ -511,16 +590,19 @@ export async function POST(request: Request) {
         } catch {
           streamController.enqueue(encoder.encode(locale === "en" ? "\n\n[the response was interrupted]" : "\n\n[a resposta foi interrompida]"));
         } finally {
-          clearTimeout(timeout);
+          if (timeout) clearTimeout(timeout);
+          await slot.release();
           streamController.close();
         }
       },
-      cancel() {
+      async cancel() {
         controller.abort();
-        clearTimeout(timeout);
+        if (timeout) clearTimeout(timeout);
+        await slot.release();
       },
     });
 
+    handedOff = true;
     return new Response(stream, {
       headers: {
         "content-type": "text/plain; charset=utf-8",
@@ -533,17 +615,21 @@ export async function POST(request: Request) {
       },
     });
   } catch {
-    clearTimeout(timeout);
-    return NextResponse.json(
+    return jsonError(
       {
         error: "unreachable",
         message:
           locale === "en"
             ? "Could not reach the AI provider. Use catalogue search instead."
-            : "Não foi possível contactar o fornecedor de IA. Usa a pesquisa do catálogo.",
+            : "Não foi possível contactar o fornecedor de IA. Usa a pesquisa no catálogo.",
         mode: "local",
       },
-      { status: 502 },
+      502,
     );
+  } finally {
+    if (!handedOff) {
+      if (timeout) clearTimeout(timeout);
+      await slot.release();
+    }
   }
 }

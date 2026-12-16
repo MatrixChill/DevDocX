@@ -4,6 +4,10 @@ Updated: 2026-12-15. This document records the audit and decisions for the publi
 `.public-release/`. The validated local development tree (`master`, commit `18cadad`, build
 `8a7d51b` of 0.69.0) was preserved unchanged.
 
+> **Nota 2026-12-16:** este documento é o registo da preparação de 2026-12-15 (IA desativada).
+> Em 2026-12-16 a IA foi ativada na beta pública com limites em camadas; estado atual em
+> [`BETA.md`](BETA.md) e [`AI-ASSISTANT.md`](AI-ASSISTANT.md).
+
 ## Clean export
 
 - Created from `git archive HEAD` of the validated 0.69.0 tree into a separate repository

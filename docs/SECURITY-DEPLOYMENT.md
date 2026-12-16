@@ -1,6 +1,6 @@
 # Security by deployment shape — 0.69.0 public edition
 
-Updated: 2026-12-15. This note states what each control does, what it does not do and which
+Updated: 2026-12-16. This note states what each control does, what it does not do and which
 deployment shape it protects. It is not an independent security audit.
 
 ## Deployment shapes
@@ -9,15 +9,18 @@ deployment shape it protects. It is not an independent security audit.
 | --- | --- | --- |
 | **Local, one person** | `next start` on `127.0.0.1`, one process, no proxy | No untrusted network. The limiter is a courtesy, not a boundary |
 | **Single public instance** | One process behind a proxy that overwrites `X-Forwarded-For` | One shared answer bucket per instance |
-| **Public, distributed (including Vercel)** | Several processes or serverless instances | **Not covered for AI.** In-memory limits are per process. The public edition therefore sets `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off` |
+| **Public, distributed (including Vercel)** | Several processes or serverless instances | **Covered for AI by layers:** Vercel Bot Protection (`Challenge`) and a WAF rule of 3 requests/60 s per IP on `POST /api/chat`, app limits (per-IP and global; shared via optional Upstash Redis REST), and Groq free-tier account caps. Without Upstash, app counters are per instance. `PLAYGROUND_NETWORK=off` on the public deployment |
 
 ## Public-edition switches and verified behaviour
 
 | Variable | Public value | Observed behaviour |
 | --- | --- | --- |
-| `AI_DISABLED` | `1` | `POST /api/chat` → `503 {"error":"disabled"}`; `/api/ai/health` → `configured:false`, `mode:"local"`; assistant uses deterministic catalogue search |
+| `AI_DISABLED` | `0` in Production (beta) | `POST /api/chat` works with layered limits; setting `1` → `503 {"error":"disabled"}`, `/api/ai/health` → `configured:false`, `mode:"local"`; assistant uses deterministic catalogue search |
+| `GROQ_API_KEY` | Vercel Production Secret | Server-only key; never in `NEXT_PUBLIC_*`, repository, logs or preview/development environments |
+| `AI_MAX_TOKENS` | `600` | Output cap 128–1200; default 600 |
+| `TRUST_PROXY` | `1` on Vercel | Per-IP keys from `x-forwarded-for` only because Vercel overwrites the header |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | unset (optional) | Shared counters and concurrency slots across instances; Upstash free plan, no card. Without them counters are in memory per instance |
 | `PLAYGROUND_NETWORK` | `off` | `POST /api/playground` → `503 {"error":"network-disabled"}`; page, endpoint list and examples remain available |
-| Secrets | none on Vercel | No Groq/OpenAI key in project variables; `.env.local` stays local and ignored |
 
 No credential is placed in `NEXT_PUBLIC_*`, committed files or logs.
 
@@ -41,16 +44,25 @@ The running public build was checked and returns these headers.
 
 ## Rate limits (`lib/rate-limit.ts`)
 
-- Fixed window, in memory: 12 requests / 10 min per key, 60 / day per key and 240 / 10 min
-  per process.
+- Layered limits in production:
+  - Vercel Bot Protection: `Challenge` for non-browser traffic.
+  - Vercel WAF: one rule on `POST /api/chat`, 3 requests/60 s per IP, fixed window, regional
+    counters (Hobby plan limits: 1 rule, 10 s–10 min window).
+  - Application (`lib/rate-limit.ts`, `lib/ai/limits.ts`): 4 requests/10 min and 12/day per
+    IP; 2 responses/min and 40/day global; 2 concurrent streams; 600 output tokens (128–1200);
+    3000-char history trim; 30 s provider timeout; 10 requests/min on `/api/ai/health`.
+  - Shared store (optional): Upstash Redis REST (`UPSTASH_REDIS_REST_URL`/
+    `UPSTASH_REDIS_REST_TOKEN`) with Lua scripts for windows and concurrency slots; free plan
+    without a card. Without these variables, app counters fall back to memory per instance.
+  - Provider: Groq free tier measured on 2026-12-16 (100 requests/day, 8,000 tokens/minute;
+    published 200,000 tokens/day) as the final account cap, with daily-quota detection on 429.
 - `TRUST_PROXY` is off by default. Behind a proxy it is correct only when the proxy
-  **overwrites** `x-forwarded-for`; otherwise callers can mint buckets.
-- On Vercel/serverless, each instance has its own counters, so the limit multiplies with the
-  number of instances. Vercel WAF rate limiting is available on all plans, but the Hobby plan
-  includes 1 rule with a 10 s–10 min window and regional counters; it is not enabled by
-  default and does not replace validating limits, cost and policy before turning AI on.
-- **Decision:** keep `AI_DISABLED=1` on the public deployment until an edge/shared limiter
-  and cost limits are validated and approved.
+  **overwrites** `x-forwarded-for`; otherwise callers can mint buckets. On Vercel it is set to
+  `1` because the platform overwrites that header.
+- Messages on 429 are clear in PT/EN, include `retry-after` and `mode:"local"`; the assistant
+  keeps the deterministic catalogue search as fallback.
+- **Decision:** the public beta runs with these layers and a zero-cost policy: no paid plans,
+  no card on file, no automatic charges. `AI_DISABLED=1` is the emergency off switch.
 
 ## SSRF and outbound requests
 
@@ -60,8 +72,8 @@ The running public build was checked and returns these headers.
 - The playground is limited to an approved endpoint list; `PLAYGROUND_NETWORK=off` removes
   outbound access entirely.
 - No user-supplied URL reaches `fetch` in assistant or catalogue paths.
-- AI provider requests, when enabled locally, go only to the configured fixed provider base
-  URL; the key is read from `process.env` on the server only.
+- AI provider requests go only to the configured fixed provider base URL; the key is read
+  from `process.env` on the server only and is stored as a Vercel Production Secret.
 
 ## Local state and privacy
 
@@ -72,11 +84,16 @@ The running public build was checked and returns these headers.
 
 - [ ] Project `devdocx` connected to `MatrixChill/DevDocX` via the official Git integration.
 - [ ] Framework preset Next.js, Node 24 (`.nvmrc`), `npm ci`, `npm run build`.
-- [ ] Environment: `AI_DISABLED=1`, `PLAYGROUND_NETWORK=off`; no provider key.
+- [ ] Environment (Production): `AI_DISABLED=0`, `PLAYGROUND_NETWORK=off`, `GROQ_API_KEY`
+      Secret, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`; optional Upstash variables.
+- [ ] Firewall live: Bot Protection `Challenge` and the 3 req/60 s per-IP rule on
+      `POST /api/chat`.
 - [ ] Deployment Protection enabled (Standard Protection / Vercel Authentication) for preview.
-- [ ] Preview verified: routes, API routes, fonts/images, search, Mixer, Boards, Workspace,
-      Systems, i18n, PWA, graphics modes, mobile navigation, security headers.
-- [ ] No automatic production deployment before final approval.
+- [ ] Production verified: routes, API routes, fonts/images, search, Mixer, Boards, Workspace,
+      Systems, i18n, PWA, graphics modes, mobile navigation, security headers; `GET /api/chat`
+      reports limits and `store`, `/api/ai/health` reports `configured:true`; real PT/EN
+      questions work; rate limit and bot challenge observed.
+- [ ] `AI_DISABLED=1` switch verified to return 503 without calling the provider.
 
 ## What is not claimed
 
@@ -85,3 +102,5 @@ The running public build was checked and returns these headers.
   “no vulnerabilities”.
 - WebKit is not Safari; no iOS device was used.
 - CSP cannot be strict until inline runtime writes are removed.
+- WAF rule counters are regional and Upstash shared counters are not configured yet; cross-region
+  precision for the app counters relies on the WAF and provider caps.

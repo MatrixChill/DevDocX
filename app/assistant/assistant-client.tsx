@@ -92,7 +92,19 @@ type LocalLookup = {
   universal: { ref: string; name: string; href: string; meta: string; kind: string }[];
 };
 
-type Status = { mode: "provider" | "local" | "unknown"; model: string | null; note?: string };
+type Status = {
+  mode: "provider" | "local" | "unknown";
+  model: string | null;
+  note?: string;
+  maxOutputTokens?: number;
+  limits?: {
+    perTenMinutes?: number;
+    perDay?: number;
+    globalPerMinute?: number;
+    globalPerDay?: number;
+    store?: "shared" | "memory";
+  };
+};
 
 const HISTORY_KEY = "ddx-assistant-history";
 const PERSIST_KEY = "ddx-assistant-persist";
@@ -924,6 +936,13 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
   }
 
   const providerMode = status.mode === "provider";
+  const limits = status.limits;
+  const perTenMinutes = limits?.perTenMinutes ?? 4;
+  const perDay = limits?.perDay ?? 12;
+  const globalPerMinute = limits?.globalPerMinute ?? 2;
+  const globalPerDay = limits?.globalPerDay ?? 40;
+  const maxOutputTokens = status.maxOutputTokens ?? 600;
+  const sharedLimits = limits?.store === "shared";
   const orbState: OrbState = streaming
     ? "thinking"
     : unavailable
@@ -1261,8 +1280,21 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
           <div className="rounded-xl border border-line bg-surface p-3.5">
             <h2 className="kicker mb-2">{en ? "Limits" : "Limites"}</h2>
             <ul className="space-y-1.5 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
-              <li>· {en ? "12 requests per 10 minutes per IP." : "12 pedidos por 10 minutos por IP."}</li>
-              <li>· {en ? "Answers limited to 1000 tokens." : "Respostas limitadas a 1000 tokens."}</li>
+              <li>· {en ? `${perTenMinutes} requests per 10 minutes per IP.` : `${perTenMinutes} pedidos por 10 minutos por IP.`}</li>
+              <li>· {en ? `${perDay} requests per day per IP.` : `${perDay} pedidos por dia por IP.`}</li>
+              <li>
+                ·{" "}
+                {en
+                  ? `${globalPerMinute} answers per minute and ${globalPerDay} per day${sharedLimits ? " across the service" : " per instance"}.`
+                  : `${globalPerMinute} respostas por minuto e ${globalPerDay} por dia${sharedLimits ? " no serviço" : " por instância"}.`}
+              </li>
+              <li>· {en ? `Answers limited to ${maxOutputTokens} tokens.` : `Respostas limitadas a ${maxOutputTokens} tokens.`}</li>
+              <li>
+                ·{" "}
+                {en
+                  ? "When a limit is reached, catalogue search still answers."
+                  : "Quando um limite é atingido, a pesquisa no catálogo continua a responder."}
+              </li>
               <li>· {en ? "Cancel at any time; the request is aborted on the server." : "Cancela a qualquer momento; o pedido é abortado no servidor."}</li>
               <li>· {en ? "No API key: search mode, with no generation." : "Sem chave de API: modo de pesquisa, sem geração."}</li>
             </ul>

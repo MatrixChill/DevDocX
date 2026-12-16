@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/chat/route";
+import { resetRateLimits } from "@/lib/rate-limit";
 
 /**
  * Security behaviour of the public AI endpoint: injection is data, oversized
@@ -33,6 +34,7 @@ function sse(content: string): Response {
 }
 
 beforeEach(() => {
+  resetRateLimits();
   process.env.GROQ_API_KEY = "test-key";
   // The route reads the forwarded address only behind a declared proxy.
   process.env.TRUST_PROXY = "1";
@@ -103,17 +105,45 @@ describe("chat endpoint security", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("enforces twelve requests per ten minutes for the same anonymous IP", async () => {
+  it("enforces four requests per ten minutes for the same anonymous IP", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => sse("ok")));
     const ip = "10.99.1.1";
-    for (let index = 0; index < 12; index += 1) {
+    let now = 1_700_000_000_000;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => now);
+    for (let index = 0; index < 4; index += 1) {
       const allowed = await POST(request({ messages: [{ role: "user", content: "olá" }] }, ip));
       expect(allowed.status).toBe(200);
+      await allowed.text();
+      // Leave the one-minute global window between requests; the ten-minute
+      // per-IP window still counts all four.
+      now += 61_000;
     }
     const blocked = await POST(request({ messages: [{ role: "user", content: "olá" }] }, ip));
     expect(blocked.status).toBe(429);
     expect(blocked.headers.get("retry-after")).toBeTruthy();
     const payload = (await blocked.json()) as { error: string };
     expect(payload.error).toBe("rate_limited");
+    clock.mockRestore();
+  });
+
+  it("enforces the global per-minute limit across client addresses", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => sse("ok")));
+    let now = 1_700_000_000_000;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => now);
+    for (const ip of ["10.99.2.1", "10.99.2.2"]) {
+      const allowed = await POST(request({ messages: [{ role: "user", content: "olá" }] }, ip));
+      expect(allowed.status).toBe(200);
+      await allowed.text();
+    }
+    const blocked = await POST(request({ messages: [{ role: "user", content: "olá" }] }, "10.99.2.3"));
+    expect(blocked.status).toBe(429);
+    const payload = (await blocked.json()) as { error: string; message: string };
+    expect(payload.error).toBe("rate_limited");
+    expect(payload.message).toMatch(/demasiados pedidos/i);
+    now += 61_000;
+    const later = await POST(request({ messages: [{ role: "user", content: "olá" }] }, "10.99.2.3"));
+    expect(later.status).toBe(200);
+    await later.text();
+    clock.mockRestore();
   });
 });

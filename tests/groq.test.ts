@@ -7,6 +7,7 @@ import {
   listGroqModels,
 } from "@/lib/ai/groq";
 import { POST } from "@/app/api/chat/route";
+import { resetRateLimits } from "@/lib/rate-limit";
 
 /**
  * Deterministic tests for the AI integration. No network, no real key: the
@@ -67,7 +68,10 @@ function sse(content: string): Response {
   );
 }
 
-beforeEach(clearEnv);
+beforeEach(() => {
+  resetRateLimits();
+  clearEnv();
+});
 afterEach(() => {
   clearEnv();
   vi.unstubAllGlobals();
@@ -185,8 +189,29 @@ describe("chat route with a mocked Groq", () => {
     const response = await POST(chatRequest(userQuestion()));
     expect(response.status).toBe(429);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(response.headers.get("retry-after")).toBe("10");
     const payload = (await response.json()) as { message: string };
     expect(payload.message).toMatch(/limitar pedidos/i);
+  });
+
+  it("reports an exhausted daily quota with a clear message and retry-after", async () => {
+    process.env.GROQ_API_KEY = "test-key";
+    const fetchMock = vi.fn(async () =>
+      new Response("quota", {
+        status: 429,
+        headers: { "retry-after": "3600", "x-ratelimit-remaining-requests": "0" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(chatRequest(userQuestion()));
+    expect(response.status).toBe(429);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(response.headers.get("retry-after")).toBe("3600");
+    const payload = (await response.json()) as { error: string; message: string; mode: string };
+    expect(payload.error).toBe("daily_limit");
+    expect(payload.mode).toBe("local");
+    expect(payload.message).toMatch(/limite diário/i);
   });
 
   it("aborts the upstream request when the reader cancels the stream", async () => {
