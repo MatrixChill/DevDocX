@@ -28,7 +28,7 @@ O DevDocX está disponível como **beta pública** em https://devdocx-web.vercel
 
 **Estado das funcionalidades nesta beta:**
 
-- Assistente de IA generativa: **ativo** em `/assistant`, sem conta, com limites gratuitos. Proteção anti-bot e limite de 3 pedidos/minuto por IP na Vercel; 4/10 min e 12/dia por IP, 2 respostas/minuto e 40/dia no total na aplicação; 2 respostas em simultâneo; 600 tokens por resposta. Quando um limite é atingido, a resposta é 429 com mensagem clara e o assistente continua com a pesquisa determinística do catálogo. Sem chave ou com `AI_DISABLED=1`, responde 503 e usa o modo local. A chave Groq está apenas numa variável secreta de Production da Vercel.
+- Assistente de IA generativa: **ativo** em `/assistant`, sem conta, com limites gratuitos. Proteção anti-bot e limite de 8 pedidos/minuto por IP na Vercel; 4/10 min e 12/dia por IP, 2 respostas/minuto e 75/dia no total na aplicação (6 000 tokens/min e 160 000 tokens/dia), contador partilhado em Upstash; 2 respostas em simultâneo; 600 tokens por resposta. Quando um limite é atingido, a resposta é 429 com mensagem clara e o assistente continua com a pesquisa determinística do catálogo. Sem chave ou com `AI_DISABLED=1`, responde 503 e usa o modo local. A chave Groq está apenas numa variável secreta de Production da Vercel.
 - Playground de rede: **desativado** (`PLAYGROUND_NETWORK=off`); `POST /api/playground` responde `503 {"error":"network-disabled"}`. O código mantém allow-list, validação de IP resolvido, ligação fixa (sem segundo DNS), sem redirecionamentos e limite de bytes para uso futuro controlado.
 - Não existe telemetria, analytics, contas ou publicidade.
 
@@ -132,7 +132,7 @@ O assistente foi desenhado para **não inventar**: primeiro recupera recursos re
 - A chave (`GROQ_API_KEY` ou um endpoint compatível com OpenAI) existe apenas no servidor e nunca é enviada para o browser.
 - Nunca é colocada em variáveis `NEXT_PUBLIC_*`, ficheiros versionados ou logs.
 - Não executa comandos, não instala software e não acede a URLs arbitrárias.
-- Limites em camadas: Bot Protection e WAF da Vercel (3 pedidos/min por IP), limites da aplicação por IP e globais (4/10 min, 12/dia por IP; 2/min e 40/dia no total; 2 respostas em simultâneo; 600 tokens), contador partilhado opcional em Upstash Redis REST e limites da conta Groq (100 pedidos/dia, 8.000 tokens/min, 200.000 tokens/dia). Sem Upstash, os contadores da aplicação são por instância; os limites entre instâncias ficam pela Vercel e pela Groq.
+- Limites em camadas: Bot Protection e WAF da Vercel (8 pedidos/min por IP), limites atómicos da aplicação por IP e globais (4/10 min, 12/dia por IP; 2/min e 75/dia no total; 6 000 tokens/min e 160 000 tokens/dia; 2 respostas em simultâneo; 600 tokens), contador partilhado em Upstash Redis REST e limites da conta Groq (100 pedidos/dia, 8.000 tokens/min, 200.000 tokens/dia). Pedidos recusados não consomem quota; as janelas diárias alinham com a meia-noite UTC.
 
 ## Biblioteca universal
 
@@ -222,14 +222,15 @@ PLAYGROUND_NETWORK=off
 # GROQ_FALLBACK_MODEL=...
 # AI_MAX_TOKENS=600
 # Alternativa compatível com OpenAI: AI_API_KEY / AI_BASE_URL / AI_MODEL
-# Contador partilhado opcional (Upstash Redis REST, plano gratuito sem cartão):
+# Contador partilhado (Upstash Redis REST, plano gratuito sem cartão):
 # UPSTASH_REDIS_REST_URL=...
 # UPSTASH_REDIS_REST_TOKEN=...
+# Na Vercel Marketplace: KV_REST_API_URL / KV_REST_API_TOKEN (nomes equivalentes)
 ```
 
 - **Sem chave** ou com `AI_DISABLED=1`: o assistente responde com pesquisa determinística do catálogo e indica que não há fornecedor configurado.
 - **Com chave local**: a chave é lida apenas no servidor; nunca usar `NEXT_PUBLIC_*`.
-- **Na Vercel (beta pública)**: `AI_DISABLED=0` em Production, `GROQ_API_KEY` como variável secreta só no servidor, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1` e `PLAYGROUND_NETWORK=off`. O Firewall da Vercel tem Bot Protection em `Challenge` e uma regra de 3 pedidos/60 s por IP em `POST /api/chat`. `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` são opcionais para partilhar os contadores entre instâncias; sem eles, os contadores da aplicação são por instância e os limites entre instâncias ficam pela Vercel e pela conta Groq. Limites e custos: [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md).
+- **Na Vercel (beta pública)**: `AI_DISABLED=0` em Production, `GROQ_API_KEY` como variável secreta só no servidor, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1` e `PLAYGROUND_NETWORK=off`. O Firewall da Vercel tem Bot Protection em `Challenge` e uma regra de 8 pedidos/60 s por IP em `POST /api/chat`. O contador partilhado está ativo em Production via Upstash for Redis (Marketplace da Vercel, plano gratuito sem cartão, `KV_REST_API_URL`/`KV_REST_API_TOKEN`); os limites entre instâncias usam esse contador, a Vercel e a conta Groq. Limites e custos: [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md).
 
 ## Testes
 
@@ -248,7 +249,7 @@ Resultados medidos nesta variante pública:
 | --- | --- |
 | `npx tsc --noEmit` | 0 erros |
 | `npx eslint .` | 0 erros / 0 avisos |
-| `npx vitest run` | **692/692** (93 ficheiros), 0 falhas (2026-12-16) |
+| `npx vitest run` | **699/699** (93 ficheiros), 0 falhas (2026-12-16) |
 | `npm run build` | exit 0 (2026-12-16) |
 | `npm audit --audit-level=high` | 0 vulnerabilidades |
 | Playwright Chromium (build de produção local) | **202/202** (4,0 min, 2026-12-16), 0 falhas |
@@ -259,11 +260,11 @@ Os testes E2E usam a IA desativada e o playground de rede desligado de forma det
 ## Segurança e privacidade
 
 - **Sem contas, sem analytics, sem telemetria, sem publicidade.** Preferências, guardados, progresso e Workspace ficam no `localStorage`.
-- **Assistente de IA ativo na beta pública com limites em camadas**: Bot Protection da Vercel em `Challenge` e 3 pedidos/minuto por IP em `POST /api/chat`; 4/10 min e 12/dia por IP, 2/min e 40/dia globais, 2 respostas simultâneas e 600 tokens por resposta (128–1200); histórico cortado a 3000 caracteres; timeout de 30 s. Contador partilhado opcional em Upstash Redis REST (gratuito, sem cartão); sem ele, os contadores da aplicação são por instância. Os limites do plano gratuito Groq (100 pedidos/dia, 8.000 tokens/minuto, 200.000 tokens/dia) são o limite final. `AI_DISABLED=1` desliga a IA e devolve 503 com fallback local.
+- **Assistente de IA ativo na beta pública com limites em camadas**: Bot Protection da Vercel em `Challenge` e 8 pedidos/minuto por IP em `POST /api/chat`; 4/10 min e 12/dia por IP, 2/min e 75/dia globais, 6 000 tokens/min e 160 000 tokens/dia, 2 respostas simultâneas e 600 tokens por resposta (128–1200); histórico cortado a 3000 caracteres; timeout de 30 s. Contador partilhado Upstash for Redis ativo em Production (plano gratuito, sem cartão); pedidos recusados não gastam quota. Os limites do plano gratuito Groq (100 pedidos/dia, 8.000 tokens/minuto, 200.000 tokens/dia) são o limite final com margem de segurança. `AI_DISABLED=1` desliga a IA e devolve 503 com fallback local.
 - **Playground de rede desativado** (`PLAYGROUND_NETWORK=off`): `POST /api/playground` responde `503 {"error":"network-disabled"}`. O código mantém allow-list, validação de IP resolvido, ligação fixa (sem segundo DNS), sem redirecionamentos e limite de bytes para uso futuro controlado.
 - **Chaves apenas no servidor**, nunca em `NEXT_PUBLIC_*`, no repositório ou em logs.
 - **Cabeçalhos** definidos em `next.config.ts`: CSP, HSTS em produção, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP/CORP.
-- **Limitações declaradas:** a CSP necessita de `'unsafe-inline'` para o arranque do Next e variáveis CSS em runtime; os contadores da aplicação em memória são por processo e a regra WAF por IP tem contadores regionais; o contador partilhado Upstash é opcional e não está configurado por omissão; não houve auditoria de segurança independente.
+- **Limitações declaradas:** a CSP necessita de `'unsafe-inline'` para o arranque do Next e variáveis CSS em runtime; a regra WAF por IP tem contadores regionais; fora de Production (sem as variáveis Upstash) os contadores são por processo; o contador partilhado Upstash está ativo em Production; não houve auditoria de segurança independente.
 - **Conteúdos de terceiros:** as 445 marcas locais vêm de conjuntos abertos com licença (textos em `licenses/brands/`); capturas de sites e cartões de repositórios foram excluídos desta edição pública. Ver [`docs/ASSET-PROVENANCE.md`](docs/ASSET-PROVENANCE.md).
 
 Relato responsável de vulnerabilidades: [`SECURITY.md`](SECURITY.md). Revisão e limites: [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) e [`docs/SECURITY-DEPLOYMENT.md`](docs/SECURITY-DEPLOYMENT.md).
@@ -293,7 +294,7 @@ Relato responsável de vulnerabilidades: [`SECURITY.md`](SECURITY.md). Revisão 
 - **Pré-visualizações da biblioteca** podem aparecer como pendentes quando não existe uma demonstração própria autorizada.
 - **IA generativa ativa na beta pública com limites gratuitos**; sem chave ou com `AI_DISABLED=1` usa pesquisa determinística local; estúdios, laboratórios e exportações funcionam sem rede.
 - **Sem contas nem sincronização**: os dados locais não passam para outro dispositivo exceto por exportação/importação manual.
-- **CSP com `'unsafe-inline'`**; os contadores da aplicação em memória são por instância e a regra WAF por IP tem contadores regionais. Na Vercel, a IA tem Bot Protection/WAF; o contador partilhado Upstash é opcional e não está configurado por omissão.
+- **CSP com `'unsafe-inline'`**; a regra WAF por IP tem contadores regionais. Na Vercel, a IA tem Bot Protection/WAF e o contador partilhado Upstash ativo em Production; em ambientes sem Upstash os contadores são por instância.
 - **Cobertura de testes e ambiente**: Playwright cobre Chromium, Firefox e WebKit (WebKit não é Safari); não foram testados Safari real, Edge, iOS, GPU física, telemóvel físico nem leitores de ecrã. O build de referência 0.69.0 foi validado localmente; o ambiente Vercel será validado após o deployment de preview.
 - **Verificação de links** confirma alcance HTTP, não substitui uma auditoria jurídica nem garante que um produto continua a fazer o que a descrição diz.
 

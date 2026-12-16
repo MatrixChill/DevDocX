@@ -26,7 +26,7 @@ views) stay in `localStorage`; the AI route is stateless.
 | 4 | URL is the filter state | shareable, back/forward-safe, no store | `/explore` is dynamic (search params) |
 | 5 | Search implemented in-house | no hosted search dependency, PT/EN synonyms, predictable ranking, testable | no fuzzy typo tolerance beyond normalisation |
 | 6 | AI key server-only, retrieval pre-computed | no secret in the client, no tool-calling that could reach the network, bounded history and output | the model cannot browse live pages |
-| 7 | Layered AI limits: in-process + optional shared Upstash + Vercel WAF/Bot Protection | zero mandatory infrastructure; edge controls and provider caps enforce across instances | without Upstash, app counters are per instance; WAF counters are regional; memory resets on deploy |
+| 7 | Layered AI limits: in-process + shared Upstash (Vercel Marketplace in Production) + Vercel WAF/Bot Protection | shared counters across instances and edge/provider caps; zero paid infrastructure | without Upstash env vars (or if unreachable) app counters fall back to memory per instance; WAF counters are regional; memory resets on deploy |
 | 8 | Client-side tools for sensitive input (JWT, hashes, regex) | tokens never leave the browser | no server-side batch processing |
 | 9 | PWA now, Tauri later | installable without a native toolchain | the web app cannot install software |
 | 10 | Personalisation in `localStorage` (`ddx-profile`) | no account required, nothing leaves the browser, works offline | per-device; clearing storage resets it |
@@ -127,14 +127,15 @@ legibility never depends on the effect.
 
 1. Validate the body with Zod (`messages` ≤ 12, ≤ 4000 chars, roles, optional profile fields)
    before spending limits.
-2. Apply limits: shared Upstash Redis REST store when configured, otherwise in-memory. Per IP:
-   4/10 min and 12/day; global: 2/min and 40/day; 2 concurrent streams, released on stream end,
-   cancel or error. Reject early with `429`, clear PT/EN message, `retry-after` and
-   `mode:"local"`. At the edge, Vercel Bot Protection and a 3 requests/60 s per-IP WAF rule
-   protect `POST /api/chat`.
-3. Retrieve up to 8 catalogue resources with the local search engine and inject them as *data* in
-   the system prompt, plus the visitor's local profile as a tone/level instruction. Trim the
-   history to 3000 characters.
+2. Apply limits: shared Upstash Redis REST store when configured (active in Production),
+   otherwise in-memory. Atomic check-first windows per IP: 4/10 min and 12/day; global: 2/min and
+   75/day; token budgets: 6,000/min and 160,000/day reserved per request; 2 concurrent streams,
+   released on stream end, cancel or error. Rejected requests do not consume quota. Reject early
+   with `429`, clear PT/EN message, `retry-after` and `mode:"local"`. At the edge, Vercel Bot
+   Protection and an 8 requests/60 s per-IP WAF rule protect `POST /api/chat`.
+3. Retrieve up to 5 catalogue resources plus the universal block and one deterministic alternative
+   with the local search engine and inject them as *data* in the system prompt, plus the visitor's
+   local profile as a tone/level instruction. Trim the history to 3000 characters.
 4. Stream from Groq (`openai/gpt-oss-120b`, falling back to `openai/gpt-oss-20b`) with a 30 s
    timeout and `max_tokens` default 600 (128–1200). Only model-unavailable (`404`/`400`
    mentioning the model) errors retry the next model; auth, rate limits and 5xx do not. A 429

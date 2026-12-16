@@ -6,12 +6,12 @@ const COPY = {
   pt: {
     title: "DevDocX AI — assistente do catálogo",
     description:
-      "Assistente com pesquisa no catálogo real: encontra alternativas gratuitas, compara ferramentas e monta stacks. Funciona em modo de pesquisa quando não há fornecedor de IA.",
+      "Assistente com IA e pesquisa no catálogo real: encontra alternativas gratuitas, compara ferramentas e monta stacks. Quando o limite diário termina, continua em modo de pesquisa determinística.",
   },
   en: {
     title: "DevDocX AI — catalogue assistant",
     description:
-      "An assistant with retrieval over the real catalogue: it finds free alternatives, compares tools and assembles stacks. It falls back to search mode when no AI provider is configured.",
+      "AI assistant with retrieval over the real catalogue: it finds free alternatives, compares tools and assembles stacks. When the daily limit ends, deterministic catalogue search keeps working.",
   },
 } as const;
 

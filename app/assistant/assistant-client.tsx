@@ -774,7 +774,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
             m.id === assistantId
               ? {
                   ...m,
-                  content: `${data?.message ?? (en ? "The assistant is unavailable." : "O assistente está indisponível.")}\n\n${
+                  content: `${data?.message ?? (response.status === 429 ? (en ? "Too many requests. Try again in a moment or use catalogue search." : "Demasiados pedidos. Tenta novamente em instantes ou usa a pesquisa no catálogo.") : en ? "The assistant is unavailable." : "O assistente está indisponível.")}\n\n${
                     architect ? architect.answer : localAnswer(results, question, lookup.universal)
                   }`,
                   recommendations,
@@ -940,7 +940,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
   const perTenMinutes = limits?.perTenMinutes ?? 4;
   const perDay = limits?.perDay ?? 12;
   const globalPerMinute = limits?.globalPerMinute ?? 2;
-  const globalPerDay = limits?.globalPerDay ?? 40;
+  const globalPerDay = limits?.globalPerDay ?? 75;
   const maxOutputTokens = status.maxOutputTokens ?? 600;
   const sharedLimits = limits?.store === "shared";
   const orbState: OrbState = streaming
@@ -971,6 +971,21 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
               ? "The assistant searches real resources before answering and only receives the data of those resources. It runs no commands, installs nothing and invents no URLs."
               : "O assistente pesquisa recursos reais antes de responder e recebe apenas os dados desses recursos. Não executa comandos, não instala nada e não inventa URLs."}
           </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2 sm:hidden">
+            <Badge tone={providerMode ? "accent" : "outline"}>
+              <span
+                className={clsx(
+                  "mr-1 inline-block h-1.5 w-1.5 rounded-full",
+                  providerMode ? "bg-accent live-dot" : "bg-fg-faint",
+                )}
+              />
+              {status.mode === "unknown"
+                ? en ? "checking…" : "a verificar…"
+                : providerMode
+                  ? `${en ? "AI active" : "IA ativa"} · ${status.model ?? "—"}`
+                  : en ? "local search mode" : "modo pesquisa local"}
+            </Badge>
+          </div>
         </div>
         <div className="hidden flex-col items-end gap-1.5 sm:flex">
           <div className="flex items-center gap-3">
@@ -985,7 +1000,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
               {status.mode === "unknown"
                 ? en ? "checking…" : "a verificar…"
                 : providerMode
-                  ? `${en ? "model" : "modelo"}: ${status.model}`
+                  ? `${en ? "AI active" : "IA ativa"} · ${status.model ?? "—"}`
                   : en ? "local search mode" : "modo pesquisa local"}
             </Badge>
           </div>

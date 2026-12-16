@@ -9,7 +9,7 @@ deployment shape it protects. It is not an independent security audit.
 | --- | --- | --- |
 | **Local, one person** | `next start` on `127.0.0.1`, one process, no proxy | No untrusted network. The limiter is a courtesy, not a boundary |
 | **Single public instance** | One process behind a proxy that overwrites `X-Forwarded-For` | One shared answer bucket per instance |
-| **Public, distributed (including Vercel)** | Several processes or serverless instances | **Covered for AI by layers:** Vercel Bot Protection (`Challenge`) and a WAF rule of 3 requests/60 s per IP on `POST /api/chat`, app limits (per-IP and global; shared via optional Upstash Redis REST), and Groq free-tier account caps. Without Upstash, app counters are per instance. `PLAYGROUND_NETWORK=off` on the public deployment |
+| **Public, distributed (including Vercel)** | Several processes or serverless instances | **Covered for AI by layers:** Vercel Bot Protection (`Challenge`) and a WAF rule of 8 requests/60 s per IP on `POST /api/chat`, atomic app limits (per-IP/global request and token budgets; shared via Upstash Redis REST, active in Production), and Groq free-tier account caps. Without Upstash, or if unreachable, app counters fall back to memory per instance. `PLAYGROUND_NETWORK=off` on the public deployment |
 
 ## Public-edition switches and verified behaviour
 
@@ -19,7 +19,7 @@ deployment shape it protects. It is not an independent security audit.
 | `GROQ_API_KEY` | Vercel Production Secret | Server-only key; never in `NEXT_PUBLIC_*`, repository, logs or preview/development environments |
 | `AI_MAX_TOKENS` | `600` | Output cap 128–1200; default 600 |
 | `TRUST_PROXY` | `1` on Vercel | Per-IP keys from `x-forwarded-for` only because Vercel overwrites the header |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | unset (optional) | Shared counters and concurrency slots across instances; Upstash free plan, no card. Without them counters are in memory per instance |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` (Upstash for Redis, Vercel Marketplace) | Production only (active); unset elsewhere | Shared counters and concurrency slots across instances; Upstash free plan, no card. `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` are also accepted. Without a pair, or if unreachable, counters fall back to memory per instance |
 | `PLAYGROUND_NETWORK` | `off` | `POST /api/playground` → `503 {"error":"network-disabled"}`; page, endpoint list and examples remain available |
 
 No credential is placed in `NEXT_PUBLIC_*`, committed files or logs.
@@ -46,14 +46,18 @@ The running public build was checked and returns these headers.
 
 - Layered limits in production:
   - Vercel Bot Protection: `Challenge` for non-browser traffic.
-  - Vercel WAF: one rule on `POST /api/chat`, 3 requests/60 s per IP, fixed window, regional
+  - Vercel WAF: one rule on `POST /api/chat`, 8 requests/60 s per IP, fixed window, regional
     counters (Hobby plan limits: 1 rule, 10 s–10 min window).
-  - Application (`lib/rate-limit.ts`, `lib/ai/limits.ts`): 4 requests/10 min and 12/day per
-    IP; 2 responses/min and 40/day global; 2 concurrent streams; 600 output tokens (128–1200);
-    3000-char history trim; 30 s provider timeout; 10 requests/min on `/api/ai/health`.
-  - Shared store (optional): Upstash Redis REST (`UPSTASH_REDIS_REST_URL`/
+  - Application (`lib/rate-limit.ts`, `lib/ai/limits.ts`): atomic check-first windows — 4
+    requests/10 min and 12/day per IP; 2 responses/min and 75/day global; 6,000 tokens/min and
+    160,000 tokens/day reserved per request; 2 concurrent streams; 600 output tokens (128–1200);
+    3000-char history trim; 30 s provider timeout; 10 requests/min on `/api/ai/health`. Daily
+    windows align with UTC midnight; rejected requests do not consume quota.
+  - Shared store: Upstash Redis REST — active in Production through the Vercel Marketplace
+    variables `KV_REST_API_URL`/`KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL`/
     `UPSTASH_REDIS_REST_TOKEN`) with Lua scripts for windows and concurrency slots; free plan
-    without a card. Without these variables, app counters fall back to memory per instance.
+    without a card. Without these variables, or if unreachable, counters fall back to memory per
+    instance for 30 s.
   - Provider: Groq free tier measured on 2026-12-16 (100 requests/day, 8,000 tokens/minute;
     published 200,000 tokens/day) as the final account cap, with daily-quota detection on 429.
 - `TRUST_PROXY` is off by default. Behind a proxy it is correct only when the proxy
@@ -85,13 +89,14 @@ The running public build was checked and returns these headers.
 - [ ] Project `devdocx` connected to `MatrixChill/DevDocX` via the official Git integration.
 - [ ] Framework preset Next.js, Node 24 (`.nvmrc`), `npm ci`, `npm run build`.
 - [ ] Environment (Production): `AI_DISABLED=0`, `PLAYGROUND_NETWORK=off`, `GROQ_API_KEY`
-      Secret, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`; optional Upstash variables.
-- [ ] Firewall live: Bot Protection `Challenge` and the 3 req/60 s per-IP rule on
+      Secret, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`; Upstash Marketplace variables
+      (`KV_REST_API_URL`/`KV_REST_API_TOKEN`) in Production only.
+- [ ] Firewall live: Bot Protection `Challenge` and the 8 req/60 s per-IP rule on
       `POST /api/chat`.
 - [ ] Deployment Protection enabled (Standard Protection / Vercel Authentication) for preview.
 - [ ] Production verified: routes, API routes, fonts/images, search, Mixer, Boards, Workspace,
       Systems, i18n, PWA, graphics modes, mobile navigation, security headers; `GET /api/chat`
-      reports limits and `store`, `/api/ai/health` reports `configured:true`; real PT/EN
+      reports limits and `store:"shared"`, `/api/ai/health` reports `configured:true`; real PT/EN
       questions work; rate limit and bot challenge observed.
 - [ ] `AI_DISABLED=1` switch verified to return 503 without calling the provider.
 
@@ -102,5 +107,5 @@ The running public build was checked and returns these headers.
   “no vulnerabilities”.
 - WebKit is not Safari; no iOS device was used.
 - CSP cannot be strict until inline runtime writes are removed.
-- WAF rule counters are regional and Upstash shared counters are not configured yet; cross-region
-  precision for the app counters relies on the WAF and provider caps.
+- WAF rule counters are regional. The shared Upstash store is active in Production, but its
+  fallback to memory when unreachable and cross-region behaviour were not load-tested.

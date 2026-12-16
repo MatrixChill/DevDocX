@@ -46,9 +46,10 @@ PLAYGROUND_NETWORK=off
 GROQ_API_KEY=...
 # optional: GROQ_MODEL, GROQ_FALLBACK_MODEL, AI_MAX_TOKENS=600
 # alternative OpenAI-compatible provider: AI_API_KEY / AI_BASE_URL / AI_MODEL
-# optional shared limiter (Upstash Redis REST, free plan, no card):
+# shared limiter (Upstash Redis REST, free plan, no card):
 # UPSTASH_REDIS_REST_URL=...
 # UPSTASH_REDIS_REST_TOKEN=...
+# Vercel Marketplace equivalent: KV_REST_API_URL / KV_REST_API_TOKEN
 ```
 
 The key is read only by server code and is never included in a client bundle or returned by
@@ -62,8 +63,10 @@ an endpoint. Never prefix it with `NEXT_PUBLIC_`.
   `UPSTASH_REDIS_REST_TOKEN`) plus provider caps.
 - **Public Vercel beta (Production):** `AI_DISABLED=0`, `PLAYGROUND_NETWORK=off`,
   `GROQ_API_KEY` as a Production Secret, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`; Vercel Bot
-  Protection is set to `Challenge` and a WAF rule limits `POST /api/chat` to 3 requests/60 s
-  per IP. Never place the key in preview/development or `NEXT_PUBLIC_*`.
+  Protection is set to `Challenge` and a WAF rule limits `POST /api/chat` to 8 requests/60 s
+  per IP. The shared Upstash for Redis counter is active in Production through the Vercel
+  Marketplace variables (`KV_REST_API_URL`/`KV_REST_API_TOKEN`). Never place the key in
+  preview/development or `NEXT_PUBLIC_*`.
 
 ## Production build
 

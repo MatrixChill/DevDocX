@@ -4,10 +4,15 @@
  * - `rateLimit` is the original in-memory fixed window used by cheap,
  *   stateless endpoints. It is a courtesy limit per process.
  * - `checkLimits` and `acquireConcurrencySlot` use a shared Upstash Redis REST
- *   store when `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set,
+ *   store when `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` or the Vercel
+ *   Marketplace pair `KV_REST_API_URL`/`KV_REST_API_TOKEN` is set,
  *   so the AI limits hold across serverless instances. Without those variables
  *   (or if the store is unreachable) they fall back to the in-memory window for
  *   a short period instead of failing the assistant.
+ *
+ * `checkLimits` checks every window before incrementing any of them, so a
+ * rejected request never consumes the daily request or token budget. A window
+ * has a counter and an optional cost (the token estimate for token budgets).
  *
  * On Vercel the edge WAF rate limit and the provider account limits apply
  * independently of both stores.
@@ -23,12 +28,22 @@ let sharedUnavailableUntil = 0;
 type UpstashConfig = { url: string; token: string };
 
 function upstashConfig(): UpstashConfig | null {
-  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
-  if (!url || !token) return null;
-  // Never send the token to a non-HTTPS endpoint.
-  if (!/^https:\/\/[^\s]+$/i.test(url)) return null;
-  return { url: url.replace(/\/$/, ""), token };
+  // Direct Upstash variables first, then the names injected by the Vercel
+  // Marketplace Upstash for Redis integration. Both values always come from
+  // the same pair, never mixed across databases.
+  const pairs = [
+    { url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN },
+    { url: process.env.KV_REST_API_URL, token: process.env.KV_REST_API_TOKEN },
+  ];
+  for (const pair of pairs) {
+    const url = pair.url?.trim();
+    const token = pair.token?.trim();
+    if (!url || !token) continue;
+    // Never send the token to a non-HTTPS endpoint.
+    if (!/^https:\/\/[^\s]+$/i.test(url)) return null;
+    return { url: url.replace(/\/$/, ""), token };
+  }
+  return null;
 }
 
 /** True when a cross-instance store is configured. Never exposes its credentials. */
@@ -86,7 +101,7 @@ export function pruneBuckets(now = Date.now()) {
   }
 }
 
-export type WindowSpec = { key: string; limit: number; windowMs: number };
+export type WindowSpec = { key: string; limit: number; windowMs: number; cost?: number };
 export type WindowState = {
   ok: boolean;
   remaining: number;
@@ -95,21 +110,54 @@ export type WindowState = {
   shared: boolean;
 };
 
+/**
+ * Atomically check every window first and only increment when all pass.
+ * ARGV: limits[1..n], windowMs[n+1..2n], costs[2n+1..3n].
+ * Returns { count, ttlMs, allowed } for each window.
+ */
 const CHECK_WINDOWS_SCRIPT = `
-local results = {}
-for i = 1, #KEYS do
-  local current = redis.call('INCR', KEYS[i])
-  if current == 1 then
-    redis.call('PEXPIRE', KEYS[i], ARGV[i])
-  end
+local n = #KEYS
+local allowed = 1
+local counts = {}
+local ttls = {}
+for i = 1, n do
+  local current = tonumber(redis.call('GET', KEYS[i]) or '0')
+  local limit = tonumber(ARGV[i])
+  local cost = tonumber(ARGV[2 * n + i])
   local ttl = redis.call('PTTL', KEYS[i])
-  results[i] = {current, ttl}
+  counts[i] = current
+  ttls[i] = ttl
+  if current + cost > limit then
+    allowed = 0
+  end
+end
+if allowed == 1 then
+  for i = 1, n do
+    local window = tonumber(ARGV[n + i])
+    local cost = tonumber(ARGV[2 * n + i])
+    local current = redis.call('INCRBY', KEYS[i], cost)
+    if current == cost or ttls[i] < 0 then
+      redis.call('PEXPIRE', KEYS[i], window)
+      ttls[i] = window
+    end
+    counts[i] = current
+  end
+end
+local results = {}
+for i = 1, n do
+  results[i] = {counts[i], ttls[i], allowed}
 end
 return results
 `;
 
+/** Atomically acquire one of `limit` slots; returns 0 when full. */
 const ACQUIRE_SLOT_SCRIPT = `
-local current = redis.call('INCR', KEYS[1])
+local limit = tonumber(ARGV[2])
+local current = tonumber(redis.call('GET', KEYS[1]) or '0')
+if current >= limit then
+  return 0
+end
+current = redis.call('INCR', KEYS[1])
 if current == 1 then
   redis.call('PEXPIRE', KEYS[1], ARGV[1])
 end
@@ -141,10 +189,54 @@ async function redisEval<T>(config: UpstashConfig, script: string, keys: string[
   return payload.result;
 }
 
+function specCost(spec: WindowSpec): number {
+  return Math.max(1, Math.ceil(spec.cost ?? 1));
+}
+
+/** In-memory equivalent of the atomic script, with the same check-first rule. */
+function checkMemoryWindows(specs: WindowSpec[]): WindowState[] {
+  const now = Date.now();
+  pruneBuckets(now);
+  const entries = specs.map((spec) => {
+    const key = `devdocx:rl:${spec.key}`;
+    const existing = buckets.get(key);
+    const active = existing && existing.resetAt > now ? existing : null;
+    return {
+      spec,
+      key,
+      count: active?.count ?? 0,
+      resetAt: active?.resetAt ?? now + spec.windowMs,
+      cost: specCost(spec),
+    };
+  });
+  const allowed = entries.every((entry) => entry.count + entry.cost <= entry.spec.limit);
+  return entries.map((entry) => {
+    if (allowed) {
+      const nextCount = entry.count + entry.cost;
+      buckets.set(entry.key, { count: nextCount, resetAt: entry.resetAt });
+      return {
+        ok: true,
+        remaining: Math.max(0, entry.spec.limit - nextCount),
+        resetAt: entry.resetAt,
+        limit: entry.spec.limit,
+        shared: false,
+      };
+    }
+    return {
+      ok: entry.count + entry.cost <= entry.spec.limit,
+      remaining: Math.max(0, entry.spec.limit - entry.count),
+      resetAt: entry.resetAt,
+      limit: entry.spec.limit,
+      shared: false,
+    };
+  });
+}
+
 /**
- * Count every window in one round trip. If the shared store is configured it
- * is authoritative for all windows; on error or without configuration the
- * in-memory limiter is used and the result reports `shared: false`.
+ * Check every window in one atomic round trip. If the shared store is
+ * configured it is authoritative for all windows; on error or without
+ * configuration the in-memory limiter is used and the result reports
+ * `shared: false`.
  */
 export async function checkLimits(specs: WindowSpec[]): Promise<WindowState[]> {
   if (specs.length === 0) return [];
@@ -152,11 +244,15 @@ export async function checkLimits(specs: WindowSpec[]): Promise<WindowState[]> {
   if (config && Date.now() >= sharedUnavailableUntil) {
     try {
       const keys = specs.map((spec) => `devdocx:rl:${spec.key}`);
-      const raw = await redisEval<[number, number][]>(
+      const raw = await redisEval<[number, number, number][]>(
         config,
         CHECK_WINDOWS_SCRIPT,
         keys,
-        specs.map((spec) => String(spec.windowMs)),
+        [
+          ...specs.map((spec) => String(spec.limit)),
+          ...specs.map((spec) => String(spec.windowMs)),
+          ...specs.map((spec) => String(specCost(spec))),
+        ],
       );
       if (!Array.isArray(raw) || raw.length !== specs.length) throw new Error("redis_bad_shape");
       const now = Date.now();
@@ -164,9 +260,12 @@ export async function checkLimits(specs: WindowSpec[]): Promise<WindowState[]> {
         const entry = raw[index];
         const count = Number(entry?.[0]);
         const ttl = Number(entry?.[1]);
-        if (!Number.isFinite(count) || !Number.isFinite(ttl)) throw new Error("redis_bad_shape");
+        const allowed = Number(entry?.[2]);
+        if (!Number.isFinite(count) || !Number.isFinite(ttl) || !Number.isFinite(allowed)) {
+          throw new Error("redis_bad_shape");
+        }
         return {
-          ok: count <= spec.limit,
+          ok: allowed === 1 || count < spec.limit,
           remaining: Math.max(0, spec.limit - count),
           resetAt: now + Math.max(0, ttl),
           limit: spec.limit,
@@ -178,17 +277,15 @@ export async function checkLimits(specs: WindowSpec[]): Promise<WindowState[]> {
       sharedUnavailableUntil = Date.now() + SHARED_RETRY_AFTER_FAILURE_MS;
     }
   }
-  return specs.map((spec) => {
-    const result = rateLimit(`devdocx:rl:${spec.key}`, spec.limit, spec.windowMs);
-    return { ...result, limit: spec.limit, shared: false };
-  });
+  return checkMemoryWindows(specs);
 }
 
 export type ConcurrencySlot = { ok: boolean; shared: boolean; release: () => Promise<void> };
 
 /**
- * Limit simultaneous upstream streams. The shared counter carries a short TTL,
- * so a crashed instance cannot hold a slot forever.
+ * Limit simultaneous upstream streams. The shared counter is acquired
+ * atomically with the limit check and carries a short TTL, so a crashed
+ * instance cannot hold a slot forever.
  */
 export async function acquireConcurrencySlot(
   key: string,
@@ -199,10 +296,11 @@ export async function acquireConcurrencySlot(
   if (config && Date.now() >= sharedUnavailableUntil) {
     const redisKey = `devdocx:lock:${key}`;
     try {
-      const count = Number(await redisEval<number>(config, ACQUIRE_SLOT_SCRIPT, [redisKey], [String(ttlMs)]));
+      const count = Number(
+        await redisEval<number>(config, ACQUIRE_SLOT_SCRIPT, [redisKey], [String(ttlMs), String(limit)]),
+      );
       if (!Number.isFinite(count)) throw new Error("redis_bad_shape");
-      if (count > limit) {
-        await redisEval<number>(config, RELEASE_SLOT_SCRIPT, [redisKey], []).catch(() => undefined);
+      if (count <= 0) {
         return { ok: false, shared: true, release: async () => {} };
       }
       let released = false;

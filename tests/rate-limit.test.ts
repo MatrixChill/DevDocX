@@ -16,6 +16,7 @@ function request(headers: Record<string, string>): Request {
 beforeEach(() => {
   vi.resetModules();
   vi.unstubAllEnvs();
+  resetRateLimits();
 });
 
 afterEach(() => {
@@ -54,10 +55,6 @@ describe("fixed window", () => {
 });
 
 describe("shared windows", () => {
-  beforeEach(() => {
-    resetRateLimits();
-  });
-
   it("counts windows in memory when no store is configured", async () => {
     expect(sharedLimiterConfigured()).toBe(false);
     const first = await checkLimits([{ key: "a", limit: 2, windowMs: 1000 }]);
@@ -68,11 +65,38 @@ describe("shared windows", () => {
     expect(third[0]).toMatchObject({ ok: false, remaining: 0, shared: false });
   });
 
+  it("does not increment any window when one window is blocked", async () => {
+    const specs = [
+      { key: "gate", limit: 1, windowMs: 60_000 },
+      { key: "other", limit: 5, windowMs: 60_000 },
+    ];
+    const first = await checkLimits(specs);
+    expect(first[0]).toMatchObject({ ok: true, remaining: 0 });
+    expect(first[1]).toMatchObject({ ok: true, remaining: 4 });
+
+    const blocked = await checkLimits(specs);
+    expect(blocked[0]?.ok).toBe(false);
+    expect(blocked[1]).toMatchObject({ ok: true, remaining: 4 });
+
+    // The blocked request did not add to the second window.
+    const otherAfter = await checkLimits([{ key: "other", limit: 5, windowMs: 60_000 }]);
+    expect(otherAfter[0]).toMatchObject({ ok: true, remaining: 3 });
+  });
+
+  it("enforces a token cost window without exceeding the budget", async () => {
+    const spec = { key: "tokens", limit: 100, windowMs: 60_000, cost: 60 };
+    expect((await checkLimits([spec]))[0]).toMatchObject({ ok: true, remaining: 40 });
+    // Blocked: 60 already used + 60 cost exceeds 100; the count stays at 60.
+    expect((await checkLimits([spec]))[0]).toMatchObject({ ok: false, remaining: 40 });
+    const smaller = await checkLimits([{ ...spec, cost: 30 }]);
+    expect(smaller[0]).toMatchObject({ ok: true, remaining: 10 });
+  });
+
   it("uses Upstash REST when configured and never returns the token", async () => {
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io");
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "secret-token");
     const fetchMock = vi.fn(async () =>
-      new Response(JSON.stringify({ result: [[1, 59000], [3, 50000]] }), { status: 200 }),
+      new Response(JSON.stringify({ result: [[1, 59000, 1], [2, 50000, 0]] }), { status: 200 }),
     );
     vi.stubGlobal("fetch", fetchMock);
     expect(sharedLimiterConfigured()).toBe(true);
@@ -88,7 +112,40 @@ describe("shared windows", () => {
     const body = JSON.parse(String(init.body)) as string[];
     expect(body[0]).toBe("EVAL");
     expect(body.slice(3, 5)).toEqual(["devdocx:rl:minute", "devdocx:rl:day"]);
+    // limits, windows, then costs for each of the two keys
+    expect(body.slice(5)).toEqual(["2", "2", "60000", "86400000", "1", "1"]);
     expect(JSON.stringify(states)).not.toContain("secret-token");
+  });
+
+  it("sends the token cost to the shared script", async () => {
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "token");
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ result: [[2045, 80000000, 1]] }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const states = await checkLimits([
+      { key: "tokens:day", limit: 160_000, windowMs: 86_400_000, cost: 2045 },
+    ]);
+    expect(states[0]).toMatchObject({ ok: true, remaining: 157955, shared: true });
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const body = JSON.parse(String(init.body)) as string[];
+    expect(body.slice(3)).toEqual(["devdocx:rl:tokens:day", "160000", "86400000", "2045"]);
+  });
+
+  it("accepts the Vercel Marketplace KV_REST_API variables", async () => {
+    vi.stubEnv("KV_REST_API_URL", "https://market.upstash.io");
+    vi.stubEnv("KV_REST_API_TOKEN", "market-token");
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ result: [[1, 1000, 1]] }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    expect(sharedLimiterConfigured()).toBe(true);
+    const states = await checkLimits([{ key: "market", limit: 2, windowMs: 1000 }]);
+    expect(states[0]).toMatchObject({ ok: true, shared: true });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://market.upstash.io");
+    expect((init.headers as Record<string, string>).authorization).toBe("Bearer market-token");
   });
 
   it("falls back to memory when the shared store fails", async () => {
@@ -113,5 +170,32 @@ describe("shared windows", () => {
     const third = await acquireConcurrencySlot("slot-test", 1);
     expect(third.ok).toBe(true);
     await third.release();
+  });
+
+  it("acquires and releases shared concurrency slots atomically", async () => {
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "token");
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ result: 1 }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ result: 0 }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ result: 0 }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const first = await acquireConcurrencySlot("chat:inflight", 2);
+    expect(first).toMatchObject({ ok: true, shared: true });
+    const second = await acquireConcurrencySlot("chat:inflight", 2);
+    expect(second).toMatchObject({ ok: false, shared: true });
+    await first.release();
+    await first.release();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const body = JSON.parse(String(init.body)) as string[];
+    expect(body[0]).toBe("EVAL");
+    expect(body.slice(3)).toEqual(["devdocx:lock:chat:inflight", "45000", "2"]);
+    const [, releaseInit] = fetchMock.mock.calls[2] as unknown as [string, RequestInit];
+    const releaseBody = JSON.parse(String(releaseInit.body)) as string[];
+    expect(releaseBody[1]).toContain("DECR");
   });
 });

@@ -8,12 +8,20 @@ for the application (`0.x` until a stable `1.0`).
 ### Changed
 
 - Activated the Groq-backed AI assistant in the public beta with zero-cost layered controls:
-  Vercel Bot Protection `Challenge`, Vercel WAF rule of 3 requests/60 s per IP on
-  `POST /api/chat`, app limits (4/10 min and 12/day per IP; 2/min and 40/day global; 2
-  concurrent streams), 600-token default output cap (128–1200), 3000-char history trim, 30 s
-  provider timeout, and Groq free-tier caps (100 RPD, 8,000 TPM, 200,000 TPD).
-- Added optional Upstash Redis REST shared counters (`UPSTASH_REDIS_REST_URL`/
-  `UPSTASH_REDIS_REST_TOKEN`) with in-memory fallback; clear PT/EN 429 messages with
+  Vercel Bot Protection `Challenge`, Vercel WAF rule of 8 requests/60 s per IP on
+  `POST /api/chat`, atomic app limits (4/10 min and 12/day per IP; 2/min and 75/day global;
+  6,000 tokens/min and 160,000 tokens/day; 2 concurrent streams), 600-token default output cap
+  (128–1200), 3000-char history trim, 30 s provider timeout, and Groq free-tier caps (100 RPD,
+  8,000 TPM, 200,000 TPD).
+- Enabled the shared Upstash for Redis counter in Production through the Vercel Marketplace
+  (`KV_REST_API_URL`/`KV_REST_API_TOKEN`, free plan, no card); the limiter accepts both those
+  names and `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` and keeps the memory fallback.
+- Availability and clarity improvements: check-first atomic limits (rejected requests do not
+  spend quota), token-budget reservation per request, UTC-aligned daily windows, shorter prompt
+  (5 resources, universal block, 1 alternative; 1,094–1,652 system-prompt tokens), clearer 429
+  messages (PT/EN) including non-JSON proxy responses, and mobile status badge
+  `IA ativa · <modelo>`.
+- Added Upstash Redis REST shared counters with in-memory fallback; clear PT/EN 429 messages with
   `retry-after` and deterministic search fallback; daily-quota detection; health route skips
   the provider when disabled and caches models for 10 min.
 - Production Vercel environment: `GROQ_API_KEY` (Secret), `AI_DISABLED=0`,

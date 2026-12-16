@@ -21,7 +21,7 @@ playground is disabled.
 
 | Surface | Risk | Mitigation |
 | --- | --- | --- |
-| `POST /api/chat` | API-key abuse, cost exhaustion, prompt injection | **Active in the public beta with layered limits**: key server-only; Vercel Bot Protection `Challenge` and WAF rule of 3 requests/60 s per IP; app limits of 4/10 min and 12/day per IP, 2/min and 40/day global, 2 concurrent streams (shared via optional Upstash Redis REST when configured); same-origin check, 64 KiB body cap, 30 s provider timeout, Zod schema, catalogue context treated as data, 600-token output cap (128–1200) and 3000-char history trim; Groq free-tier caps (100 RPD, 8,000 TPM, 200,000 TPD); `AI_DISABLED=1` is the emergency off switch (503, no provider call) |
+| `POST /api/chat` | API-key abuse, cost exhaustion, prompt injection | **Active in the public beta with layered limits**: key server-only; Vercel Bot Protection `Challenge` and WAF rule of 8 requests/60 s per IP; atomic app limits of 4/10 min and 12/day per IP, 2/min and 75/day global, 6,000 tokens/min and 160,000 tokens/day reserved per request, 2 concurrent streams (shared via Upstash Redis REST, active in Production; memory fallback when unavailable); same-origin check, 64 KiB body cap, 30 s provider timeout, Zod schema, catalogue context treated as data, 600-token output cap (128–1200) and 3000-char history trim; Groq free-tier caps (100 RPD, 8,000 TPM, 200,000 TPD); `AI_DISABLED=1` is the emergency off switch (503, no provider call) |
 | `/api/ai/health` | traffic amplification against the provider | 10 requests/min/client; model list cached 10 min; no key or upstream payload returned; reports `configured:false` when disabled and does not call the provider |
 | `POST /api/playground` | SSRF / abuse of outbound requests | **Disabled in public edition** (`PLAYGROUND_NETWORK=off` → 503); when enabled locally: endpoint allow-list, resolved-IP validation, pinned connection, no redirects, byte cap, 12/min/client, 4 KB body |
 | `/api/search`, `/api/resources`, `/api/library`, `/api/discover` | enumeration, oversized responses | Zod validation, hard limits, no user-supplied URLs, per-client limits |
@@ -37,14 +37,16 @@ playground is disabled.
 ## Deployment requirements
 
 - The public beta uses layered controls: Vercel Bot Protection (`Challenge`) and a Vercel WAF
-  rule of 3 requests/60 s per IP on `POST /api/chat`, application limits (4/10 min and 12/day
-  per IP; 2/min and 40/day global; 2 concurrent streams), and the Groq free-tier account caps
-  (100 requests/day, 8,000 tokens/min, 200,000 tokens/day). The in-memory limiter protects one
-  process; configure `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` (free Upstash Redis
-  REST, no card) so per-IP and global counters are shared across instances. Without Upstash,
-  cross-instance enforcement relies on the Vercel edge controls and provider caps. A
-  self-hosted multi-instance deployment without an edge limiter must configure Upstash or keep
-  `AI_DISABLED=1`.
+  rule of 8 requests/60 s per IP on `POST /api/chat`, atomic application limits (4/10 min and
+  12/day per IP; 2/min and 75/day global; 6,000 tokens/min and 160,000 tokens/day; 2 concurrent
+  streams), and the Groq free-tier account caps (100 requests/day, 8,000 tokens/min, 200,000
+  tokens/day). The shared Upstash Redis REST store is active in Production through the Vercel
+  Marketplace variables `KV_REST_API_URL`/`KV_REST_API_TOKEN` (direct
+  `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` are accepted; free plan, no card), so
+  per-IP, global, token and concurrency limits are shared across instances. Without Upstash or
+  if it is unreachable, counters fall back to memory per instance and cross-instance
+  enforcement relies on the Vercel edge controls and provider caps. A self-hosted multi-instance
+  deployment without an edge limiter must configure Upstash or keep `AI_DISABLED=1`.
 - `AI_DISABLED=1` remains the emergency off switch: `POST /api/chat` returns 503 and
   `/api/ai/health` reports `configured:false` without calling the provider.
 - Keep `PLAYGROUND_NETWORK=off` on the public deployment.

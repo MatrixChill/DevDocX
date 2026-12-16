@@ -83,7 +83,7 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
 | History | opt-in, local only; trimmed to 3000 characters in chat requests |
 | Public beta (active) | Groq `openai/gpt-oss-120b` + fallback `openai/gpt-oss-20b`; 7 PT/EN scenarios validated locally; clear 429/502 fallback messages |
 | Provider control | `AI_DISABLED` as emergency off switch; server-only keys; never in `NEXT_PUBLIC_*` |
-| Abuse limits | Vercel Bot Protection `Challenge`; Vercel WAF 3 requests/60 s per IP on `POST /api/chat`; app 4/10 min and 12/day per IP, 2/min and 40/day global, 2 concurrent streams; 600 output tokens (128–1200); optional Upstash Redis REST shared counters; Groq free-tier caps 100 RPD / 8,000 TPM / 200,000 TPD |
+| Abuse limits | Vercel Bot Protection `Challenge`; Vercel WAF 8 requests/60 s per IP on `POST /api/chat`; atomic app limits 4/10 min and 12/day per IP, 2/min and 75/day global, 6,000 tokens/min and 160,000 tokens/day, 2 concurrent streams; 600 output tokens (128–1200); shared Upstash Redis REST counters active in Production; Groq free-tier caps 100 RPD / 8,000 TPM / 200,000 TPD with safety margin |
 
 ## Project architect and Workspace
 
@@ -113,10 +113,10 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
   local store cannot validate, or an unverified licence.
 - Public edition: third-party brand marks, website captures and repository cards are excluded.
 - In the public beta, the AI provider path is active behind Vercel Bot Protection/WAF,
-  application limits and optional shared Upstash counters; the quality report remains part of
-  the development seed, not this public repository.
-- CSP still needs `'unsafe-inline'`; in-memory app counters are per instance, the shared Upstash
-  counter is optional and not configured by default, and WAF counters are regional.
+  application limits and shared Upstash counters (active in Production); the quality report
+  remains part of the development seed, not this public repository.
+- CSP still needs `'unsafe-inline'`; the shared Upstash counter is active in Production (other
+  environments fall back to per-instance memory), and WAF counters are regional.
 - WebKit in Playwright is not Safari; no physical phone, physical GPU or screen-reader review.
 - The dedicated rigid-body physics demo is not implemented; spring/magnetic interactions and
   fluid motion are.

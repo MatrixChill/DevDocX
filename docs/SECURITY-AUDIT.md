@@ -13,10 +13,12 @@ abuse paths around the paid AI route are documented and covered by tests.
 The public beta keeps the network playground off and enables the AI route with layered controls:
 
 - AI active in Production since 2026-12-16 with a server-only Groq key (Vercel Production
-  Secret), Vercel Bot Protection `Challenge` and a Vercel WAF rule of 3 requests/60 s per IP
-  on `POST /api/chat`, application limits (4/10 min and 12/day per IP; 2/min and 40/day global;
-  2 concurrent streams; 600 output tokens, max 1200; 3000-char history trim), optional shared
-  Upstash Redis REST counters, and Groq free-tier account caps (100 RPD, 8,000 TPM, 200,000 TPD).
+  Secret), Vercel Bot Protection `Challenge` and a Vercel WAF rule of 8 requests/60 s per IP
+  on `POST /api/chat`, atomic check-first application limits (4/10 min and 12/day per IP;
+  2/min and 75/day global; 6,000 tokens/min and 160,000 tokens/day; 2 concurrent streams;
+  600 output tokens, max 1200; 3000-char history trim), shared Upstash Redis REST counters
+  (active in Production through the Vercel Marketplace), and Groq free-tier account caps
+  (100 RPD, 8,000 TPM, 200,000 TPD) with a safety margin.
 - `AI_DISABLED=1` remains the emergency off switch — `POST /api/chat` returns **503**
   `{"error":"disabled"}` and `/api/ai/health` reports `configured:false`, `mode:"local"`
   without calling the provider.
@@ -25,9 +27,9 @@ The public beta keeps the network playground off and enables the AI route with l
 
 Remaining limitations, documented rather than hidden:
 
-1. In-memory app counters are per process; cross-instance enforcement relies on the Vercel edge
-   controls, the optional Upstash store (not configured by default) and provider caps. WAF
-   counters are regional.
+1. The shared Upstash store is active in Production; if it is unset or unreachable, app
+   counters fall back to memory per process for 30 s and cross-instance enforcement relies on
+   the Vercel edge controls and provider caps. WAF counters are regional.
 2. CSP still needs `'unsafe-inline'` for Next's bootstrap and runtime CSS variables.
 3. No independent security audit has been performed.
 
@@ -52,10 +54,11 @@ Remaining limitations, documented rather than hidden:
 
 ## Controls and real scope
 
-- **AI route:** same-origin check, 64 KiB body cap, per-IP and global limits, 2 concurrent
-  streams, 30 s provider timeout, 600-token default output cap (128–1200), 3000-char history
-  trim, key server-side only, optional Upstash shared counters, Vercel Bot Protection + WAF,
-  and Groq free-tier caps. `AI_DISABLED=1` is the emergency off switch.
+- **AI route:** same-origin check, 64 KiB body cap, atomic check-first per-IP/global request and
+  token limits, 2 concurrent streams, 30 s provider timeout, 600-token default output cap
+  (128–1200), 3000-char history trim, key server-side only, shared Upstash counters (active in
+  Production), Vercel Bot Protection + WAF, and Groq free-tier caps. `AI_DISABLED=1` is the
+  emergency off switch.
 - **Playground:** allow-listed endpoint ids (never client URLs), IPv4/IPv6 private range
   refusal, HTTPS only, single DNS resolution with a pinned connection, no redirects, TLS
   verification kept, timeout and byte cap, per-client limit, small body limit. Disabled
@@ -86,5 +89,7 @@ Remaining limitations, documented rather than hidden:
 
 See `docs/SECURITY-DEPLOYMENT.md` and `docs/HOSTING.md`. The public Vercel deployment runs AI
 with the layered controls above; keep `PLAYGROUND_NETWORK=off` and use `AI_DISABLED=1` as the
-emergency off switch. Configure `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` when
-cross-instance app counters are required.
+emergency off switch. In Production the shared Upstash store is supplied by the Vercel
+Marketplace (`KV_REST_API_URL`/`KV_REST_API_TOKEN`, or `UPSTASH_REDIS_REST_URL`/
+`UPSTASH_REDIS_REST_TOKEN`); self-hosted multi-instance deployments must configure one of those
+pairs or keep `AI_DISABLED=1`.
