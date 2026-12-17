@@ -27,7 +27,7 @@ export function HomeSearch() {
           <span className="block truncate text-[calc(14px*var(--ts))] text-fg-muted sm:hidden">
             {t("home.searchLabelShort")}
           </span>
-          <span className="mt-0.5 block truncate font-mono text-[calc(11px*var(--ts))] uppercase tracking-[0.08em] text-fg-faint">
+          <span className="mt-0.5 block truncate font-mono text-[calc(11px*var(--ts))] uppercase tracking-[0.08em] text-fg-muted">
             {t("home.searchHint")}
           </span>
         </span>
@@ -36,7 +36,7 @@ export function HomeSearch() {
         </kbd>
       </button>
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-        <span className="font-mono text-[calc(10.5px*var(--ts))] uppercase tracking-[0.1em] text-fg-faint">
+        <span className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.1em] text-fg-muted">
           {t("home.try")}
         </span>
         {examples.map((example) => (

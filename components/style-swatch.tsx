@@ -71,12 +71,12 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
         >
           <div className="flex gap-1.5">
             <span className="text-[#d8d4c8]">~/dev</span>
-            <span className="text-accent">$</span>
+            <span className="text-[#7dff8a]">$</span>
             <span>serve --port 3000</span>
           </div>
           <div className="mt-1 text-[#93b07f]">ready in 412ms</div>
           <div className="text-[#93b07f]">▲ localhost:3000</div>
-          <div className="mt-1 h-1.5 w-2 bg-accent/80" />
+          <div className="mt-1 h-1.5 w-2 bg-[#7dff8a]/80" />
         </div>
       );
     case "material":
@@ -126,13 +126,13 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
       );
     case "matrix":
       return (
-        <div className={clsx(base, "p-3 font-mono text-[calc(9px*var(--ts))] leading-[1.45] text-[#7dff8a]")} style={{ backgroundColor: "#05080a" }}>
+        <div className={clsx(base, "p-3 font-mono text-[calc(10px*var(--ts))] leading-[1.45] text-[#7dff8a]")} style={{ backgroundColor: "#05080a" }}>
           <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(125,255,138,.12)_1px,transparent_1px)] [background-size:100%_6px]" />
           <div className="relative flex justify-between">
-            <span>01</span><span className="opacity-40">10</span><span>11</span>
+            <span>01</span><span className="opacity-90">10</span><span>11</span>
           </div>
           <div className="relative mt-1 text-[#b9ffc0]">WAKE UP</div>
-          <div className="relative mt-0.5 opacity-60">follow the white rabbit_</div>
+          <div className="relative mt-0.5 opacity-80">follow the white rabbit_</div>
           <div className="absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full bg-[#7dff8a] shadow-[0_0_10px_#7dff8a]" />
         </div>
       );
@@ -142,7 +142,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,#2b4a5a_0%,#0b1216_55%,#06090b_100%)]" />
           <div className="absolute left-1/2 top-[38%] h-[1px] w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#9fe8ff] to-transparent opacity-70" />
           <div className="absolute left-1/2 top-[38%] h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9fe8ff]/40 bg-[#9fe8ff]/10 blur-[1px]" />
-          <div className="absolute bottom-2 left-3 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.24em] text-[#9fe8ff]/80">vector / 04</div>
+          <div className="absolute bottom-2 left-3 rounded bg-[#06090b] px-1.5 py-0.5 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.24em] text-[#9fe8ff]">vector / 04</div>
           <div className="absolute right-3 top-2 h-1 w-8 bg-[#9fe8ff]/60" />
         </div>
       );
@@ -153,7 +153,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
           <div className="absolute bottom-5 right-0 h-12 w-20 rotate-[10deg] bg-[#00e5ff]/15 blur-md" />
           <div className="relative text-[calc(13px*var(--ts))] font-black uppercase leading-none tracking-[-0.04em] text-[#f5e9ff] [text-shadow:2px_0_#ff2e88,-2px_0_#00e5ff]">neon<br />error</div>
           <div className="relative mt-2 h-[1px] w-2/3 bg-[#00e5ff]/70" />
-          <div className="relative mt-1 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.2em] text-[#ff2e88]">sector 7 // 0x2f</div>
+          <div className="relative mt-1 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.2em] text-[#ff5aa2]">sector 7 // 0x2f</div>
         </div>
       );
     case "retro":
@@ -162,7 +162,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
           <div className="font-serif text-[calc(26px*var(--ts))] leading-none text-[#3b2a1a]">Aa</div>
           <div>
             <div className="h-[2px] w-full bg-[#b34a2a]" />
-            <div className="mt-1 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.18em] text-[#6b4d33]">slow press / 1974</div>
+            <div className="mt-1 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.18em] text-[#4c3622]">slow press / 1974</div>
           </div>
           <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#3b2a1a_0.5px,transparent_0.5px)] [background-size:3px_3px]" />
         </div>
@@ -186,7 +186,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
           <div className="absolute inset-x-0 top-0 h-[14%] bg-black" />
           <div className="absolute inset-x-0 bottom-0 h-[14%] bg-black" />
           <div className="absolute left-1/2 top-[52%] h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ffe6b8] blur-[2px]" />
-          <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.28em] text-black/70">take 03</div>
+          <div className="absolute bottom-[20%] left-1/2 -translate-x-1/2 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.28em] text-black/80">take 03</div>
         </div>
       );
     case "holographic":
@@ -194,7 +194,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
         <div className={clsx(base, "flex items-center justify-center")} style={{ backgroundColor: "#0c0c12" }}>
           <div className="absolute inset-0 bg-[conic-gradient(from_200deg_at_50%_50%,#ff8ad8_0%,#8ad8ff_18%,#b8ff8a_36%,#fff08a_54%,#ff8ad8_72%,#8ad8ff_100%)] opacity-45 blur-xl" />
           <div className="relative h-14 w-24 rounded-lg border border-white/50 bg-[linear-gradient(130deg,rgba(255,255,255,.55),rgba(255,255,255,.05)_35%,rgba(255,255,255,.35)_60%,rgba(255,255,255,.08))] shadow-[0_10px_30px_-12px_rgba(255,138,216,.8)] backdrop-blur-sm" />
-          <div className="absolute bottom-2 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.24em] text-white/70">foil / 02</div>
+          <div className="absolute bottom-2 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.24em] text-white">foil / 02</div>
         </div>
       );
     case "swiss":
@@ -203,7 +203,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
           <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(#111_1px,transparent_1px),linear-gradient(90deg,#111_1px,transparent_1px)] [background-size:20px_20px]" />
           <div className="relative text-[calc(24px*var(--ts))] font-bold leading-[0.85] tracking-[-0.06em] text-[#111]">Neue<br />Ordnung</div>
           <div className="relative mt-2 h-3 w-3 bg-[#d0342c]" />
-          <div className="absolute bottom-2 right-3 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.16em] text-[#111]/60">grid 12 / 1961</div>
+          <div className="absolute bottom-2 right-3 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.16em] text-[#111]/80">grid 12 / 1961</div>
         </div>
       );
     case "y2k":
@@ -211,7 +211,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
         <div className={clsx(base, "flex items-center justify-center")} style={{ background: "linear-gradient(160deg,#061a4a,#0b6cff 55%,#8fd6ff)" }}>
           <div className="absolute h-16 w-16 rounded-full border border-white/60 bg-[radial-gradient(circle_at_32%_28%,#ffffff_0%,#c9e6ff_18%,#5b8fd6_48%,#1b2f6b_100%)] shadow-[0_8px_24px_rgba(0,0,0,.45)]" />
           <div className="absolute right-2 top-2 h-4 w-4 rounded-full border border-white/50 bg-white/25 backdrop-blur-sm" />
-          <div className="absolute bottom-2 left-3 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.2em] text-white/80">online / 2000</div>
+          <div className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.2em] text-white">online / 2000</div>
           <div className="absolute left-2 top-1/2 h-6 w-6 rounded-full border border-white/40 bg-white/10" />
         </div>
       );
@@ -247,7 +247,7 @@ export function StyleSwatch({ id, className }: { id: string; className?: string 
             <div className="h-1.5 w-16 rounded-full bg-[#1d1d1f]/70" />
             <div className="mt-1.5 h-1 w-24 rounded-full bg-[#1d1d1f]/25" />
           </div>
-          <div className="absolute bottom-2 left-3 font-mono text-[calc(8px*var(--ts))] uppercase tracking-[0.16em] text-[#1d1d1f]/50">clarity / space</div>
+          <div className="absolute bottom-2 left-3 font-mono text-[calc(9px*var(--ts))] uppercase tracking-[0.16em] text-[#1d1d1f]/80">clarity / space</div>
         </div>
       );
     default:

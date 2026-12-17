@@ -435,7 +435,7 @@ export function PageHelp({ pathname }: { pathname: string }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label={en ? "Need help? Open this page's explanation" : "Precisas de ajuda? Abrir a explicação desta página"}
-        className="glass-chip ml-auto flex h-11 items-center gap-1.5 rounded-full border border-line px-3.5 text-[calc(13px*var(--ts))] font-medium text-fg-muted shadow-lg transition hover:border-accent/40 hover:text-fg"
+        className="glass-chip ml-auto flex h-11 items-center gap-1.5 rounded-full border border-line-strong px-3.5 text-[calc(13px*var(--ts))] font-medium text-fg shadow-lg transition hover:border-accent/40 hover:text-fg"
       >
         <HelpCircle size={16} className="text-accent" />
         <span className="hidden sm:inline">{en ? "Need help?" : "Precisas de ajuda?"}</span>

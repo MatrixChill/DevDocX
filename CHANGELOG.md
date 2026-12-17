@@ -7,6 +7,54 @@ for the application (`0.x` until a stable `1.0`).
 
 ### Changed
 
+- First real-user feedback pass, applied across the platform:
+  - **Legibility and contrast:** secondary text tokens raised in all three themes
+    (`--fg-muted`, `--fg-faint`), stronger focus rings, `prefers-contrast: more` support,
+    theme-aware select chevrons, and larger, clearer text in the assistant (answers 15.5 px,
+    main descriptions 15–16 px, wider line measure, bigger cards, inputs, labels and touch
+    targets).
+  - **Colour coherence:** removed per-section hues from the route light and the click veil
+    (including the copper/yellow veil on `/design`); every route now uses the Matrix accent
+    family. Fixed fixed-light text and colours in the design-lab previews and the paper-theme
+    studio buttons.
+  - **Assistant clarity:** plain-language descriptions of what it does, clearer per-visitor,
+    service and token limits, localized EN strings (compare, create plan, fallback, cancel),
+    improved local-search and 429/limit messages with the exact limit and next step, and a
+    plain-language rule in the system prompt.
+  - **Autonomous evaluation:** new `npm run audit:experience` script checks rendered WCAG AA
+    contrast on six key pages in all three themes and colour-coherence invariants; 3,903 text
+    elements checked, 0 failures, 969 over gradients/images counted as unmeasured, coherence
+    pass (report in `docs/visual-audit/experience.json`).
+- Visual review before publishing (2026-12-17):
+  - **Rendered-pixel contrast:** audit of 33 states (`ink`, `paper`, `amoled` × desktop/mobile)
+    on `/`, `/explore`, `/design`, `/library`, `/assistant`, `/effects` and `/lab/glass`
+    comparing a text-visible frame with a text-hidden frame: 159 failures before → **0
+    failures** after (9,009 elements measured, 2,790 over gradients/images/canvas/Liquid Glass,
+    141 unmeasured). Fixed dark label chips and glass panels in demos, dark preview stages for
+    library palettes, readable world counts/study notes, kickers, breadcrumbs, help bubble,
+    spatial title plate/overline/material labels, accent badges and the y2k/matrix/futurism
+    swatch labels.
+  - **Local identity:** per-route `--area-accent` tokens (copper for design, cyan for effects,
+    lime for catalogue, etc.) with darker paper overrides; hero gradients, hairlines and
+    kickers use the local hue, while the route light, click veil and primary actions stay
+    Matrix green. Library worlds keep their own palettes.
+  - **Assistant:** 15.5 px prose, 15 px suggestions/input, 14 px cards/sidebar; auto-scroll now
+    stops at the start of the answer instead of jumping to the bottom; new “O que faz” card;
+    clearer limits (shared vs per-instance counter) and “O que não faz”; neutral badge in local
+    mode; readable chip behind the provider note.
+  - **Liquid Glass fix:** removed manual `-webkit-backdrop-filter` declarations so the CSS
+    build emits both prefixed and unprefixed forms; Chromium now applies the blur on
+    `.glass-panel`, `.glass-chip`, `.ddx-glass` and `.ddx-glass-panel` (verified computed
+    `blur(22px) saturate(1.55)`).
+  - **Interaction fix:** facet popovers focus with `preventScroll`, so opening Price no longer
+    jumps the catalogue by 160 px (filter-facet E2E).
+  - **Verification:** TypeScript 0, ESLint 0, Vitest 699/699 (93 files), production build exit 0,
+    `audit:experience` 18 states / 0 failures / coherence pass, `audit:visual`-style effects check
+    pass (hover, focus ring, green veil, reduced motion, reduced quality, glass slider),
+    local performance parity before/after (home JS 396.9→396.8 kB, total 714→715 kB, LCP
+    252→276 ms second run). Published production is slower on the same browser because of the
+    host/network (LCP 512–784 ms; home JS 593.5 kB, total 902 kB). Playwright Chromium
+    204/204 passed (3.7 min, including filter-facet after the preventScroll fix).
 - Activated the Groq-backed AI assistant in the public beta with zero-cost layered controls:
   Vercel Bot Protection `Challenge`, Vercel WAF rule of 8 requests/60 s per IP on
   `POST /api/chat`, atomic app limits (4/10 min and 12/day per IP; 2/min and 75/day global;
@@ -41,6 +89,11 @@ for the application (`0.x` until a stable `1.0`).
   (`X-Vercel-Mitigated: deny`).
 - Playwright Chromium on the local production build: **204/204** (3.4 min), including 4/4
   focused assistant tests (no provider, provider failure, daily quota fallback, mobile status).
+- Experience audit after the feedback pass (2026-12-16, production build on 127.0.0.1:3115):
+  TypeScript 0, ESLint 0, Vitest 699/699, build exit 0; 4/4 focused assistant E2E passed;
+  `experience-audit` measured 4,053 text elements across ink/paper/amoled on `/`, `/explore`,
+  `/design`, `/library`, `/assistant`, `/settings`: 0 contrast failures (1,023 elements over
+  gradients/images reported as unmeasured, not as passes); colour coherence pass.
 
 ## 0.69.0 — 2026-12-15
 

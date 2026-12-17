@@ -13,22 +13,6 @@ import { useEffect, useState } from "react";
  * reduced/off graphics level, and never intercepts a click.
  */
 
-const TONES: Record<string, string> = {
-  effects: "atlas",
-  design: "copper",
-  vision: "lime",
-  skills: "emerald",
-  workspace: "teal",
-  nexus: "cyan",
-  assistant: "matrix",
-  tutorials: "leaf",
-  collections: "gold",
-  library: "matrix",
-  explore: "matrix",
-  prompts: "lime",
-  video: "cyan",
-};
-
 const DESTINATIONS: Record<string, { code: string; word: string }> = {
   "": { code: "ROOT // SIGNAL", word: "SIGNAL" },
   library: { code: "LIBRARY // OBJECTS", word: "LIBRARY" },
@@ -50,7 +34,7 @@ const PARTICLES = Array.from({ length: 11 }, (_, index) => ({
   delay: index * 22,
 }));
 
-type Veil = { x: number; y: number; tone: string; key: number; section: string };
+type Veil = { x: number; y: number; key: number; section: string };
 
 export function RouteVeil() {
   const [veil, setVeil] = useState<Veil | null>(null);
@@ -81,7 +65,7 @@ export function RouteVeil() {
       if (document.documentElement.dataset.focus === "on") return;
 
       const section = url.pathname.split("/")[1] ?? "";
-      setVeil({ x: event.clientX, y: event.clientY, tone: TONES[section] ?? "matrix", key: Date.now(), section });
+      setVeil({ x: event.clientX, y: event.clientY, key: Date.now(), section });
       window.clearTimeout(timer);
       timer = window.setTimeout(() => setVeil(null), 660);
     };
@@ -105,7 +89,7 @@ export function RouteVeil() {
   } as CSSProperties;
 
   return (
-    <div key={veil.key} className="route-veil" data-tone={veil.tone} style={style} aria-hidden="true">
+    <div key={veil.key} className="route-veil" style={style} aria-hidden="true">
       <span className="route-veil__wash" />
       <span className="route-veil__mask">
         {Array.from({ length: 12 }, (_, index) => (

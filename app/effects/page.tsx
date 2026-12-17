@@ -179,7 +179,7 @@ export default async function EffectsPage({
           <h1 className="display mt-4 max-w-[24ch] text-[calc(38px*var(--ts))] leading-[1.02] sm:text-[calc(52px*var(--ts))]">
             <RevealText text={copy.title} accent={copy.accent} />
           </h1>
-          <p className="mt-4 max-w-[68ch] text-[calc(13.5px*var(--ts))] leading-relaxed text-fg-muted">
+          <p className="mt-4 max-w-[68ch] text-[calc(16px*var(--ts))] leading-relaxed text-fg-muted">
             {copy.intro}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -189,16 +189,16 @@ export default async function EffectsPage({
             >
               {copy.openPlayground} <ArrowUpRight size={13} />
             </Link>
-            <span className="text-[calc(12.5px*var(--ts))] text-fg-muted">
+            <span className="text-[calc(14px*var(--ts))] text-fg-muted">
               {copy.playgroundNote}
             </span>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-accent/25 bg-accent/[0.05] px-3.5 py-3">
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[calc(10.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+              <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-muted">
                 {copy.labKicker}
               </p>
-              <p className="mt-1 text-[calc(12.5px*var(--ts))] leading-relaxed text-fg-muted">{copy.labNote}</p>
+              <p className="mt-1 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{copy.labNote}</p>
             </div>
             <Link
               href="/effects/lab"
@@ -222,7 +222,7 @@ export default async function EffectsPage({
               {copy.intentsTitle}
             </h2>
           </div>
-          <p className="max-w-[46ch] text-[calc(12.5px*var(--ts))] leading-relaxed text-fg-muted">
+          <p className="max-w-[46ch] text-[calc(15px*var(--ts))] leading-relaxed text-fg-muted">
             {copy.intentsIntro}
           </p>
         </div>
@@ -242,10 +242,10 @@ export default async function EffectsPage({
                 }`}
               >
                 <span className="flex items-start justify-between gap-2">
-                  <span className="text-[calc(12.5px*var(--ts))] font-medium leading-snug">{intentQuestion(entry.id, entry.question)}</span>
+                  <span className="text-[calc(14px*var(--ts))] font-medium leading-snug">{intentQuestion(entry.id, entry.question)}</span>
                   <ArrowUpRight size={12} className="mt-0.5 shrink-0 text-fg-faint transition group-hover:text-accent" />
                 </span>
-                <span className="mt-2 block font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.1em] text-fg-faint">
+                <span className="mt-2 block font-mono text-[calc(12.5px*var(--ts))] uppercase tracking-[0.1em] text-fg-muted">
                   {entry.effectIds.length} {entry.effectIds.length === 1 ? copy.count : copy.countPlural}
                 </span>
               </Link>
@@ -265,12 +265,12 @@ export default async function EffectsPage({
               name="q"
               defaultValue={query}
               placeholder={copy.searchPlaceholder}
-              className="w-full bg-transparent text-[calc(13px*var(--ts))] outline-none placeholder:text-fg-faint"
+              className="w-full bg-transparent text-[calc(15px*var(--ts))] outline-none placeholder:text-fg-muted"
             />
           </div>
           <button
             type="submit"
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-accent px-3 text-[calc(12.5px*var(--ts))] font-semibold text-accent-ink transition hover:brightness-105"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-accent px-3 text-[calc(14px*var(--ts))] font-semibold text-accent-ink transition hover:brightness-105"
           >
             {copy.searchAction} <ArrowUpRight size={12} />
           </button>
@@ -289,7 +289,7 @@ export default async function EffectsPage({
                 <h2 className="display mt-1.5 text-[calc(21px*var(--ts))] leading-snug">
                   {query ? `“${query}”` : intent ? intentQuestion(intent.id, intent.question) : null}
                 </h2>
-                <p className="mt-1.5 max-w-[68ch] text-[calc(12.5px*var(--ts))] leading-relaxed text-fg-muted">
+                <p className="mt-1.5 max-w-[68ch] text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
                   {query
                     ? en
                       ? `${filtered.length} ${filtered.length === 1 ? "demonstration matches" : "demonstrations match"}. If you cannot find what you wanted, try one of the sentences above.`
@@ -297,7 +297,7 @@ export default async function EffectsPage({
                     : intent ? intentWhy(intent.id, intent.why) : null}
                 </p>
               </div>
-              <Link href="/effects" className="text-[calc(12px*var(--ts))] text-fg-muted underline underline-offset-2 hover:text-fg">
+              <Link href="/effects" className="text-[calc(13.5px*var(--ts))] text-fg-muted underline underline-offset-2 hover:text-fg">
                 {copy.clear}
               </Link>
             </div>
@@ -305,16 +305,16 @@ export default async function EffectsPage({
             {intent && intentCombination.length === 2 && (
               <div className="mt-3 grid gap-2 border-t border-line/70 pt-3 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+                  <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-muted">
                     {copy.combination}
                   </p>
-                  <p className="mt-1 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+                  <p className="mt-1 text-[calc(13.5px*var(--ts))] leading-relaxed text-fg-muted">
                     {en ? EFFECT_INTENT_COPY[intent.id]?.combination ?? intent.combination.why : intent.combination.why}
                   </p>
                   <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
                     {intentCombination.map((effect) =>
                       effect ? (
-                        <Link key={effect.id} href={`/effects/${effect.id}`} className="text-[calc(12px*var(--ts))] text-accent hover:underline">
+                        <Link key={effect.id} href={`/effects/${effect.id}`} className="text-[calc(13px*var(--ts))] text-accent hover:underline">
                           {effectName(effect.id, effect.name)}
                         </Link>
                       ) : null,
@@ -342,13 +342,13 @@ export default async function EffectsPage({
                 </div>
                 {intentRecipes.length > 0 && (
                   <div>
-                    <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+                    <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-muted">
                       {copy.withRecipes}
                     </p>
                     <ul className="mt-1 space-y-1">
                       {intentRecipes.map((recipe) => (
                         <li key={recipe.id}>
-                          <Link href={`/design/recipes#${recipe.id}`} className="text-[calc(12px*var(--ts))] text-fg-muted hover:text-accent hover:underline">
+                          <Link href={`/design/recipes#${recipe.id}`} className="text-[calc(13px*var(--ts))] text-fg-muted hover:text-accent hover:underline">
                             {recipe.title} · <span className="text-fg-faint">{recipe.intent}</span>
                           </Link>
                         </li>
@@ -390,7 +390,7 @@ export default async function EffectsPage({
         </div>
         )}
 
-        <p className="mt-5 font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+        <p className="mt-5 font-mono text-[calc(13px*var(--ts))] uppercase tracking-[0.12em] text-fg-muted">
           {filtered.length} {filtered.length === 1 ? copy.count : copy.countPlural} · {copy.lazy}
         </p>
 
@@ -417,11 +417,11 @@ export default async function EffectsPage({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="text-[calc(13.5px*var(--ts))] font-semibold leading-snug">{effectName(effect.id, effect.name)}</h2>
-                    <p className="mt-0.5 text-[calc(12px*var(--ts))] text-fg-faint">{familyLabel(effect.family)}</p>
+                    <p className="mt-0.5 text-[calc(12.5px*var(--ts))] text-fg-muted">{familyLabel(effect.family)}</p>
                   </div>
                   <ArrowUpRight size={12} className="mt-0.5 shrink-0 text-fg-faint transition group-hover:text-accent" />
                 </div>
-                <p className="mt-2 line-clamp-3 flex-1 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+                <p className="mt-2 line-clamp-3 flex-1 text-[calc(13.5px*var(--ts))] leading-relaxed text-fg-muted">
                   {effectSummary(effect.id, effect.summary)}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-2.5">
@@ -449,13 +449,13 @@ export default async function EffectsPage({
                     href={`/design/recipes#${recipe.id}`}
                     className="group rounded-xl border border-line bg-surface/50 p-3.5 transition hover:border-accent/40"
                   >
-                    <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+                    <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-muted">
                       {recipe.intent}
                     </p>
                     <p className="mt-1.5 text-[calc(13px*var(--ts))] font-medium leading-snug group-hover:text-accent">
                       {recipe.title}
                     </p>
-                    <p className="mt-1.5 line-clamp-2 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+                    <p className="mt-1.5 line-clamp-2 text-[calc(13.5px*var(--ts))] leading-relaxed text-fg-muted">
                       {recipe.summary}
                     </p>
                     <p className="mt-2.5 flex flex-wrap gap-x-2 gap-y-1 border-t border-line pt-2 font-mono text-[calc(11.5px*var(--ts))] text-fg-faint">
@@ -471,7 +471,7 @@ export default async function EffectsPage({
 
         <div className="mt-8 flex items-start gap-3 rounded-lg border border-line bg-surface p-4">
           <SlidersHorizontal size={15} className="mt-0.5 shrink-0 text-fg-faint" />
-          <p className="text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+          <p className="text-[calc(13.5px*var(--ts))] leading-relaxed text-fg-muted">
             {copy.footer}
           </p>
         </div>

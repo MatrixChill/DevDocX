@@ -291,7 +291,7 @@
 .ics-btn--primary {
   border-color: transparent;
   background: var(--accent);
-  color: #06110a;
+  color: var(--accent-ink);
   font-weight: 600;
 }
 
@@ -501,7 +501,7 @@
 .ics-search button {
   border-radius: 5px;
   background: var(--accent);
-  color: #06110a;
+  color: var(--accent-ink);
   padding: 4px 8px;
   font-size: calc(10.5px * var(--ts));
   font-weight: 600;
@@ -609,7 +609,7 @@
   line-height: 1;
 }
 
-.ics-card__compare.is-on { border-color: var(--accent); background: var(--accent); color: #06110a; }
+.ics-card__compare.is-on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 
 .ics-pagination {
   display: flex;

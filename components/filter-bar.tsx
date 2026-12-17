@@ -331,7 +331,8 @@ function Facet({
   // focus back on the control that opened it.
   useEffect(() => {
     if (!open) return;
-    panel.current?.focus();
+    // Opening a facet must not scroll the sticky filter row or the page.
+    panel.current?.focus({ preventScroll: true });
   }, [open]);
 
   const close = () => {

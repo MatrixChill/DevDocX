@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-17T08:27:44.008Z",
+  "base": "http://127.0.0.1:3115",
+  "coherence": {
+    "passed": true,
+    "issues": []
+  },
+  "pages": [
+    {
+      "theme": "ink",
+      "path": "/",
+      "name": "home",
+      "checked": 156,
+      "unmeasured": 121,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "ink",
+      "path": "/explore",
+      "name": "explore",
+      "checked": 233,
+      "unmeasured": 49,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "ink",
+      "path": "/design",
+      "name": "design",
+      "checked": 222,
+      "unmeasured": 25,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "ink",
+      "path": "/library",
+      "name": "library",
+      "checked": 516,
+      "unmeasured": 74,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "ink",
+      "path": "/assistant",
+      "name": "assistant",
+      "checked": 59,
+      "unmeasured": 30,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "ink",
+      "path": "/settings",
+      "name": "settings",
+      "checked": 115,
+      "unmeasured": 24,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "paper",
+      "path": "/",
+      "name": "home",
+      "checked": 156,
+      "unmeasured": 121,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "paper",
+      "path": "/explore",
+      "name": "explore",
+      "checked": 233,
+      "unmeasured": 49,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "paper",
+      "path": "/design",
+      "name": "design",
+      "checked": 222,
+      "unmeasured": 25,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "paper",
+      "path": "/library",
+      "name": "library",
+      "checked": 516,
+      "unmeasured": 74,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "paper",
+      "path": "/assistant",
+      "name": "assistant",
+      "checked": 59,
+      "unmeasured": 30,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "paper",
+      "path": "/settings",
+      "name": "settings",
+      "checked": 115,
+      "unmeasured": 24,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "amoled",
+      "path": "/",
+      "name": "home",
+      "checked": 156,
+      "unmeasured": 121,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "amoled",
+      "path": "/explore",
+      "name": "explore",
+      "checked": 233,
+      "unmeasured": 49,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "amoled",
+      "path": "/design",
+      "name": "design",
+      "checked": 222,
+      "unmeasured": 25,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "amoled",
+      "path": "/library",
+      "name": "library",
+      "checked": 516,
+      "unmeasured": 74,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "amoled",
+      "path": "/assistant",
+      "name": "assistant",
+      "checked": 59,
+      "unmeasured": 30,
+      "failures": [],
+      "failureCount": 0
+    },
+    {
+      "theme": "amoled",
+      "path": "/settings",
+      "name": "settings",
+      "checked": 115,
+      "unmeasured": 24,
+      "failures": [],
+      "failureCount": 0
+    }
+  ]
+}

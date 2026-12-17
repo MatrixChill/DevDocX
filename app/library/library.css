@@ -51,7 +51,7 @@
   max-width: 62ch;
   margin: 20px 0 0;
   color: var(--fg-muted);
-  font-size: clamp(14px, 1.3vw, 16px);
+  font-size: clamp(15px, 1.3vw, 16px);
   line-height: 1.65;
 }
 
@@ -597,7 +597,7 @@
   overflow: hidden;
   margin: 9px 0 0;
   color: var(--fg-muted);
-  font-size: calc(12px * var(--ts));
+  font-size: calc(13px * var(--ts));
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -605,7 +605,7 @@
 
 .library-grid.is-compact .library-card__description {
   -webkit-line-clamp: 2;
-  font-size: calc(11px * var(--ts));
+  font-size: calc(12px * var(--ts));
 }
 
 .library-card__original {
@@ -887,6 +887,7 @@
 }
 
 .library-world {
+  --world-text: color-mix(in oklab, var(--world-accent, var(--accent)) 62%, var(--fg));
   position: relative;
   display: flex;
   min-width: 0;
@@ -915,21 +916,21 @@
   border-radius: 9px;
   border: 1px solid color-mix(in oklab, var(--world-accent, var(--accent)) 40%, transparent);
   background: color-mix(in oklab, var(--world-accent, var(--accent)) 12%, transparent);
-  color: var(--world-accent, var(--accent));
+  color: var(--world-text);
   font-family: var(--mono);
   font-size: 13px;
 }
 
 .library-world__title {
   margin-top: 2px;
-  font-size: calc(14.5px * var(--ts));
+  font-size: calc(15px * var(--ts));
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--fg);
 }
 
 .library-world__intro {
-  font-size: calc(12px * var(--ts));
+  font-size: calc(13.5px * var(--ts));
   line-height: 1.5;
   color: var(--fg-muted);
 }
@@ -941,14 +942,18 @@
   justify-content: space-between;
   gap: 8px;
   font-family: var(--mono);
-  font-size: calc(10px * var(--ts));
+  font-size: calc(11px * var(--ts));
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg-faint);
 }
 
+[data-theme="paper"] .library-world {
+  --world-text: color-mix(in oklab, var(--world-accent, var(--accent)) 28%, var(--fg));
+}
+
 .library-world__count strong {
-  color: var(--world-accent, var(--accent));
+  color: var(--world-text);
   font-weight: 600;
 }
 
@@ -1000,6 +1005,11 @@
 
 .world-page {
   --world-accent: var(--accent);
+  --world-text: color-mix(in oklab, var(--world-accent) 62%, var(--fg));
+}
+
+[data-theme="paper"] .world-page {
+  --world-text: color-mix(in oklab, var(--world-accent) 28%, var(--fg));
 }
 
 .world-hero {
@@ -1046,7 +1056,7 @@
   font-size: calc(10.5px * var(--ts));
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--world-accent);
+  color: var(--world-text);
 }
 
 .world-hero h1 {
@@ -1062,7 +1072,7 @@
 .world-hero p {
   margin-top: 10px;
   max-width: 68ch;
-  font-size: calc(14.5px * var(--ts));
+  font-size: calc(16px * var(--ts));
   line-height: 1.6;
   color: var(--fg-muted);
 }
@@ -1123,7 +1133,7 @@
   font-size: calc(10px * var(--ts));
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--world-accent);
+  color: var(--world-text);
 }
 
 .world-shelf {
@@ -1182,7 +1192,7 @@
 
 .library-worlds-hint {
   margin-top: 3px;
-  font-size: calc(12.5px * var(--ts));
+  font-size: calc(14px * var(--ts));
   color: var(--fg-muted);
 }
 
@@ -1538,15 +1548,15 @@
   max-width: calc(100% - 84px);
   overflow: hidden;
   padding: 2px 5px;
-  border-radius: 3px;
-  background: color-mix(in oklab, var(--bg-deep) 78%, transparent);
-  color: var(--fg-faint);
+  border: 1px solid rgba(242, 255, 245, 0.18);
+  border-radius: 4px;
+  background: rgb(5 12 8 / 0.94);
+  color: #f2fff5;
   font-family: var(--mono);
-  font-size: calc(8px * var(--ts));
-  line-height: 1.5;
+  font-size: calc(9px * var(--ts));
+  line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
-  backdrop-filter: blur(4px);
 }
 
 /* Reference websites: our composition study, never a screenshot. */

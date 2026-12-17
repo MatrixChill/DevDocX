@@ -498,7 +498,7 @@
 .home-head p {
   max-width: 56ch;
   color: var(--fg-muted);
-  font-size: calc(14px * var(--ts));
+  font-size: calc(15px * var(--ts));
   line-height: 1.55;
 }
 
@@ -564,7 +564,7 @@
   margin-top: 8px;
   overflow: hidden;
   color: var(--fg-muted);
-  font-size: calc(13px * var(--ts));
+  font-size: calc(14px * var(--ts));
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -572,7 +572,7 @@
 
 .home-feature--lead .home-feature__summary {
   max-width: 44ch;
-  font-size: calc(15px * var(--ts));
+  font-size: calc(16px * var(--ts));
   -webkit-line-clamp: 3;
 }
 
@@ -1451,7 +1451,6 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
   background: var(--stage-surface);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--stage-sheen) 18%, transparent);
   backdrop-filter: blur(9px) saturate(130%);
-  -webkit-backdrop-filter: blur(9px) saturate(130%);
   pointer-events: none;
   font-family: var(--font-code), monospace;
   font-size: calc(11.5px * var(--ts));
@@ -1521,7 +1520,7 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
   align-items: center;
   gap: 7px;
   margin: 0;
-  color: var(--stage-accent);
+  color: color-mix(in oklab, var(--stage-accent) 72%, var(--stage-fg));
   font-family: var(--font-mono);
   font-size: calc(9.5px * var(--ts));
   letter-spacing: 0.11em;
@@ -1550,8 +1549,18 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
 
 .spatial-title__word {
   display: block;
-  color: var(--accent);
+  color: color-mix(in oklab, var(--accent) 78%, var(--stage-fg));
   animation: spatial-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* On dark stages the green word can cross bright particles; a compact dark
+   plate keeps the contrast stable in both desktop and mobile crops. */
+html:not([data-theme="paper"]) .spatial-title__word {
+  width: fit-content;
+  margin-left: -0.12em;
+  padding: 0 0.12em 0.04em;
+  border-radius: 0.12em;
+  background: color-mix(in srgb, var(--stage-bg-deep) 78%, transparent);
 }
 
 @keyframes spatial-word {
@@ -1730,7 +1739,6 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
     inset 0 -18px 30px color-mix(in srgb, var(--stage-accent) 18%, transparent),
     0 24px 42px -24px var(--stage-shadow);
   backdrop-filter: blur(12px) saturate(170%);
-  -webkit-backdrop-filter: blur(12px) saturate(170%);
   transform: rotate(-7deg);
   pointer-events: auto;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
@@ -1764,7 +1772,7 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
   position: absolute;
   inset-inline: 0;
   bottom: 7px;
-  color: var(--stage-muted);
+  color: var(--stage-fg);
   font-family: var(--font-mono);
   font-size: calc(9.5px * var(--ts));
   letter-spacing: 0.06em;
@@ -2156,7 +2164,7 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
     transparent 0deg,
     color-mix(in srgb, var(--accent) 18%, transparent) 24deg,
     transparent 54deg,
-    color-mix(in srgb, #7ae8ff 12%, transparent) 86deg,
+    color-mix(in srgb, var(--accent-2) 14%, transparent) 86deg,
     transparent 128deg,
     color-mix(in srgb, var(--accent) 15%, transparent) 190deg,
     transparent 250deg
@@ -2268,8 +2276,8 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
 
 .matrix-ambience[data-mode="signal"] .matrix-ambience__wash {
   background:
-    radial-gradient(38% 40% at 88% 6%, color-mix(in srgb, #62e6c0 10%, transparent), transparent 72%),
-    radial-gradient(34% 38% at 12% 78%, color-mix(in srgb, #6fe6ff 7%, transparent), transparent 74%);
+    radial-gradient(38% 40% at 88% 6%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%),
+    radial-gradient(34% 38% at 12% 78%, color-mix(in srgb, var(--accent-2) 8%, transparent), transparent 74%);
 }
 
 .matrix-ambience[data-mode="archive"] { opacity: 0.72; }
@@ -2314,7 +2322,7 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
 .matrix-ambience[data-mode="signal"] .matrix-ambience__columns i {
   background: repeating-linear-gradient(
     180deg,
-    color-mix(in srgb, #7fffc0 44%, transparent) 0 2px,
+    color-mix(in srgb, var(--accent) 44%, transparent) 0 2px,
     transparent 2px 9px
   );
 }
@@ -2382,7 +2390,6 @@ html.ddx-palette-open .app-content [style*="view-transition-name"] {
   background: color-mix(in srgb, var(--stage-glass) 92%, transparent);
   box-shadow: inset 0 1px 0 var(--stage-sheen), 0 14px 32px -24px var(--stage-shadow);
   backdrop-filter: blur(10px) saturate(120%);
-  -webkit-backdrop-filter: blur(10px) saturate(120%);
   pointer-events: auto;
 }
 

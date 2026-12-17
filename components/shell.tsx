@@ -526,7 +526,7 @@ function Breadcrumbs({ pathname, commands, locale }: { pathname: string; command
 
   return (
     <nav aria-label={locale === "en" ? "Breadcrumb" : "Breadcrumb"} className="mx-auto max-w-[1180px] px-5 pt-4">
-      <ol className="flex flex-wrap items-center gap-1.5 text-[calc(12.5px*var(--ts))] text-fg-faint">
+      <ol className="flex flex-wrap items-center gap-1.5 text-[calc(12.5px*var(--ts))] text-fg-muted">
         <li>
           <Link href="/" className="inline-flex items-center gap-1 hover:text-fg">
             <Home size={12} /> {locale === "en" ? "Home" : "Início"}
@@ -536,9 +536,9 @@ function Breadcrumbs({ pathname, commands, locale }: { pathname: string; command
           const last = index === crumbs.length - 1;
           return (
             <li key={crumb.href} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className="text-fg-faint/60">/</span>
+              <span aria-hidden="true" className="text-fg-faint">/</span>
               {last ? (
-                <span aria-current="page" className="text-fg-muted">{crumb.label}</span>
+                <span aria-current="page" className="text-fg">{crumb.label}</span>
               ) : (
                 <Link href={crumb.href} className="hover:text-fg">{crumb.label}</Link>
               )}

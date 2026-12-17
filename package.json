@@ -22,6 +22,7 @@
     "test:e2e:chromium": "playwright test --project=chromium",
     "audit:visual": "node scripts/visual-audit.mjs",
     "audit:a11y:matrix": "node scripts/a11y-matrix.mjs",
+    "audit:experience": "node scripts/experience-audit.mjs",
     "audit:quality": "node scripts/quality-audit.mjs",
     "audit:effects": "node scripts/effect-perf-audit.mjs",
     "catalog:verify": "node scripts/verify-links.mjs",

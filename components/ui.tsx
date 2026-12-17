@@ -19,6 +19,7 @@ export function Badge({
   return (
     <span
       title={title}
+      style={tone === "accent" ? { color: "color-mix(in oklab, var(--accent) 78%, var(--fg))" } : undefined}
       className={clsx(
         "inline-flex items-center gap-1 rounded-full border px-2 py-[3px] text-[calc(12px*var(--ts))] font-medium leading-none tracking-[0.01em] whitespace-nowrap",
         tone === "neutral" && "border-line bg-surface-2 text-fg-muted",

@@ -660,7 +660,7 @@ export function IconStudio({
               <span className="ics-demo__label">{copy.button}</span>
               <div className="ics-buttons">
                 <button type="button" className="ics-btn ics-btn--primary">
-                  <Glyph data={data} size={14} color="#06110a" stroke={stroke} rotation={rotation} label="" />
+                  <Glyph data={data} size={14} color="var(--accent-ink)" stroke={stroke} rotation={rotation} label="" />
                   {copy.save}
                 </button>
                 <button type="button" className="ics-btn">

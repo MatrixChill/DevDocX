@@ -146,7 +146,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
     <div>
       <div data-route="catalogue" className="page-hero border-b border-line bg-surface/30">
         <div className="mx-auto max-w-[1120px] px-5 py-7">
-          <nav className="mb-2 flex items-center gap-1.5 text-[calc(12px*var(--ts))] text-fg-faint" aria-label="Breadcrumb">
+          <nav className="mb-2 flex items-center gap-1.5 text-[calc(12px*var(--ts))] text-fg-muted" aria-label="Breadcrumb">
             <Link href="/explore" className="hover:text-fg">
               {en ? "Catalogue" : "Catálogo"}
             </Link>
@@ -170,11 +170,11 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h1 className="page-title display text-[calc(30px*var(--ts))] leading-tight sm:text-[calc(38px*var(--ts))]">{heading}</h1>
-              <p className="mt-2 max-w-[68ch] text-[calc(13px*var(--ts))] leading-relaxed text-fg-muted">{blurb}</p>
+              <p className="mt-2 max-w-[68ch] text-[calc(16px*var(--ts))] leading-relaxed text-fg-muted">{blurb}</p>
             </div>
             <div className="text-right">
               <p className="font-mono text-[calc(26px*var(--ts))] leading-none tabular-nums">{result.total}</p>
-              <p className="mt-1 text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+              <p className="mt-1 text-[calc(12.5px*var(--ts))] uppercase tracking-[0.12em] text-fg">
                 {en ? `of ${CATALOG_STATS.total} resources` : `de ${CATALOG_STATS.total} recursos`}
               </p>
             </div>
@@ -206,10 +206,10 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
                   href={domain.href}
                   className="flex min-w-[168px] flex-col gap-0.5 rounded-md border border-line bg-surface/60 px-3 py-2 hover:border-line-strong"
                 >
-                  <span className="text-[calc(12px*var(--ts))] font-semibold text-fg">
+                  <span className="text-[calc(13.5px*var(--ts))] font-semibold text-fg">
                     {en ? domain.en : domain.pt}
                   </span>
-                  <span className="text-[calc(10.5px*var(--ts))] leading-snug text-fg-faint">{en ? domain.hintEn : domain.hint}</span>
+                  <span className="text-[calc(12px*var(--ts))] leading-snug text-fg-muted">{en ? domain.hintEn : domain.hint}</span>
                 </Link>
               ))}
             </div>
@@ -224,7 +224,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
                 <h2 id="selecao-editorial" className="display mt-1.5 text-[calc(22px*var(--ts))]">
                   {en ? "Few resources, each with a reason" : "Poucos recursos, cada um com uma razão"}
                 </h2>
-                <p className="mt-1.5 max-w-[70ch] text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+                <p className="mt-1.5 max-w-[70ch] text-[calc(15px*var(--ts))] leading-relaxed text-fg-muted">
                   {en
                     ? "One editorial choice per concrete need, not a popularity list. “Maintained by the vendor” separates what the team itself publishes from what we merely recommend."
                     : "Uma escolha editorial por necessidade concreta, não uma lista de popularidade. “Mantido pelo fornecedor” distingue o que a própria equipa publica do que apenas recomendamos."}
@@ -243,15 +243,15 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
               {editorialPicks.slice(0, 9).map(({ resource, area, basis, reason, reasonEn }) => (
                 <article key={resource.slug} className="rounded-lg border border-line bg-surface/60 p-3.5">
                   <div className="flex items-start justify-between gap-2">
-                    <Link href={`/resources/${resource.slug}`} className="text-[calc(12.5px*var(--ts))] font-semibold leading-snug hover:text-accent">
+                    <Link href={`/resources/${resource.slug}`} className="text-[calc(14px*var(--ts))] font-semibold leading-snug hover:text-accent">
                       {resource.name}
                     </Link>
-                    <span className="shrink-0 font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.1em] text-fg-faint">
+                    <span className="shrink-0 font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.1em] text-fg-muted">
                       {(en ? EDITORIAL_AREA_LABELS_EN : EDITORIAL_AREA_LABELS)[area]}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{en ? reasonEn : reason}</p>
-                  <p className="mt-2 text-[calc(11.5px*var(--ts))] uppercase tracking-[0.1em] text-fg-faint">
+                  <p className="mt-1.5 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{en ? reasonEn : reason}</p>
+                  <p className="mt-2 text-[calc(11.5px*var(--ts))] uppercase tracking-[0.1em] text-fg-muted">
                     {en ? (basis === "editorial" ? "editorial" : "maintained by the vendor") : basis}
                   </p>
                 </article>
@@ -272,7 +272,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
                 <h2 id="api-results" className="display mt-1 text-[calc(20px*var(--ts))]">
                   {en ? "APIs that meet the condition" : "APIs que cumprem a condição"}
                 </h2>
-                <p className="mt-1 max-w-[70ch] text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+                <p className="mt-1 max-w-[70ch] text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
                   {en
                     ? "Each row records the price and whether the vendor asks for a card. Entries without that documented check are not listed."
                     : "Cada ficha regista o preço e se o fornecedor exige cartão. As fichas sem essa verificação documentada não entram aqui."}
@@ -280,7 +280,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
               </div>
               <Link
                 href={`/apis?${apiIntent?.noCard ? "card=none" : ""}${apiIntent?.noCard && apiIntent.free ? "&pricing=free" : ""}`}
-                className="text-[calc(12px*var(--ts))] text-accent hover:underline"
+                className="text-[calc(13px*var(--ts))] text-accent hover:underline"
               >
                 {en ? "See all in the API Hub →" : "Ver todas no API Hub →"}
               </Link>
@@ -292,11 +292,11 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
                   href={`/apis/${api.id}`}
                   className="rounded-lg border border-line bg-surface/60 p-3 transition hover:border-accent/40"
                 >
-                  <span className="text-[calc(12.5px*var(--ts))] font-semibold text-fg">{api.name}</span>
-                  <span className="mt-1 block text-[calc(11.5px*var(--ts))] leading-relaxed text-fg-muted">
+                  <span className="text-[calc(14px*var(--ts))] font-semibold text-fg">{api.name}</span>
+                  <span className="mt-1 block text-[calc(13px*var(--ts))] leading-relaxed text-fg-muted">
                     {en ? api.summaryEn : api.summaryPt}
                   </span>
-                  <span className="mt-1.5 block font-mono text-[calc(10.5px*var(--ts))] uppercase tracking-[0.08em] text-fg-faint">
+                  <span className="mt-1.5 block font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.08em] text-fg-muted">
                     {API_CATEGORY_LABEL[api.category][locale]} · {api.pricing}
                     {" · "}
                     {api.cardRequired === "no"
@@ -310,7 +310,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
         )}
 
         {apiMatches.length > 0 && (
-          <p className="pt-5 font-mono text-[calc(11px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+          <p className="pt-5 font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-fg-muted">
             {en ? "Catalogue: tools for building APIs" : "Catálogo: ferramentas para desenvolver APIs"}
           </p>
         )}
@@ -399,7 +399,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
           </nav>
         )}
 
-        <p className="border-t border-line py-4 text-[calc(12px*var(--ts))] leading-relaxed text-fg-faint">
+        <p className="border-t border-line py-4 text-[calc(13px*var(--ts))] leading-relaxed text-fg-muted">
           {en
             ? "Price and licence are independent fields: an open-source project may require a paid API. The only popularity metrics in the catalogue live in skills, with source and date; for every other resource we do not present numbers we did not measure."
             : "Preço e licença são campos independentes: um projeto open source pode exigir uma API paga. As únicas métricas de popularidade do catálogo estão nas skills, com fonte e data; nos restantes recursos não apresentamos números que não medimos."}

@@ -189,7 +189,7 @@ export default async function DesignPage() {
           <h1 className="page-title display mt-3 max-w-[24ch] text-[calc(38px*var(--ts))] leading-[1.02] sm:text-[calc(54px*var(--ts))]">
             <RevealText text={copy.title} accent={copy.accent} />
           </h1>
-          <p className="mt-4 max-w-[66ch] text-[calc(13.5px*var(--ts))] leading-relaxed text-fg-muted">
+          <p className="mt-4 max-w-[66ch] text-[calc(16px*var(--ts))] leading-relaxed text-fg-muted">
             {copy.intro}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -207,7 +207,7 @@ export default async function DesignPage() {
             <h2 id="design-discovery" className="text-[calc(15px*var(--ts))] font-semibold">
               {locale === "en" ? "Start from what you need" : "Começa pelo que precisas"}
             </h2>
-            <p className="text-[calc(12px*var(--ts))] text-fg-faint">
+            <p className="text-[calc(13px*var(--ts))] text-fg-muted">
               {locale === "en"
                 ? "Twelve entry points, each on an existing page. No new hub."
                 : "Doze pontos de entrada, cada um numa página que já existe. Sem hub novo."}
@@ -223,11 +223,11 @@ export default async function DesignPage() {
                     className="group flex h-full flex-col gap-1 rounded-lg border border-transparent px-2.5 py-2 transition hover:border-line hover:bg-surface-2"
                   >
                     <span className="flex items-start justify-between gap-2">
-                      <span className="text-[calc(13px*var(--ts))] font-medium text-fg">{text.label}</span>
+                      <span className="text-[calc(14.5px*var(--ts))] font-medium text-fg">{text.label}</span>
                       <ArrowUpRight size={12} className="mt-0.5 shrink-0 text-fg-faint transition group-hover:text-accent" />
                     </span>
-                    <span className="text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{text.body}</span>
-                    <span className="mt-auto font-mono text-[calc(11px*var(--ts))] uppercase tracking-[0.08em] text-fg-faint">
+                    <span className="text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{text.body}</span>
+                    <span className="mt-auto font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.08em] text-fg-muted">
                       {text.preview}
                     </span>
                   </Link>
@@ -246,7 +246,7 @@ export default async function DesignPage() {
           <div>
             <p className="kicker text-accent">Effect Atlas</p>
             <p className="mt-1 text-[calc(14px*var(--ts))] font-semibold">{copy.effectTitle}</p>
-            <p className="mt-1 max-w-[62ch] text-[calc(12px*var(--ts))] text-fg-muted">
+            <p className="mt-1 max-w-[62ch] text-[calc(14px*var(--ts))] text-fg-muted">
               {copy.effectBody}
             </p>
           </div>
@@ -262,7 +262,7 @@ export default async function DesignPage() {
           <div>
             <p className="kicker text-accent">Design Recipes</p>
             <p className="mt-1 text-[calc(14px*var(--ts))] font-semibold">{copy.recipesTitle}</p>
-            <p className="mt-1 max-w-[62ch] text-[calc(12px*var(--ts))] text-fg-muted">
+            <p className="mt-1 max-w-[62ch] text-[calc(14px*var(--ts))] text-fg-muted">
               {copy.recipesBody}
             </p>
           </div>
@@ -280,7 +280,7 @@ export default async function DesignPage() {
             <p className="mt-1 text-[calc(14px*var(--ts))] font-semibold">
               {copy.componentsTitle(DESIGN_COMPONENTS.length)}
             </p>
-            <p className="mt-1 max-w-[62ch] text-[calc(12px*var(--ts))] text-fg-muted">
+            <p className="mt-1 max-w-[62ch] text-[calc(14px*var(--ts))] text-fg-muted">
               {copy.componentsBody}
             </p>
           </div>
@@ -297,7 +297,7 @@ export default async function DesignPage() {
             <div>
               <p className="kicker text-accent">Typography Studio</p>
               <p className="mt-1 text-[calc(14px*var(--ts))] font-semibold">{copy.typeTitle}</p>
-              <p className="mt-1 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{copy.typeBody}</p>
+              <p className="mt-1 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{copy.typeBody}</p>
             </div>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-[calc(12px*var(--ts))] font-semibold text-fg">
               {copy.typeCta} <ArrowUpRight size={13} />
@@ -310,7 +310,7 @@ export default async function DesignPage() {
             <div>
               <p className="kicker text-accent">Color & Gradient Studio</p>
               <p className="mt-1 text-[calc(14px*var(--ts))] font-semibold">{copy.colorTitle}</p>
-              <p className="mt-1 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{copy.colorBody}</p>
+              <p className="mt-1 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{copy.colorBody}</p>
             </div>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-[calc(12px*var(--ts))] font-semibold text-fg">
               {copy.colorCta} <ArrowUpRight size={13} />
@@ -334,12 +334,12 @@ export default async function DesignPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h2 className="text-[calc(14px*var(--ts))] font-semibold">{style.name}</h2>
-                      <p className="mt-1 line-clamp-2 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{style.tagline}</p>
+                      <p className="mt-1 line-clamp-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{style.tagline}</p>
                     </div>
                     <Badge tone={status.tone}>{status[locale]}</Badge>
                   </div>
                   <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5">
-                    <span className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-wide text-fg-faint">
+                    <span className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-wide text-fg-muted">
                       {copy.traits(style.traits.length, style.caveats.length)}
                     </span>
                     <ArrowUpRight size={12} className="text-fg-faint transition group-hover:text-accent" />
@@ -352,7 +352,7 @@ export default async function DesignPage() {
 
         <div className="mt-8 flex items-start gap-3 rounded-lg border border-line bg-surface p-4">
           <Info size={15} className="mt-0.5 shrink-0 text-fg-faint" />
-          <p className="text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{copy.note}</p>
+          <p className="text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{copy.note}</p>
         </div>
       </div>
     </div>

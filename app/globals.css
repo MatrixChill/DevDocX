@@ -26,8 +26,8 @@
   --line: rgba(214, 255, 226, 0.09);
   --line-strong: rgba(214, 255, 226, 0.17);
   --fg: #eef4ee;
-  --fg-muted: #b3bfb5;
-  --fg-faint: #98a59c;
+  --fg-muted: #c2ccc4;
+  --fg-faint: #a9b6ac;
   --accent: #00ff41;
   --accent-ink: #03140a;
   --accent-soft: rgba(0, 255, 65, 0.1);
@@ -37,11 +37,13 @@
   --ok: #4ade80;
   --warn: #e8c56a;
   --danger: #f2796b;
-  --ring: rgba(0, 255, 65, 0.5);
+  --ring: rgba(0, 255, 65, 0.9);
   --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
   --glass: rgba(11, 15, 12, 0.62);
   /* Type scale multiplier, driven by the text-size preference. */
   --ts: 1;
+  /* Select chevron follows the theme accent instead of a fixed dark-theme green. */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300ff41' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -59,8 +61,8 @@
   --line: rgba(12, 40, 22, 0.12);
   --line-strong: rgba(12, 40, 22, 0.24);
   --fg: #0d1a12;
-  --fg-muted: #3d4d42;
-  --fg-faint: #52624f;
+  --fg-muted: #33443a;
+  --fg-faint: #45564a;
   --accent: #056a2c;
   --accent-ink: #f2fff5;
   --accent-soft: rgba(6, 122, 51, 0.1);
@@ -70,9 +72,10 @@
   --ok: #106b3a;
   --warn: #7d5a08;
   --danger: #b0362a;
-  --ring: rgba(6, 122, 51, 0.45);
+  --ring: rgba(5, 106, 44, 0.9);
   --shadow: 0 24px 50px -32px rgba(20, 40, 25, 0.28);
   --glass: rgba(251, 253, 249, 0.72);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23056a2c' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -143,8 +146,8 @@
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
   --fg: #f4f3ee;
-  --fg-muted: #a1a6ab;
-  --fg-faint: #8d9298;
+  --fg-muted: #b6bbc0;
+  --fg-faint: #a3a8ae;
   --accent: #00ff41;
   --accent-ink: #021207;
   --accent-soft: rgba(0, 255, 65, 0.1);
@@ -152,6 +155,23 @@
   --copper: #7fd6a0;
   --glass: rgba(6, 6, 7, 0.7);
   color-scheme: dark;
+}
+
+/* Visitors who ask for more contrast get stronger borders and brighter secondary
+   text in every theme, without changing hue or layout. */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="ink"],
+  [data-theme="amoled"] {
+    --fg-faint: #c9d4cb;
+    --line: rgba(214, 255, 226, 0.24);
+    --line-strong: rgba(214, 255, 226, 0.44);
+  }
+  [data-theme="paper"] {
+    --fg-faint: #2c3d32;
+    --line: rgba(12, 40, 22, 0.26);
+    --line-strong: rgba(12, 40, 22, 0.46);
+  }
 }
 
 @theme inline {
@@ -249,7 +269,7 @@
   select {
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300ff41' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: var(--select-arrow);
     background-repeat: no-repeat;
     background-position: right 10px center;
     background-size: 10px 6px;
@@ -291,7 +311,7 @@
     font-size: calc(12px * var(--ts));
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--fg-faint);
+    color: color-mix(in oklab, var(--fg) 70%, var(--fg-muted));
   }
 
   /* ----------------------------------------------------------------
@@ -352,7 +372,6 @@
 
   .glass {
     background: var(--glass);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
     backdrop-filter: blur(20px) saturate(150%);
     border: 1px solid var(--line);
   }
@@ -575,7 +594,6 @@
     color-mix(in oklab, var(--surface-2) 64%, transparent)
   );
   backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     inset 0 -1px 0 rgba(0, 0, 0, 0.12),
@@ -611,13 +629,11 @@
 .glass-bar {
   background: color-mix(in oklab, var(--bg) 72%, transparent);
   backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
 }
 
 .glass-chip {
   background: color-mix(in oklab, var(--surface-2) 70%, transparent);
   backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
 /* A moving sheen for focal cards. Opacity only on hover, so it is free at rest. */
@@ -745,7 +761,6 @@
     color-mix(in oklab, var(--surface-2) 58%, transparent)
   );
   backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 rgba(0, 0, 0, 0.14),
@@ -1103,7 +1118,6 @@
 [data-transparency="reduced"] .glass {
   background: var(--surface);
   backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
@@ -1410,7 +1424,6 @@
 .mobile-nav {
   background: color-mix(in oklab, var(--bg) 96%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 @media (max-width: 1023px) {
@@ -1434,25 +1447,14 @@
 
 /* ------------------------------------------------------------------
    Route light (components/route-atmosphere.tsx)
-   Each section gets its own pair of hues; the palette, chrome and
-   typography stay the same. Static gradients: one paint, no loop.
+   One palette family on every route: the signal green and its deeper
+   secondary. Sections differ by label and content, not by unrelated hues.
+   Static gradients: one paint, no loop.
 ------------------------------------------------------------------ */
 :root {
   --route-a: var(--accent);
   --route-b: var(--accent-2);
 }
-
-[data-route="effects"] { --route-a: #00ffb2; --route-b: #22c9ff; }
-[data-route="vision"] { --route-a: #c8ff5e; --route-b: #00ff9d; }
-[data-route="skills"] { --route-a: #5cff9d; --route-b: #00c2a8; }
-[data-route="workspace"] { --route-a: #7fe3c0; --route-b: #3a8bff; }
-[data-route="nexus"] { --route-a: #00e0ff; --route-b: #7cffd4; }
-[data-route="prompts"] { --route-a: #b6ff6a; --route-b: #00ff41; }
-[data-route="learn"] { --route-a: #9ae6b4; --route-b: #37d67a; }
-[data-route="design"] { --route-a: #ffd479; --route-b: #ff8a5c; }
-[data-route="catalogue"] { --route-a: #a8ff60; --route-b: #00c853; }
-[data-route="assistant"] { --route-a: #00ff41; --route-b: #00d4ff; }
-[data-route="tools"] { --route-a: #d6ff8a; --route-b: #4ade80; }
 
 .route-light {
   position: fixed;
@@ -1586,13 +1588,42 @@
    route light, a masked grid and a single accent hairline so the top
    of each page reads as designed rather than as a plain band.
 ------------------------------------------------------------------ */
+/* Local area accents: each section keeps its own hue as a local highlight,
+   while the route light, veil and primary actions stay Matrix green. */
+[data-route="design"] { --area-accent: #f0c36a; --area-accent-2: #ff8a5c; }
+[data-route="effects"] { --area-accent: #67e8f9; --area-accent-2: #2dd4bf; }
+[data-route="catalogue"] { --area-accent: #c8f56a; --area-accent-2: #00e676; }
+[data-route="learn"] { --area-accent: #93c5fd; --area-accent-2: #38bdf8; }
+[data-route="prompts"] { --area-accent: #fda4af; --area-accent-2: #f0abfc; }
+[data-route="nexus"] { --area-accent: #c4b5fd; --area-accent-2: #818cf8; }
+[data-route="skills"] { --area-accent: #fcd34d; --area-accent-2: #fb923c; }
+[data-route="workspace"] { --area-accent: #86efac; --area-accent-2: #34d399; }
+[data-route="tools"] { --area-accent: #7dd3fc; --area-accent-2: #5eead4; }
+[data-theme="paper"] [data-route="design"] { --area-accent: #7a4a00; --area-accent-2: #9a3412; }
+[data-theme="paper"] [data-route="effects"] { --area-accent: #075e70; --area-accent-2: #0f6b5f; }
+[data-theme="paper"] [data-route="catalogue"] { --area-accent: #3f6212; --area-accent-2: #166534; }
+[data-theme="paper"] [data-route="learn"] { --area-accent: #1e40af; --area-accent-2: #075985; }
+[data-theme="paper"] [data-route="prompts"] { --area-accent: #9f1239; --area-accent-2: #86198f; }
+[data-theme="paper"] [data-route="nexus"] { --area-accent: #5b21b6; --area-accent-2: #3730a3; }
+[data-theme="paper"] [data-route="skills"] { --area-accent: #92400e; --area-accent-2: #9a3412; }
+[data-theme="paper"] [data-route="workspace"] { --area-accent: #166534; --area-accent-2: #065f46; }
+[data-theme="paper"] [data-route="tools"] { --area-accent: #075985; --area-accent-2: #115e59; }
+
 .page-hero {
+  --route-a: var(--area-accent, var(--accent));
+  --route-b: var(--area-accent-2, var(--accent-2));
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(120% 150% at 6% -35%, color-mix(in oklab, var(--route-a) 13%, transparent), transparent 62%),
-    radial-gradient(80% 120% at 100% -20%, color-mix(in oklab, var(--route-b) 9%, transparent), transparent 66%);
+    radial-gradient(120% 150% at 6% -35%, color-mix(in oklab, var(--route-a) 17%, transparent), transparent 62%),
+    radial-gradient(80% 120% at 100% -20%, color-mix(in oklab, var(--route-b) 11%, transparent), transparent 66%);
 }
+
+.page-hero .kicker {
+  color: color-mix(in oklab, var(--area-accent, var(--accent)) 42%, var(--fg));
+}
+
+.page-hero .kicker svg { color: currentColor; }
 
 .page-hero::before {
   content: "";
@@ -1722,11 +1753,6 @@
   will-change: opacity;
 }
 
-.route-veil[data-tone="copper"] { --veil-accent: #ecc47a; }
-.route-veil[data-tone="cyan"] { --veil-accent: #6fe6ff; }
-.route-veil[data-tone="teal"] { --veil-accent: #62e6c0; }
-.route-veil[data-tone="gold"] { --veil-accent: #ffd477; }
-
 .route-veil__wash {
   position: absolute;
   inset: 0;
@@ -1817,7 +1843,7 @@
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  text-shadow: 1px 0 color-mix(in oklab, var(--accent) 30%, transparent), -1px 0 color-mix(in oklab, #6fe6ff 28%, transparent);
+  text-shadow: 1px 0 color-mix(in oklab, var(--veil-accent) 38%, transparent), -1px 0 color-mix(in oklab, var(--fg) 16%, transparent);
 }
 
 .route-veil__type em {
@@ -2298,13 +2324,13 @@
 
 .home-library__art.art-video {
   background:
-    radial-gradient(60% 90% at 50% 30%, color-mix(in oklab, #7a00ff 20%, transparent), transparent 70%),
+    radial-gradient(60% 90% at 50% 30%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 70%),
     var(--bg-deep);
 }
 
 .home-library__art.art-inspiration {
   background:
-    radial-gradient(60% 90% at 50% 30%, color-mix(in oklab, #00b8ff 16%, transparent), transparent 70%),
+    radial-gradient(60% 90% at 50% 30%, color-mix(in oklab, var(--accent-2) 26%, transparent), transparent 70%),
     var(--bg-deep);
 }
 
@@ -2320,6 +2346,25 @@
 
 .home-library__art--demo {
   padding: 0;
+}
+
+/* Demo previews draw with the active palette, so their stage must stay dark
+   in every theme; otherwise bright palette accents land on a light card. */
+.library-card__live,
+.home-library__art--demo,
+.demo-lab__stage,
+.item-stage.has-demo {
+  --bg: #050806;
+  --bg-deep: #050806;
+  --surface: #070c09;
+  --surface-2: #0b120e;
+  --surface-3: #121a15;
+  --fg: #eef4ee;
+  --fg-muted: #c2ccc4;
+  --fg-faint: #a9b6ac;
+  --line: rgba(214, 255, 226, 0.12);
+  --line-strong: rgba(214, 255, 226, 0.22);
+  color: var(--fg);
 }
 
 /* The wrapper had no size rule, so its demo collapsed to the width of its
@@ -2345,7 +2390,7 @@
 }
 
 .home-library__art--demo .ddx-demo-label {
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .home-library__art small {
@@ -2353,9 +2398,9 @@
   right: 10px;
   bottom: 8px;
   z-index: 1;
-  color: var(--fg-faint);
+  color: var(--fg-muted);
   font-family: var(--font-code), monospace;
-  font-size: 9px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
@@ -2393,7 +2438,7 @@
 .home-library__body h3 {
   margin: 6px 0 0;
   color: var(--fg);
-  font-size: calc(14px * var(--ts));
+  font-size: calc(15px * var(--ts));
   font-weight: 600;
 }
 
@@ -2402,7 +2447,7 @@
   overflow: hidden;
   margin: 5px 0 0;
   color: var(--fg-muted);
-  font-size: calc(11.5px * var(--ts));
+  font-size: calc(13px * var(--ts));
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -2414,9 +2459,9 @@
   gap: 4px;
   margin-top: auto;
   padding-top: 10px;
-  color: var(--accent);
+  color: color-mix(in oklab, var(--accent) 62%, var(--fg));
   font-family: var(--font-code), monospace;
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }

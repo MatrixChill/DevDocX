@@ -236,7 +236,7 @@
   padding: 0 7px;
   font-size: calc(10px * var(--ts));
   font-weight: 600;
-  color: #06110a;
+  color: var(--accent-ink);
 }
 .ms-presets ul { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
 .ms-presets li { display: flex; align-items: stretch; gap: 4px; min-width: 0; }
@@ -364,7 +364,7 @@
   color: var(--fg-faint);
   font-size: 11px;
 }
-.ms-card__compare.is-on { background: var(--accent); border-color: var(--accent); color: #06110a; }
+.ms-card__compare.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .ms-gallery__loading { padding: 8px 12px 0; }
 .ms-note { border-top: 1px solid var(--line); padding: 8px 12px; font-size: calc(10px * var(--ts)); line-height: 1.5; color: var(--fg-faint); }
 

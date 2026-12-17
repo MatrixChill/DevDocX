@@ -48,8 +48,8 @@ export default async function GlassLabPage() {
           <h1 className="display mt-2 max-w-[24ch] text-[calc(36px*var(--ts))] leading-[1.02] sm:text-[calc(52px*var(--ts))]">
             {copy.heading}
           </h1>
-          <p className="mt-3 max-w-[72ch] text-[calc(15px*var(--ts))] leading-relaxed text-fg-muted">{copy.intro}</p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-[calc(12px*var(--ts))] text-fg-faint">
+          <p className="mt-3 max-w-[72ch] text-[calc(16px*var(--ts))] leading-relaxed text-fg-muted">{copy.intro}</p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-[calc(12.5px*var(--ts))] text-fg-muted">
             <ShieldCheck size={12} className="text-ok" /> {copy.note}
           </p>
         </div>

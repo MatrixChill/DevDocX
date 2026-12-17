@@ -345,7 +345,7 @@ export default async function HomePage() {
 
           <div className="min-w-0">
             <SpatialHero />
-            <p className="mt-2.5 flex items-center justify-between gap-3 text-[calc(11px*var(--ts))] text-fg-faint">
+            <p className="mt-2.5 flex items-center justify-between gap-3 text-[calc(12px*var(--ts))] text-fg-muted">
               <span className="font-mono uppercase tracking-[0.08em]">{copy.drag}</span>
               <Link href="/library" className="inline-flex items-center gap-1 hover:text-fg">
                 {copy.openLibrary} <ArrowRight size={11} />
@@ -507,7 +507,7 @@ export default async function HomePage() {
             <h2 className="mt-2 max-w-[22ch] font-display text-[calc(28px*var(--ts))] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[calc(34px*var(--ts))]">
               {copy.aiTitle}
             </h2>
-            <p className="mt-3 max-w-[48ch] text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{copy.aiBody}</p>
+            <p className="mt-3 max-w-[48ch] text-[calc(16px*var(--ts))] leading-relaxed text-fg-muted">{copy.aiBody}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <Link
                 href="/assistant"

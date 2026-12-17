@@ -216,7 +216,7 @@ function Token({ token, bySlug }: { token: InlineToken; bySlug: Map<string, Publ
       );
     case "code":
       return (
-        <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-[calc(11.5px*var(--ts))] text-fg">
+        <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-[calc(14px*var(--ts))] text-fg">
           {token.text}
         </code>
       );
@@ -319,7 +319,7 @@ function AnswerBody({
     }
     if (block.type === "heading") {
       nodes.push(
-        <p key={index} className={clsx("pt-1 font-semibold text-fg", block.depth > 2 && "text-[calc(12px*var(--ts))]")}>
+        <p key={index} className={clsx("pt-1 font-semibold text-fg", block.depth > 2 && "text-[calc(15px*var(--ts))]")}>
           <Inline text={block.text} bySlug={bySlug} />
         </p>,
       );
@@ -339,7 +339,7 @@ function AnswerBody({
     }
     if (block.type === "code") {
       nodes.push(
-        <pre key={index} className="overflow-x-auto rounded-lg border border-line bg-surface-2 p-2.5 font-mono text-[calc(11px*var(--ts))] leading-relaxed text-fg">
+        <pre key={index} className="overflow-x-auto rounded-lg border border-line bg-surface-2 p-2.5 font-mono text-[calc(14px*var(--ts))] leading-relaxed text-fg">
           <code>{block.text}</code>
         </pre>,
       );
@@ -348,7 +348,7 @@ function AnswerBody({
     if (block.type === "table") {
       nodes.push(
         <div key={index} className="overflow-x-auto rounded-lg border border-line">
-          <table className="w-full border-collapse text-left text-[calc(11.5px*var(--ts))]">
+          <table className="w-full border-collapse text-left text-[calc(14px*var(--ts))]">
             <thead className="bg-surface-2 text-fg">
               <tr>
                 {block.header.map((cell, cellIndex) => (
@@ -403,7 +403,7 @@ function AnswerBody({
   }
 
   return (
-    <div className="space-y-1.5 text-[calc(12.5px*var(--ts))] leading-relaxed text-fg-muted">{nodes}</div>
+              <div className="max-w-[72ch] space-y-2 text-[calc(15.5px*var(--ts))] leading-[1.7] text-fg">{nodes}</div>
   );
 }
 
@@ -428,27 +428,27 @@ function RecommendationCard({ item, locale }: { item: RecommendationResource; lo
         ? "text-warn"
         : "text-fg-faint";
   return (
-    <article className="flex flex-col rounded-xl border border-line bg-surface/55 p-2.5 transition hover:border-accent/40">
+    <article className="flex flex-col rounded-xl border border-line bg-surface/55 p-3 transition hover:border-accent/40">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           {item.layer && (
-            <p className="font-mono text-[calc(10px*var(--ts))] uppercase tracking-[0.08em] text-fg-faint">
+            <p className="font-mono text-[calc(11px*var(--ts))] uppercase tracking-[0.08em] text-fg-faint">
               {securityLayerLabel(item.layer, locale)}
             </p>
           )}
-          <Link href={`/resources/${item.slug}`} className="text-[calc(12.5px*var(--ts))] font-semibold leading-snug hover:text-accent">
+          <Link href={`/resources/${item.slug}`} className="text-[calc(15px*var(--ts))] font-semibold leading-snug hover:text-accent">
             {item.name}
           </Link>
         </div>
         <FavoriteButton slug={item.slug} name={item.name} compact />
       </div>
-      <p className="mt-0.5 text-[calc(11px*var(--ts))] leading-relaxed text-accent/90">
+      <p className="mt-1 text-[calc(14px*var(--ts))] leading-relaxed text-accent">
         {en ? item.reasonEn : item.reasonPt}
       </p>
-      <p className="mt-1 line-clamp-2 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+      <p className="mt-1 line-clamp-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
         {en ? item.summaryEn : item.summary}
       </p>
-      <p className="mt-auto flex flex-wrap items-center gap-x-1.5 pt-2 font-mono text-[calc(10.5px*var(--ts))] uppercase tracking-[0.06em] text-fg-faint">
+      <p className="mt-auto flex flex-wrap items-center gap-x-1.5 pt-2 font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.06em] text-fg-faint">
         <span className={tone}>{price}</span>
         <span aria-hidden="true">·</span>
         <span>{categoryName(item.category, locale)}</span>
@@ -482,12 +482,12 @@ function RecommendationBlock({
   return (
     <section className="rounded-xl border border-accent/20 bg-accent/[0.035] p-2.5">
       <div className="flex flex-wrap items-baseline justify-between gap-1">
-        <p className="font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-accent/90">
+        <p className="font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-accent">
           <Sparkles size={10} className="mr-1 inline" />
           {en ? "DevDocX recommendations" : "Recomendações DevDocX"}
         </p>
-        <span className="text-[calc(10.5px*var(--ts))] text-fg-faint">
-          {en ? "local ranking, independent of the generated text" : "ranking local, independente do texto gerado"}
+        <span className="text-[calc(11.5px*var(--ts))] text-fg-faint">
+          {en ? "picked by catalogue search, not by the model" : "escolhidas pela pesquisa no catálogo, não pelo modelo"}
         </span>
       </div>
       {resources.length > 0 && (
@@ -507,11 +507,11 @@ function RecommendationBlock({
                 href={entry.href}
                 className="rounded-xl border border-line bg-surface/45 px-2.5 py-2 transition hover:border-accent/40"
               >
-                <span className="block text-[calc(12.5px*var(--ts))] text-fg">{entry.name}</span>
-                <span className="mt-0.5 block text-[calc(11px*var(--ts))] leading-relaxed text-fg-muted line-clamp-2">
+                <span className="block text-[calc(15px*var(--ts))] text-fg">{entry.name}</span>
+                <span className="mt-0.5 block text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted line-clamp-2">
                   {en ? entry.descriptionEn : entry.descriptionPt}
                 </span>
-                <span className="mt-1 block font-mono text-[calc(10px*var(--ts))] uppercase tracking-[0.05em] text-fg-faint">
+                <span className="mt-1 block font-mono text-[calc(11px*var(--ts))] uppercase tracking-[0.05em] text-fg-faint">
                   {entry.kind}
                   {card ? ` · ${en ? card.en : card.pt}` : ""}
                   {entry.matched.length > 0 ? ` · ${entry.matched.join(", ")}` : ""}
@@ -521,7 +521,7 @@ function RecommendationBlock({
           })}
         </div>
       )}
-      {bundle.note && <p className="mt-2 text-[calc(10.5px*var(--ts))] leading-relaxed text-fg-faint">{bundle.note}</p>}
+      {bundle.note && <p className="mt-2 text-[calc(11.5px*var(--ts))] leading-relaxed text-fg-faint">{bundle.note}</p>}
     </section>
   );
 }
@@ -532,7 +532,7 @@ function SourceList({ message, locale }: { message: Msg; locale: "pt" | "en" }) 
   if (cited.length === 0) return null;
   return (
     <div className="pt-1">
-      <p className="mb-1.5 font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+      <p className="mb-1.5 font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
         {cited.length} {en ? (cited.length === 1 ? "additional source cited" : "additional sources cited") : cited.length === 1 ? "fonte adicional citada" : "fontes adicionais citadas"}
       </p>
       <div className="grid gap-1.5 sm:grid-cols-2">
@@ -549,7 +549,7 @@ function SourceCard({ source, locale }: { source: PublicResource; locale: "pt" |
   return (
     <article className="group flex flex-col rounded-xl border border-line bg-surface/55 p-2.5 transition hover:border-accent/40">
       <div className="flex items-start justify-between gap-2">
-        <Link href={`/resources/${source.slug}`} className="text-[calc(12.5px*var(--ts))] font-semibold leading-snug hover:text-accent">
+        <Link href={`/resources/${source.slug}`} className="text-[calc(15px*var(--ts))] font-semibold leading-snug hover:text-accent">
           {source.name}
         </Link>
         <a
@@ -562,8 +562,8 @@ function SourceCard({ source, locale }: { source: PublicResource; locale: "pt" |
           ↗
         </a>
       </div>
-      <p className="mt-1 line-clamp-2 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{en ? source.summaryEn : source.summary}</p>
-      <p className="mt-auto pt-2 font-mono text-[calc(11px*var(--ts))] uppercase tracking-[0.08em] text-fg-faint">
+      <p className="mt-1 line-clamp-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{en ? source.summaryEn : source.summary}</p>
+      <p className="mt-auto pt-2 font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.08em] text-fg-faint">
         {categoryName(source.category, locale)} · {(en ? PRICING_LABEL_EN : PRICING_LABEL)[source.pricing] ?? source.pricing} · {source.license}
       </p>
     </article>
@@ -586,7 +586,12 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
   const [draft, setDraft] = useState<AssistantDraft | null>(null);
   const [draftMessageId, setDraftMessageId] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+  const scrollState = useRef<{ count: number; assistantId: string | null; hasContent: boolean }>({
+    count: 0,
+    assistantId: null,
+    hasContent: false,
+  });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   /** A question from a link waits for one explicit click before it is sent. */
   const [externalPrompt, setExternalPrompt] = useState(Boolean(initialQuestion.trim()));
@@ -628,10 +633,33 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
   }, [messages, persist]);
 
   useEffect(() => {
-    // Keep the server-rendered empty state at the top; only follow new output.
-    if (messages.length === 0 && !streaming) return;
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, streaming]);
+    const thread = threadRef.current;
+    if (!thread) return;
+    const last = [...messages].reverse().find((message) => message.role === "assistant");
+    const assistantId = last?.id ?? null;
+    const hasContent = Boolean(last?.content);
+    const previous = scrollState.current;
+    scrollState.current = { count: messages.length, assistantId, hasContent };
+    if (messages.length === 0) {
+      thread.scrollTop = 0;
+      return;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+    // A new exchange follows the composer; once the assistant starts writing,
+    // jump to the start of that answer instead of burying the prose under cards.
+    if (messages.length > previous.count) {
+      thread.scrollTo({ top: thread.scrollHeight, behavior });
+      return;
+    }
+    if (assistantId && assistantId !== previous.assistantId) return;
+    if (assistantId && hasContent && !previous.hasContent) {
+      const node = thread.querySelector<HTMLElement>(`[data-message-id="${assistantId}"]`);
+      if (!node) return;
+      const top = node.getBoundingClientRect().top - thread.getBoundingClientRect().top + thread.scrollTop - 10;
+      thread.scrollTo({ top: Math.max(0, top), behavior });
+    }
+  }, [messages]);
 
   useEffect(() => {
     if (!justDone) return;
@@ -692,8 +720,8 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
     const answerIsEnglish = detectAnswerLanguage(question, locale) === "en";
     if (results.length === 0) {
       return answerIsEnglish
-        ? `I found no matching entries for “${question}” in the resources retrieved for this question. This does not prove the full catalogue has none. Try broader terms such as “ide”, “design system” or “agent”; search works without AI and never invents results.`
-        : `Não encontrei correspondências para “${question}” nos recursos recuperados para esta pergunta. Isto não prova que o catálogo completo não tenha recursos sobre o tema. Tenta termos mais gerais, como “ide”, “design system” ou “agente”; a pesquisa funciona sem IA e não inventa resultados.`;
+        ? `I found no matching entries in the catalogue search for “${question}”. This does not prove the full catalogue has none. Try broader terms such as “ide”, “design system” or “agent”; search works without AI and never invents results.`
+        : `Não encontrei correspondências para “${question}” na pesquisa do catálogo. Isto não prova que o catálogo completo não tenha recursos sobre o tema. Tenta termos mais gerais, como “ide”, “design system” ou “agente”; a pesquisa funciona sem IA e não inventa resultados.`;
     }
     const universalLines = universal.length
       ? answerIsEnglish
@@ -701,10 +729,10 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
         : `\n\nTambém no mesmo catálogo:\n\n${universal.map((entry) => `· ${entry.name} (${entry.kind}) — ${entry.meta}`).join("\n")}`
       : "";
     return answerIsEnglish
-      ? `Local search mode (no language model). I found ${results.length} catalogue resources matching your question:\n\n${results
+      ? `Local search mode — the AI did not answer, so this answer comes from the catalogue. I found ${results.length} catalogue resources matching your question:\n\n${results
           .map((r) => `· ${r.name} — ${r.summaryEn}`)
           .join("\n")}${universalLines}\n\nOpen each entry for price, licence, platforms and verification state.`
-      : `Modo de pesquisa local (sem modelo de linguagem). Encontrei ${results.length} recursos no catálogo que correspondem à tua pergunta:\n\n${results
+      : `Modo de pesquisa local — a IA não respondeu, por isso esta resposta vem da pesquisa no catálogo. Encontrei ${results.length} recursos que correspondem à tua pergunta:\n\n${results
           .map((r) => `· ${r.name} — ${r.summary}`)
           .join("\n")}${universalLines}\n\nAbre cada ficha para ver preço, licença, plataformas e estado de verificação.`;
   }
@@ -844,7 +872,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
             ? {
                 ...m,
                 content: aborted
-                  ? "Pedido cancelado."
+                  ? en ? "Request cancelled." : "Pedido cancelado."
                   : `${en ? "Could not reach the assistant." : "Não foi possível contactar o assistente."}\n\n${
                       architect ? architect.answer : localAnswer(results, question, lookup.universal)
                     }`,
@@ -966,13 +994,13 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
               accent={en ? "catalogue" : "catálogo"}
             />
           </h1>
-          <p className="mt-2 hidden max-w-[62ch] text-[calc(12.5px*var(--ts))] leading-relaxed text-fg-muted sm:block">
+          <p className="mt-2 max-w-[64ch] text-[calc(15px*var(--ts))] leading-relaxed text-fg-muted">
             {en
               ? "The assistant searches real resources before answering and only receives the data of those resources. It runs no commands, installs nothing and invents no URLs."
               : "O assistente pesquisa recursos reais antes de responder e recebe apenas os dados desses recursos. Não executa comandos, não instala nada e não inventa URLs."}
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2 sm:hidden">
-            <Badge tone={providerMode ? "accent" : "outline"}>
+            <Badge tone={providerMode ? "accent" : "neutral"}>
               <span
                 className={clsx(
                   "mr-1 inline-block h-1.5 w-1.5 rounded-full",
@@ -983,14 +1011,14 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                 ? en ? "checking…" : "a verificar…"
                 : providerMode
                   ? `${en ? "AI active" : "IA ativa"} · ${status.model ?? "—"}`
-                  : en ? "local search mode" : "modo pesquisa local"}
+                  : en ? "catalogue search (no AI)" : "pesquisa no catálogo (sem IA)"}
             </Badge>
           </div>
         </div>
         <div className="hidden flex-col items-end gap-1.5 sm:flex">
           <div className="flex items-center gap-3">
             <MatrixOrb state={orbState} size={64} />
-            <Badge tone={providerMode ? "accent" : "outline"}>
+            <Badge tone={providerMode ? "accent" : "neutral"}>
               <span
                 className={clsx(
                   "mr-1 inline-block h-1.5 w-1.5 rounded-full",
@@ -1001,10 +1029,10 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                 ? en ? "checking…" : "a verificar…"
                 : providerMode
                   ? `${en ? "AI active" : "IA ativa"} · ${status.model ?? "—"}`
-                  : en ? "local search mode" : "modo pesquisa local"}
+                  : en ? "catalogue search (no AI)" : "pesquisa no catálogo (sem IA)"}
             </Badge>
           </div>
-          <span className="max-w-[280px] text-right text-[calc(12px*var(--ts))] text-fg-faint">
+          <span className="mt-1 max-w-[320px] rounded-lg border border-line bg-surface/70 px-2.5 py-1.5 text-right text-[calc(14px*var(--ts))] leading-relaxed text-fg">
             {providerMode
               ? en
                 ? "Generated answers can contain errors. Confirm against the official sources."
@@ -1018,15 +1046,15 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
 
       <div className="mt-3 grid gap-4 sm:mt-6 lg:grid-cols-[1fr_280px]">
         <div className="assistant-shell flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/60">
-          <div className="assistant-thread min-h-0 flex-1 space-y-5 overflow-y-auto p-4 sm:p-5">
+          <div ref={threadRef} className="assistant-thread min-h-0 flex-1 space-y-5 overflow-y-auto p-4 sm:p-5">
             {messages.length === 0 && (
               <div className="py-6">
                 <div className="mx-auto max-w-[560px] text-center">
                   <Sparkles size={18} className="mx-auto text-accent" />
-                  <p className="mt-3 text-[calc(13px*var(--ts))] text-fg-muted">
+                  <p className="mt-3 text-[calc(15px*var(--ts))] leading-relaxed text-fg-muted">
                     {en
-                      ? "Start with a question. Every answer brings the resources behind it."
-                      : "Começa por uma pergunta. Cada resposta traz os recursos que a sustentam."}
+                      ? "Start with a question. The assistant searches the catalogue first, then answers and shows the resources and sources behind each answer."
+                      : "Começa por uma pergunta. O assistente pesquisa primeiro no catálogo, responde e mostra os recursos e as fontes por trás de cada resposta."}
                   </p>
                 </div>
                 <div className="mx-auto mt-6 grid max-w-[640px] gap-4 sm:grid-cols-3">
@@ -1034,7 +1062,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                     const Icon = group.icon;
                     return (
                       <div key={group.label}>
-                        <p className="mb-1.5 flex items-center gap-1 font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+                        <p className="mb-1.5 flex items-center gap-1 font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
                           <Icon size={10} className="text-accent" /> {en ? group.labelEn : group.label}
                         </p>
                         <div className="grid gap-1.5">
@@ -1042,7 +1070,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                             <button
                               key={s}
                               onClick={() => send(s)}
-                              className="pressable rounded-lg border border-line bg-surface/50 px-2.5 py-2 text-left text-[calc(12px*var(--ts))] leading-snug text-fg-muted transition hover:border-accent/40 hover:text-fg"
+                              className="pressable min-h-11 rounded-lg border border-line bg-surface/50 px-3 py-2.5 text-left text-[calc(15px*var(--ts))] leading-snug text-fg-muted transition hover:border-accent/40 hover:text-fg"
                             >
                               {s}
                             </button>
@@ -1058,22 +1086,22 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
             {messages.map((m) =>
               m.role === "user" ? (
                 <div key={m.id} className="flex justify-end">
-                  <p className="max-w-[85%] rounded-2xl rounded-br-md bg-accent/15 px-3.5 py-2 text-[calc(12.5px*var(--ts))] text-fg">
+                  <p className="max-w-[85%] rounded-2xl rounded-br-md bg-accent/15 px-3.5 py-2 text-[calc(15px*var(--ts))] leading-relaxed text-fg">
                     {m.content}
                   </p>
                 </div>
               ) : (
-                <div key={m.id} className="space-y-2.5">
+                <div key={m.id} data-message-id={m.id} className="space-y-2.5">
                   <div className="flex items-center gap-1.5 text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
                     <Cpu size={11} /> DevDocX
-                    {m.error && <span className="text-warn">· fallback local</span>}
+                    {m.error && <span className="text-warn">· {en ? "local fallback" : "fallback local"}</span>}
                   </div>
 
                   {m.content.length === 0 && streaming ? (
-                    <div className="space-y-2" aria-live="polite" aria-label="A gerar resposta">
+                    <div className="space-y-2" aria-live="polite" aria-label={en ? "Generating answer" : "A gerar resposta"}>
                       <p className="shimmer-line h-2.5 w-3/4 rounded bg-surface-3" />
                       <p className="shimmer-line h-2.5 w-2/3 rounded bg-surface-3" />
-                      <p className="text-[calc(12px*var(--ts))] text-fg-faint">{en ? "searching the catalogue…" : "a consultar o catálogo…"}</p>
+                      <p className="text-[calc(14px*var(--ts))] text-fg-muted">{en ? "searching the catalogue…" : "a consultar o catálogo…"}</p>
                     </div>
                   ) : (
                     <AnswerBody content={m.content} sources={m.sources} recommendations={m.recommendations} />
@@ -1101,7 +1129,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
 
                   {m.localUniversal && m.localUniversal.length > 0 && (
                     <div className="pt-1">
-                      <p className="mb-1.5 font-mono text-[calc(11.5px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
+                      <p className="mb-1.5 font-mono text-[calc(12px*var(--ts))] uppercase tracking-[0.12em] text-fg-faint">
                         {en ? "APIs, SDKs, services, communities and ideas" : "APIs, SDKs, serviços, comunidades e ideias"}
                       </p>
                       <div className="grid gap-1.5 sm:grid-cols-2">
@@ -1111,8 +1139,8 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                             href={entry.href}
                             className="flex flex-col gap-0.5 rounded-xl border border-line bg-surface/55 px-2.5 py-2 transition hover:border-accent/40"
                           >
-                            <span className="text-[calc(12.5px*var(--ts))] text-fg">{entry.name}</span>
-                            <span className="font-mono text-[calc(10.5px*var(--ts))] text-fg-faint">
+                            <span className="text-[calc(15px*var(--ts))] text-fg">{entry.name}</span>
+                            <span className="font-mono text-[calc(11.5px*var(--ts))] text-fg-faint">
                               {entry.kind} · {entry.meta}
                             </span>
                           </Link>
@@ -1128,15 +1156,15 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                       {m.sources && m.sources.length >= 2 && (
                         <Link
                           href={`/compare?items=${m.sources.slice(0, 2).map((source) => source.slug).join(",")}`}
-                          className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[calc(12px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
+                          className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-[calc(14px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
                         >
-                          <GitCompareArrows size={11} /> Comparar as duas primeiras
+                          <GitCompareArrows size={11} /> {en ? "Compare the first two" : "Comparar as duas primeiras"}
                         </Link>
                       )}
                       {savedProjects[m.id] ? (
                         <Link
                           href={`/workspace?project=${savedProjects[m.id]}`}
-                          className="inline-flex items-center gap-1 rounded-full border border-accent/40 px-2.5 py-1 text-[calc(12px*var(--ts))] text-accent transition hover:border-accent"
+                          className="inline-flex items-center gap-1 rounded-full border border-accent/40 px-3 py-1.5 text-[calc(14px*var(--ts))] text-accent transition hover:border-accent"
                         >
                           <Check size={11} /> {en ? "Open in Workspace" : "Abrir no Workspace"}
                         </Link>
@@ -1144,20 +1172,20 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                         <button
                           type="button"
                           onClick={() => reviewInWorkspace(m)}
-                          className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[calc(12px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
+                          className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-[calc(14px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
                         >
                           <BookmarkPlus size={11} /> {en ? "Save to Workspace" : "Guardar no Workspace"}
                         </button>
                       )}
                       <Link
                         href={`/vision?idea=${encodeURIComponent(lastQuestion || m.content.slice(0, 120))}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[calc(12px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
+                          className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-[calc(14px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
                       >
-                        <Wand2 size={11} /> Criar plano
+                        <Wand2 size={11} /> {en ? "Create plan" : "Criar plano"}
                       </Link>
                       <Link
                         href="/nexus"
-                        className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[calc(12px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
+                          className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-[calc(14px*var(--ts))] text-fg-muted transition hover:border-accent/40 hover:text-fg"
                       >
                         <Waypoints size={11} /> Nexus
                       </Link>
@@ -1166,7 +1194,6 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                 </div>
               ),
             )}
-            <div ref={bottomRef} />
           </div>
 
           <form
@@ -1212,7 +1239,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                   rows={1}
                   placeholder={en ? "Ask about tools, alternatives or stacks…" : "Pergunta sobre ferramentas, alternativas ou stacks…"}
                   aria-label={en ? "Message to the assistant" : "Mensagem para o assistente"}
-                  className="max-h-[132px] min-h-[30px] flex-1 resize-none bg-transparent py-1 text-[calc(12.5px*var(--ts))] outline-none placeholder:text-fg-faint"
+                  className="max-h-[132px] min-h-[30px] flex-1 resize-none bg-transparent py-1.5 text-[calc(15px*var(--ts))] outline-none placeholder:text-fg-faint"
                 />
                 {streaming ? (
                   <button
@@ -1234,9 +1261,9 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                 )}
               </div>
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[calc(11.5px*var(--ts))] text-fg-faint">
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[calc(12px*var(--ts))] text-fg-faint">
               <span>{en ? "Enter sends · Shift+Enter for a new line" : "Enter envia · Shift+Enter nova linha"}</span>
-              <span>{en ? "the model does not decide permissions" : "o modelo não decide permissões"}</span>
+              <span>{en ? "It runs no commands and invents no links" : "Não executa comandos nem inventa ligações"}</span>
             </div>
           </form>
         </div>
@@ -1244,7 +1271,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
         <aside className="space-y-3">
           <div className="rounded-xl border border-line bg-surface p-3.5">
             <h2 className="kicker mb-2">{en ? "In this conversation" : "Nesta conversa"}</h2>
-            <ul className="space-y-1.5 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+            <ul className="space-y-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
               <li>
                 · {(() => {
                   const count = messages.filter((m) => m.role === "user").length;
@@ -1285,7 +1312,7 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
                 </button>
               )}
             </div>
-            <p className="mt-2 text-[calc(12px*var(--ts))] leading-relaxed text-fg-faint">
+            <p className="mt-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
               {en
                 ? "Off by default. When on, it stays only in this browser and you can delete it at any time."
                 : "Desligado por omissão. Quando ligado, fica só neste browser e podes apagar a qualquer momento."}
@@ -1293,39 +1320,48 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
           </div>
 
           <div className="rounded-xl border border-line bg-surface p-3.5">
+            <h2 className="kicker mb-2">{en ? "What it does" : "O que faz"}</h2>
+            <ul className="space-y-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
+              <li>· {en ? "Searches the local catalogue: tools, APIs, components, effects and prompts." : "Pesquisa o catálogo local: ferramentas, APIs, componentes, efeitos e prompts."}</li>
+              <li>· {en ? "Explains and compares using the catalogue data it received, and says when a result is missing." : "Explica e compara com os dados do catálogo que recebeu e diz quando não encontra um resultado."}</li>
+              <li>· {en ? "Uses the AI provider when one is configured; otherwise it answers only from local search." : "Usa o fornecedor de IA quando está configurado; caso contrário, responde só com a pesquisa local."}</li>
+              <li>· {en ? "Saves a project to Workspace only after you confirm; actions are local links validated by the catalogue." : "Guarda um projeto no Workspace só depois de confirmares; as ações são links locais validados pelo catálogo."}</li>
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-line bg-surface p-3.5">
             <h2 className="kicker mb-2">{en ? "Limits" : "Limites"}</h2>
-            <ul className="space-y-1.5 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
-              <li>· {en ? `${perTenMinutes} requests per 10 minutes per IP.` : `${perTenMinutes} pedidos por 10 minutos por IP.`}</li>
-              <li>· {en ? `${perDay} requests per day per IP.` : `${perDay} pedidos por dia por IP.`}</li>
+            <ul className="space-y-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
+              <li>· {en ? `Per visitor (IP): ${perTenMinutes} questions in 10 minutes and ${perDay} per day.` : `Por visitante (IP): ${perTenMinutes} perguntas em 10 minutos e ${perDay} por dia.`}</li>
               <li>
                 ·{" "}
                 {en
-                  ? `${globalPerMinute} answers per minute and ${globalPerDay} per day${sharedLimits ? " across the service" : " per instance"}.`
-                  : `${globalPerMinute} respostas por minuto e ${globalPerDay} por dia${sharedLimits ? " no serviço" : " por instância"}.`}
+                  ? `Across the service: ${globalPerMinute} answers per minute and ${globalPerDay} per day${sharedLimits ? " (shared counter)." : " per instance (no shared counter)."}`
+                  : `No total do serviço: ${globalPerMinute} respostas por minuto e ${globalPerDay} por dia${sharedLimits ? " (contador partilhado)." : " por instância (sem contador partilhado)."}`}
               </li>
-              <li>· {en ? `Answers limited to ${maxOutputTokens} tokens.` : `Respostas limitadas a ${maxOutputTokens} tokens.`}</li>
+              <li>· {en ? `Short answers: up to ${maxOutputTokens} tokens (about 450 words).` : `Respostas curtas: até ${maxOutputTokens} tokens (cerca de 450 palavras).`}</li>
               <li>
                 ·{" "}
                 {en
-                  ? "When a limit is reached, catalogue search still answers."
-                  : "Quando um limite é atingido, a pesquisa no catálogo continua a responder."}
+                  ? "When a limit is reached, catalogue search still answers without AI."
+                  : "Quando um limite é atingido, a pesquisa no catálogo continua a responder sem IA."}
               </li>
-              <li>· {en ? "Cancel at any time; the request is aborted on the server." : "Cancela a qualquer momento; o pedido é abortado no servidor."}</li>
-              <li>· {en ? "No API key: search mode, with no generation." : "Sem chave de API: modo de pesquisa, sem geração."}</li>
+              <li>· {en ? "Cancel at any time; the request is also aborted on the server." : "Cancela a qualquer momento; o pedido também é interrompido no servidor."}</li>
+              <li>· {en ? "Without an AI provider: catalogue search only." : "Sem fornecedor de IA: só pesquisa no catálogo."}</li>
             </ul>
           </div>
 
           <div className="rounded-xl border border-line bg-surface p-3.5">
             <h2 className="kicker mb-2">{en ? "What it does not do" : "O que não faz"}</h2>
-            <ul className="space-y-1.5 text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
-              <li>· {en ? "It runs no commands and installs no software." : "Não executa comandos nem instala software."}</li>
-              <li>· {en ? "It does not access arbitrary URLs." : "Não acede a URLs arbitrárias."}</li>
-              <li>· {en ? "It stores no conversations on the server." : "Não guarda conversas no servidor."}</li>
-              <li>· {en ? "Answer actions are local links and buttons, validated by the catalogue." : "As ações da resposta são links e botões locais, validados pelo catálogo."}</li>
+            <ul className="space-y-2 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
+              <li>· {en ? "It runs no commands, installs no software and changes no files." : "Não executa comandos, não instala software e não altera ficheiros."}</li>
+              <li>· {en ? "It does not open arbitrary URLs or invent links." : "Não abre URLs arbitrárias nem inventa ligações."}</li>
+              <li>· {en ? "It stores no conversations on the server; history stays in this browser only when you enable it." : "Não guarda conversas no servidor; o histórico fica neste browser só quando o ligas."}</li>
+              <li>· {en ? "It does not decide permissions or approve changes on its own." : "Não decide permissões nem aprova alterações por conta própria."}</li>
             </ul>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl border border-line bg-surface p-3 text-[calc(12px*var(--ts))] leading-relaxed text-fg-faint">
+          <div className="flex items-start gap-2 rounded-xl border border-line bg-surface p-3 text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">
             <TriangleAlert size={12} className="mt-0.5 shrink-0" />
             <span>
               {en

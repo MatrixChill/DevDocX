@@ -22,6 +22,77 @@ earlier release.
 > Upstash for Redis ativo em Production pelo Marketplace da Vercel (`KV_REST_API_URL`/
 > `KV_REST_API_TOKEN`).
 
+## Experience audit after the first user feedback (2026-12-16)
+
+`scripts/experience-audit.mjs` (`npm run audit:experience`) is an autonomous evaluation of two
+feedback themes: rendered legibility/contrast and colour coherence. Run it against a production
+server on loopback (`BASE_URL=http://127.0.0.1:3115 node scripts/experience-audit.mjs`) with
+`AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`; it writes `docs/visual-audit/experience.json` and
+exits non-zero on any failure.
+
+- **Contrast:** every visible text element on `/`, `/explore`, `/design`, `/library`, `/assistant`
+  and `/settings` in `ink`, `paper` and `amoled` gets its effective foreground and background
+  composited and checked against WCAG 2.2 AA (4.5 normal, 3.0 large). Result: 18/18 states,
+  **3,903 text elements checked, 0 failures**; 969 elements over gradients or images are
+  counted as unmeasured, not as passes. Before the fixes the audit found 5 failures (matrix
+  swatch `opacity-40` at 9 px, the paper-theme terminal `$` on its dark preview, a `mono`
+  palette chip on a light surface in paper, and 9 px text in a design preview) — all fixed at
+  the source.
+- **Colour coherence:** the script fails if the route light or the click veil reintroduces
+  per-section hex hues or a `TONES` map. Result: **pass**. The click veil no longer paints
+  `/design` copper/yellow; every route uses `var(--accent)`.
+- **Assistant clarity** was verified by the focused Chromium spec `e2e/assistant.spec.ts`
+  (4/4) against the same production build; the new copy and localized controls were not
+  reviewed by a human or screen reader yet.
+- Gates on the same build: TypeScript 0, ESLint 0, Vitest 699/699 (93 files), production build
+  exit 0. The audit ran against the local production build only; production was not redeployed
+  or re-tested in this pass.
+
+## Visual review before publishing (2026-12-17)
+
+Run against the local production build with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off` on
+`127.0.0.1:3115`; no commit, push or deployment was done in this pass.
+
+- **Rendered-pixel contrast** (`artifacts/visual-review/pixel-contrast.mjs`, ignored by git):
+  33 states across `ink`, `paper`, `amoled` and desktop/mobile on `/`, `/explore`, `/design`,
+  `/library`, `/assistant`, `/effects`, `/lab/glass`. It captures a full-page frame with text
+  visible and a matching frame with text hidden, then samples the real background pixels under
+  the glyphs — covering gradients, canvas, images and Liquid Glass, not only flat colours.
+  Result: **159 failures before → 0 failures after**; 33 states, 9,009 elements measured, 2,790
+  over complex surfaces, 141 unmeasured (reported, not counted as passes).
+- **Typography experiment:** 15 px vs 16 px captures for the assistant answer, the `/design`
+  hero description and the home lead card are in `artifacts/visual-review/compare/text-15-vs-16-*.jpg`.
+  Applied: assistant prose 15.5 px (suggestions/input 15 px, cards/sidebar 14 px); main hero and
+  section descriptions 15–16 px.
+- **Local identity and global green:** `.page-hero` uses per-route `--area-accent` tokens
+  (design copper, effects cyan, catalogue lime, etc.) with darker paper overrides for the
+  gradient, hairline and kicker; `.route-light`, `.route-veil` and primary actions remain
+  Matrix green. Before/after side-by-side JPEGs are in `artifacts/visual-review/compare/`.
+- **Assistant capabilities:** the sidebar now has an “O que faz” card beside “Limites” and
+  “O que não faz”, with accurate statements about local catalogue search, optional AI provider,
+  Workspace confirmation and the absence of command execution or arbitrary URLs. The scroll
+  now lands at the start of the answer instead of the bottom. Checked in Chromium at 390/1280 px;
+  not reviewed by a human or screen reader yet.
+- **Animations, transitions and interactions** (`effects-check.mjs`, before/after JSON): home
+  hover lift `translateY(-2px)` and border/shadow unchanged, keyboard focus ring `2px solid
+  rgba(0, 255, 65, 0.9)`, click veil accent `#00ff41`, reduced-motion layer off with no veil,
+  reduced-quality layer off, assistant composer focus glow, library hover lift, glass-lab slider
+  16→26. Liquid Glass blur is now actually applied in Chromium after removing manual
+  `-webkit-backdrop-filter` duplicates (computed `blur(22px) saturate(1.55)` on `.glass-panel`).
+- **Performance** (`perf.mjs`, 3 runs per page/viewport): local before/after parity in payload
+  (desktop home JS 396.9→396.8 kB, total 714→715 kB, requests 78→79; design/assistant within
+  1 kB). Second after run: LCP desktop home 276 ms, design 212 ms, library 256 ms, assistant
+  176 ms; mobile home 176 ms, design 156 ms, library 220 ms, assistant 132 ms. First after run
+  had mobile library/assistant outliers (388/220 ms); re-run settled at 220/132 ms. Published
+  production on the same Chromium/network: LCP 512–784 ms and home JS 593.5 kB / total 902 kB;
+  the difference is host/network plus production-only scripts, not the local change.
+- **Gates on the final build:** TypeScript 0, ESLint 0, Vitest 699/699 (93 files), production
+  build exit 0, `audit:experience` 18/18 states with 3,903 checked / 0 failures / 969
+  unmeasured / coherence pass, pixel audit 0 failures, filter-facet E2E fixed and passing.
+- **Playwright Chromium full suite:** 204/204 passed (3.7 min, exit 0) on the final build,
+  including `filter-facet.spec.ts` after the `preventScroll` fix; log in
+  `artifacts/visual-review/playwright-after.log`.
+
 ## Public-edition gates
 
 Run in the clean public export with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`:
