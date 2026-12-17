@@ -52,9 +52,25 @@ for the application (`0.x` until a stable `1.0`).
     `audit:experience` 18 states / 0 failures / coherence pass, `audit:visual`-style effects check
     pass (hover, focus ring, green veil, reduced motion, reduced quality, glass slider),
     local performance parity before/after (home JS 396.9→396.8 kB, total 714→715 kB, LCP
-    252→276 ms second run). Published production is slower on the same browser because of the
-    host/network (LCP 512–784 ms; home JS 593.5 kB, total 902 kB). Playwright Chromium
-    204/204 passed (3.7 min, including filter-facet after the preventScroll fix).
+    252→276 ms second run). The previously published production measured slower on the same
+    browser because of the host/network (LCP 512–784 ms; home JS 593.5 kB, total 902 kB).
+    Playwright Chromium 204/204 passed (3.7 min, including filter-facet after the preventScroll
+    fix).
+  - **Production deployment and validation (2026-12-17, code `e5a4758`):** Vercel Production
+    Ready in 53 s; `/settings` showed `0.69.0` / `e5a4758` / 14:45 UTC. 48 visual states
+    (ink/paper/amoled × desktop/mobile × 8 pages) returned 200 with no overflow, console errors
+    or failed resources. `GET /api/chat` and `/api/ai/health` reported Groq
+    `openai/gpt-oss-120b` reachable with `store:"shared"`; PT/EN answers returned 200 without
+    key leaks; the third immediate request returned app 429 and Upstash recorded 2 accepted
+    requests and 4,347 reserved tokens (budgets 6,000/min and 160,000/day), with no increment
+    for the rejected one and `inflight=0`. Deterministic recommend/architect endpoints returned
+    identical results twice. Lighthouse 13.8 production: mobile home 99, assistant 100,
+    design 100, explore 100, library 96; desktop assistant 100; all seven runs scored
+    accessibility/best practices/SEO 100 and logged 0 console errors/0 bad requests (desktop
+    home 68 is the known headless WebGL TBT limitation). Axe production: 60 pages, 0
+    violations. Production smoke 9/9, Playwright 25/25 (product, filter-facet, assistant-link,
+    library). No new services, variables, paid plans or firewall changes; temporary env file
+    deleted. Reports: `docs/visual-audit/production-2026-12-17.json`, `docs/visual-audit/a11y.json`.
 - Activated the Groq-backed AI assistant in the public beta with zero-cost layered controls:
   Vercel Bot Protection `Challenge`, Vercel WAF rule of 8 requests/60 s per IP on
   `POST /api/chat`, atomic app limits (4/10 min and 12/day per IP; 2/min and 75/day global;

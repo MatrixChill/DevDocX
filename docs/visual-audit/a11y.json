@@ -1,0 +1,425 @@
+{
+  "generatedAt": "2026-12-17T14:50:19.508Z",
+  "pages": [
+    {
+      "path": "/",
+      "name": "home",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 2
+    },
+    {
+      "path": "/explore",
+      "name": "explore",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/collections",
+      "name": "collections",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/tutorials",
+      "name": "tutorials",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/tutorials/primeira-semana",
+      "name": "trail",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/assistant",
+      "name": "assistant",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/design",
+      "name": "design",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "path": "/design/typography",
+      "name": "typography-studio",
+      "violations": [],
+      "passes": 31,
+      "incomplete": 2
+    },
+    {
+      "path": "/design/color",
+      "name": "color-studio",
+      "violations": [],
+      "passes": 32,
+      "incomplete": 2
+    },
+    {
+      "path": "/design/icons",
+      "name": "icon-studio",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 2
+    },
+    {
+      "path": "/design/materials",
+      "name": "material-studio",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 2
+    },
+    {
+      "path": "/design/textures",
+      "name": "texture-studio",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "path": "/design/components/liquid-button",
+      "name": "component-detail",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/prompts",
+      "name": "prompts",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/prompts/refinar-interface-existente",
+      "name": "prompt",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/prompts/studio",
+      "name": "studio",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/prompts/desktop-apple-liquid-glass",
+      "name": "prompt-038",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/glossary",
+      "name": "glossary",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/start",
+      "name": "start",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "path": "/settings",
+      "name": "settings",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/skills",
+      "name": "skills",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 2
+    },
+    {
+      "path": "/effects",
+      "name": "effects",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 2
+    },
+    {
+      "path": "/effects/liquid-glass",
+      "name": "effect",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/effects/fluid-ink",
+      "name": "fluid-ink",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/effects/dispersion",
+      "name": "dispersion",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/effects/magnetic-field",
+      "name": "magnetic-field",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/effects/type-particles",
+      "name": "type-particles",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/effects/lab",
+      "name": "signature-lab",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 2
+    },
+    {
+      "path": "/effects/lab/fluid-orb",
+      "name": "signature-lab-effect",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2
+    },
+    {
+      "path": "/design/recipes",
+      "name": "recipes",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/vision",
+      "name": "vision",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/workspace",
+      "name": "workspace",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/nexus",
+      "name": "nexus",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/library",
+      "name": "library",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2
+    },
+    {
+      "path": "/library/world/glass",
+      "name": "world-glass",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 2
+    },
+    {
+      "path": "/library/inspiration",
+      "name": "inspiration-gallery",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/library/coverage",
+      "name": "library-coverage",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/library/item/effect-particle-text",
+      "name": "library-lab",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/library/item/effect-reactbits-aurora",
+      "name": "library-038-external",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/video",
+      "name": "video",
+      "violations": [],
+      "passes": 32,
+      "incomplete": 1
+    },
+    {
+      "path": "/security",
+      "name": "security-hub",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 2
+    },
+    {
+      "path": "/security/lab",
+      "name": "security-lab",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2
+    },
+    {
+      "path": "/security/research",
+      "name": "security-research",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "path": "/security/knowledge",
+      "name": "security-knowledge",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "path": "/apis",
+      "name": "api-hub",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/apis/playground",
+      "name": "api-playground",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 1
+    },
+    {
+      "path": "/apis/open-meteo",
+      "name": "api-detail",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/communities",
+      "name": "communities",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/sdks",
+      "name": "sdks",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/services",
+      "name": "services",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/ideas",
+      "name": "ideas",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/ideas/weather-dashboard",
+      "name": "idea-detail",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "path": "/library/3d",
+      "name": "library-3d",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/feed",
+      "name": "developer-feed",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/packages",
+      "name": "package-explorer",
+      "violations": [],
+      "passes": 31,
+      "incomplete": 2
+    },
+    {
+      "path": "/open-source",
+      "name": "open-source-hub",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/challenges",
+      "name": "challenges",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    },
+    {
+      "path": "/career",
+      "name": "career-hub",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/documentation",
+      "name": "documentation-hub",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/environment",
+      "name": "environment-builder",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 1
+    }
+  ]
+}

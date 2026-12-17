@@ -93,6 +93,28 @@ Run against the local production build with `AI_DISABLED=1` and `PLAYGROUND_NETW
   including `filter-facet.spec.ts` after the `preventScroll` fix; log in
   `artifacts/visual-review/playwright-after.log`.
 
+## Production deployment validation (2026-12-17, commit `e5a4758`)
+
+Deployed from `main` (`e5a4758`) to `https://devdocx-web.vercel.app`; Vercel reported
+Production Ready in 53 s. `/settings` served version `0.69.0`, commit `e5a4758`, built
+2026-12-17 14:45 UTC. No new services, environment variables, paid plans or firewall rules
+were added; the temporary env file used only to read Upstash counters was deleted.
+
+| Check | Result |
+| --- | --- |
+| Visual production review | 48 states: `ink`/`paper`/`amoled` × desktop 1440×900 / mobile 390×844 × `/`, `/explore`, `/design`, `/library`, `/assistant`, `/effects`, `/lab/glass`, `/settings`. All **200**, overflow **0**, console errors **0**, bad responses **0**, failed resources **0**; screenshots in `artifacts/visual-review/production/` (ignored by git). Local accents stayed per area (design copper `#f0c36a`, effects cyan `#67e8f9`, catalogue lime `#c8f56a`; paper `#7a4a00`, `#075e70`, `#3f6212`) with global Matrix green `#00ff41` (`#056a2c` in paper). Glass blur computed `blur(12px) saturate(1.4)` in production. |
+| Browser smoke | 9/9: home/theme switch persists (ink→paper), search + favorites, combined filter URL, price facet scroll 600→600→600 with Escape, guides/prompts/trails, mobile bottom nav → tutorials, assistant capability cards + status badge, assistant mobile without overflow. 0 page errors, 0 failed requests. Next.js RSC prefetch aborts (53) are cancelled link prefetches, not failed resources. |
+| Playwright against production | **25/25**: `product.spec.ts` 13, `filter-facet.spec.ts` 1, `assistant-link.spec.ts` 3, `library.spec.ts` 8 (Chromium, 33.3 s + 13.4 s). |
+| Lighthouse 13.8 mobile | `/` **99** (LCP 1.465 s, TBT 77 ms, CLS 0.0007, 641 KiB); `/assistant` **100** (LCP 1.243 s, TBT 52 ms, 437 KiB); `/design` **100** (LCP 1.273 s, TBT 46 ms, 430 KiB); `/explore` **100** (LCP 1.336 s, TBT 63 ms, 451 KiB); `/library` **96** (LCP 2.018 s, TBT 148 ms, 731 KiB). Accessibility, best practices and SEO **100** on all. |
+| Lighthouse 13.8 desktop | `/assistant` **100** (LCP 0.455 s, TBT 0 ms, 445 KiB); `/` **68** (LCP 0.428 s, TBT 1,026 ms, 717 KiB) — headless SwiftShader WebGL cost, matching the previously documented 0.69 desktop finding (69 / TBT 1.0 s); accessibility/best practices/SEO 100. |
+| Lighthouse console/network | 0 console errors and 0 bad requests in all 7 final runs. A first desktop `/` run with `--disable-gpu` logged Three.js WebGL context-creation errors from the Lighthouse flag itself; the rerun without that flag (using SwiftShader) had 0 errors. |
+| Axe production | 60 pages, **0 violations** (0 critical/serious); `color-contrast` checks on gradients/images remain `incomplete` in Axe and were covered by the 33-state pixel audit locally (0 failures). Report: `docs/visual-audit/a11y.json`. |
+| AI and shared counters | `GET /api/chat` → 200 `openai/gpt-oss-120b`, `store:"shared"`; `/api/ai/health` reachable/served; PT and EN answers 200 without key leaks; third request 429 (`retry-after: 58`). Upstash before/after: day requests 0→2, per-IP 10m/day 0→2, minute 0→2, tokens 0→4,347, `inflight=0`; rejected request increments none. Details in `AI-ASSISTANT.md`. |
+| Deterministic recommendations | `/api/recommend` twice → identical (VS Code, Lapce, VSCodium, Zed); `/api/architect` twice → identical website plan. |
+| Production summary | `docs/visual-audit/production-2026-12-17.json`; full Lighthouse/Playwright/capture evidence in `artifacts/visual-review/production/` (ignored). |
+
+Not verified in production: real Safari/Firefox/WebKit, physical mobile/GPU and screen reader review; the production suite was Chromium only. The full 204-test local suite remains the broader regression gate.
+
 ## Public-edition gates
 
 Run in the clean public export with `AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`:

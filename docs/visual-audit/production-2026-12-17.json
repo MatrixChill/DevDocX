@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-17T15:00:25.192Z",
+  "base": "https://devdocx-web.vercel.app",
+  "build": {
+    "text": "VERSÃO E BUILD Versão 0.69.0 Commit e5a4758 Gerado em 2026-12-17 14:45 UTC Se isto não corresponder ao commit em revisão, o preview está a servir um build antigo."
+  },
+  "visual": {
+    "states": 48,
+    "issues": 0,
+    "themes": [
+      "ink",
+      "paper",
+      "amoled"
+    ],
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "pages": [
+      "home",
+      "explore",
+      "design",
+      "library",
+      "assistant",
+      "effects",
+      "glass",
+      "settings"
+    ],
+    "allHttp200": true,
+    "allNoOverflow": true,
+    "consoleErrors": 0,
+    "badResponses": 0,
+    "failedRequests": 0
+  },
+  "functional": {
+    "apiChatGetStatus": 200,
+    "apiChatGet": {
+      "configured": true,
+      "disabled": false,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallbackModels": [
+        "openai/gpt-oss-20b"
+      ],
+      "limits": {
+        "perTenMinutes": 4,
+        "perDay": 12,
+        "globalPerMinute": 2,
+        "globalPerDay": 75,
+        "tokenBudgetPerMinute": 6000,
+        "tokenBudgetPerDay": 160000,
+        "concurrentStreams": 2,
+        "store": "shared"
+      }
+    },
+    "healthStatus": 200,
+    "health": {
+      "mode": "provider",
+      "reachable": true,
+      "configuredModelServed": true,
+      "warning": null
+    },
+    "ai": {
+      "pt": {
+        "status": 200,
+        "ms": 1543,
+        "headers": {
+          "mode": "provider",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "retryAfter": null,
+          "contentType": "text/plain; charset=utf-8"
+        },
+        "length": 1119,
+        "hasKeyLeak": false,
+        "mentionsEclipse": true,
+        "preview": "**Recomendação**: **Eclipse IDE** (eclipse-ide)  \n\n**Porquê**:  \n- É totalmente gratuito (licença EPL‑2.0).  \n- Disponível para Windows, macOS e Linux.  \n- Extensível com plugins para muitas linguagens (Java, C/C++, Python, etc.).  \n- Boa documentação e comuni"
+      },
+      "en": {
+        "status": 200,
+        "ms": 1172,
+        "headers": {
+          "mode": "provider",
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "retryAfter": null,
+          "contentType": "text/plain; charset=utf-8"
+        },
+        "length": 1070,
+        "hasKeyLeak": false,
+        "mentionsTryHackMe": false,
+        "preview": "**Recommendation**  \nPortSwigger Web Security Academy (portswigger-web-security-academy)\n\n**Why**  \nFree, beginner‑level labs that focus on defensive web security concepts and provide step‑by‑step explanations. The platform runs in a web browser, so no install"
+      },
+      "third": {
+        "status": 429,
+        "ms": 188,
+        "headers": {
+          "mode": null,
+          "provider": null,
+          "model": null,
+          "retryAfter": "58",
+          "contentType": "application/json"
+        },
+        "body": "{\"error\":\"rate_limited\",\"message\":\"O assistente está a receber demasiados pedidos neste momento. Tenta novamente em instantes ou usa a pesquisa do catálogo.\",\"mode\":\"local\"}",
+        "hasKeyLeak": false
+      }
+    },
+    "upstash": {
+      "before": [],
+      "increments": [
+        {
+          "key": "devdocx:rl:chat:day:2026-12-17",
+          "before": 0,
+          "after": 2,
+          "delta": 2
+        },
+        {
+          "key": "devdocx:rl:chat:ip:10m:<client-ip>",
+          "before": 0,
+          "after": 2,
+          "delta": 2
+        },
+        {
+          "key": "devdocx:rl:chat:ip:day:2026-12-17:<client-ip>",
+          "before": 0,
+          "after": 2,
+          "delta": 2
+        },
+        {
+          "key": "devdocx:rl:chat:minute",
+          "before": 0,
+          "after": 2,
+          "delta": 2
+        },
+        {
+          "key": "devdocx:rl:chat:tokens:day:2026-12-17",
+          "before": 0,
+          "after": 4347,
+          "delta": 4347
+        },
+        {
+          "key": "devdocx:rl:chat:tokens:minute",
+          "before": 0,
+          "after": 4347,
+          "delta": 4347
+        }
+      ],
+      "after": [
+        {
+          "key": "devdocx:lock:chat:inflight",
+          "value": 0,
+          "ttlMs": 44485
+        },
+        {
+          "key": "devdocx:rl:chat:day:2026-12-17",
+          "value": 2,
+          "ttlMs": 33079652
+        },
+        {
+          "key": "devdocx:rl:chat:ip:10m:<client-ip>",
+          "value": 2,
+          "ttlMs": 596351
+        },
+        {
+          "key": "devdocx:rl:chat:ip:day:2026-12-17:<client-ip>",
+          "value": 2,
+          "ttlMs": 33079155
+        },
+        {
+          "key": "devdocx:rl:chat:minute",
+          "value": 2,
+          "ttlMs": 55860
+        },
+        {
+          "key": "devdocx:rl:chat:tokens:day:2026-12-17",
+          "value": 4347,
+          "ttlMs": 33078666
+        },
+        {
+          "key": "devdocx:rl:chat:tokens:minute",
+          "value": 4347,
+          "ttlMs": 55375
+        }
+      ]
+    },
+    "deterministic": {
+      "recommend": {
+        "statusA": 200,
+        "statusB": 200,
+        "identical": true,
+        "resources": [
+          "visual-studio-code",
+          "lapce",
+          "vscodium",
+          "zed"
+        ],
+        "universal": [
+          "repo:vscode",
+          "idea:video-editor",
+          "community:code-review-se",
+          "repo:neovim"
+        ],
+        "understanding": {
+          "technologies": [],
+          "concepts": [],
+          "constraints": [
+            "free"
+          ],
+          "beginner": false
+        }
+      },
+      "architect": {
+        "statusA": 200,
+        "statusB": 200,
+        "identical": true,
+        "kind": "website",
+        "planPresent": true,
+        "planJSONLength": 10518
+      }
+    }
+  },
+  "smoke": {
+    "checks": [
+      {
+        "name": "home loads and theme is ink",
+        "ok": true,
+        "detail": "theme=ink"
+      },
+      {
+        "name": "themes switch and persist",
+        "ok": true,
+        "detail": "ink->paper persisted"
+      },
+      {
+        "name": "explore search + favorite persists",
+        "ok": true,
+        "detail": "figma found and saved"
+      },
+      {
+        "name": "explore filters combine in URL",
+        "ok": true,
+        "detail": "results visible"
+      },
+      {
+        "name": "price facet keeps scroll position and closes with Escape",
+        "ok": true,
+        "detail": "600->600->600"
+      },
+      {
+        "name": "guides, prompts and trails render",
+        "ok": true,
+        "detail": "5 routes"
+      },
+      {
+        "name": "mobile bottom navigation reaches tutorials",
+        "ok": true,
+        "detail": "tutorials reached"
+      },
+      {
+        "name": "assistant capabilities and limits are visible",
+        "ok": true,
+        "detail": "cards + badge visible, no overflow"
+      },
+      {
+        "name": "assistant mobile remains without overflow",
+        "ok": true,
+        "detail": "no overflow, cards visible"
+      }
+    ],
+    "errors": [],
+    "badResponses": [],
+    "failedRequests": [],
+    "prefetchAborts": 53
+  },
+  "a11y": {
+    "generatedAt": "2026-12-17T14:50:19.508Z",
+    "pages": 60,
+    "pagesWithViolations": 0,
+    "totalViolations": 0,
+    "incompletePages": 60,
+    "pagesWithCriticalOrSerious": 0
+  },
+  "lighthouse": [
+    {
+      "name": "assistant-desktop",
+      "url": "https://devdocx-web.vercel.app/assistant",
+      "formFactor": "desktop",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-17T14:56:53.121Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 455,
+      "tbtMs": 0,
+      "cls": 0.0049,
+      "fcpMs": 455,
+      "speedIndexMs": 591,
+      "totalBytesKiB": 445,
+      "consoleErrors": 0,
+      "badRequests": 0,
+      "runtimeError": null
+    },
+    {
+      "name": "assistant-mobile",
+      "url": "https://devdocx-web.vercel.app/assistant",
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-17T14:55:21.881Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1243,
+      "tbtMs": 52,
+      "cls": 0,
+      "fcpMs": 1243,
+      "speedIndexMs": 1243,
+      "totalBytesKiB": 437,
+      "consoleErrors": 0,
+      "badRequests": 0,
+      "runtimeError": null
+    },
+    {
+      "name": "design-mobile",
+      "url": "https://devdocx-web.vercel.app/design",
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-17T14:56:03.157Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1273,
+      "tbtMs": 46,
+      "cls": 0,
+      "fcpMs": 1273,
+      "speedIndexMs": 1408,
+      "totalBytesKiB": 430,
+      "consoleErrors": 0,
+      "badRequests": 0,
+      "runtimeError": null
+    },
+    {
+      "name": "explore-mobile",
+      "url": "https://devdocx-web.vercel.app/explore",
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-17T14:56:15.833Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1336,
+      "tbtMs": 63,
+      "cls": 0,
+      "fcpMs": 1336,
+      "speedIndexMs": 1574,
+      "totalBytesKiB": 451,
+      "consoleErrors": 0,
+      "badRequests": 0,
+      "runtimeError": null
+    },
+    {
+      "name": "home-desktop",
+      "url": "https://devdocx-web.vercel.app/",
+      "formFactor": "desktop",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-17T14:57:21.539Z",
+      "scores": {
+        "performance": 68,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 428,
+      "tbtMs": 1026,
+      "cls": 0.0063,
+      "fcpMs": 428,
+      "speedIndexMs": 1866,
+      "totalBytesKiB": 717,
+      "consoleErrors": 0,
+      "badRequests": 0,
+      "runtimeError": null
+    },
+    {
+      "name": "home-mobile",
+      "url": "https://devdocx-web.vercel.app/",
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-17T14:54:30.679Z",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 1465,
+      "tbtMs": 77,
+      "cls": 0.0007,
+      "fcpMs": 1465,
+      "speedIndexMs": 2051,
+      "totalBytesKiB": 641,
+      "consoleErrors": 0,
+      "badRequests": 0,
+      "runtimeError": null
+    },
+    {
+      "name": "library-mobile",
+      "url": "https://devdocx-web.vercel.app/library",
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-17T14:55:47.326Z",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcpMs": 2018,
+      "tbtMs": 148,
+      "cls": 0,
+      "fcpMs": 2018,
+      "speedIndexMs": 2018,
+      "totalBytesKiB": 731,
+      "consoleErrors": 0,
+      "badRequests": 0,
+      "runtimeError": null
+    }
+  ]
+}
