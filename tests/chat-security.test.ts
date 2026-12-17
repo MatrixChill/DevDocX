@@ -35,12 +35,16 @@ function sse(content: string): Response {
 
 beforeEach(() => {
   resetRateLimits();
+  // CI sets AI_DISABLED=1 for the public-demo jobs; these tests exercise the
+  // mocked provider route, so the disabled switch must not leak in from the shell.
+  delete process.env.AI_DISABLED;
   process.env.GROQ_API_KEY = "test-key";
   // The route reads the forwarded address only behind a declared proxy.
   process.env.TRUST_PROXY = "1";
 });
 
 afterEach(() => {
+  delete process.env.AI_DISABLED;
   delete process.env.GROQ_API_KEY;
   delete process.env.TRUST_PROXY;
   vi.unstubAllGlobals();

@@ -24,6 +24,7 @@ const ENV_KEYS = [
   "OPENAI_API_KEY",
   "AI_BASE_URL",
   "AI_MODEL",
+  "AI_DISABLED",
 ];
 
 function clearEnv() {
