@@ -100,6 +100,10 @@ test.describe("homepage preview geometry", () => {
     await skipOnboarding(page);
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    // Previews mount when they approach the viewport; scroll to the library
+    // section so the geometry below measures mounted demos.
+    await page.locator(".home-library").scrollIntoViewIfNeeded();
+    await expect.poll(() => page.locator(".library-card__preview-demo .ddx-demo").count(), { timeout: 15_000 }).toBeGreaterThan(0);
 
     const geometry = await page.locator(".library-card__preview-demo").evaluateAll((nodes) =>
       nodes

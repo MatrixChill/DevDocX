@@ -2,7 +2,52 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import * as THREE from "three";
+import {
+  ACESFilmicToneMapping,
+  AdditiveBlending,
+  AmbientLight,
+  BoxGeometry,
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  CatmullRomCurve3,
+  Color,
+  Curve,
+  CylinderGeometry,
+  DirectionalLight,
+  DoubleSide,
+  EdgesGeometry,
+  EquirectangularReflectionMapping,
+  ExtrudeGeometry,
+  FogExp2,
+  Group,
+  HemisphereLight,
+  LineBasicMaterial,
+  LineSegments,
+  Material,
+  Mesh,
+  MeshBasicMaterial,
+  MeshPhysicalMaterial,
+  NormalBlending,
+  Path,
+  PerspectiveCamera,
+  PlaneGeometry,
+  PointLight,
+  Points,
+  PointsMaterial,
+  Raycaster,
+  SRGBColorSpace,
+  Scene,
+  ShaderMaterial,
+  Shape,
+  SphereGeometry,
+  Texture,
+  TorusGeometry,
+  TubeGeometry,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+} from "three";
 
 const GREEN = 0x00ff41;
 const MINT = 0xb8ffd2;
@@ -68,9 +113,9 @@ function environmentTexture(light: boolean) {
   ctx.fillStyle = horizon;
   ctx.fillRect(0, 350, 1024, 26);
 
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.mapping = THREE.EquirectangularReflectionMapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
+  const texture = new CanvasTexture(canvas);
+  texture.mapping = EquirectangularReflectionMapping;
+  texture.colorSpace = SRGBColorSpace;
   texture.needsUpdate = true;
   return texture;
 }
@@ -88,8 +133,8 @@ function glowTexture() {
   glow.addColorStop(1, "rgba(0,255,65,0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 64, 64);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
   return texture;
 }
 
@@ -105,13 +150,13 @@ function shadowTexture() {
   shadow.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = shadow;
   ctx.fillRect(0, 0, 256, 128);
-  return new THREE.CanvasTexture(canvas);
+  return new CanvasTexture(canvas);
 }
 
 /* --------------------------------------------------------------- geometry */
 
 function roundedRect(width: number, height: number, radius: number) {
-  const shape = new THREE.Shape();
+  const shape = new Shape();
   const x = -width / 2;
   const y = -height / 2;
   shape.moveTo(x + radius, y);
@@ -127,14 +172,14 @@ function roundedRect(width: number, height: number, radius: number) {
 }
 
 function dShape() {
-  const shape = new THREE.Shape();
+  const shape = new Shape();
   shape.moveTo(-0.78, -1);
   shape.lineTo(-0.78, 1);
   shape.lineTo(-0.02, 1);
   shape.bezierCurveTo(1.08, 1, 1.08, -1, -0.02, -1);
   shape.closePath();
 
-  const hole = new THREE.Path();
+  const hole = new Path();
   hole.moveTo(-0.34, -0.6);
   hole.lineTo(-0.34, 0.6);
   hole.lineTo(-0.02, 0.6);
@@ -145,7 +190,7 @@ function dShape() {
 }
 
 function xShape() {
-  const shape = new THREE.Shape();
+  const shape = new Shape();
   shape.moveTo(-0.9, 1);
   shape.lineTo(-0.2, 1);
   shape.lineTo(0, 0.56);
@@ -162,8 +207,8 @@ function xShape() {
   return shape;
 }
 
-function extrude(shape: THREE.Shape, depth = 0.34) {
-  const geometry = new THREE.ExtrudeGeometry(shape, {
+function extrude(shape: Shape, depth = 0.34) {
+  const geometry = new ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
     bevelThickness: 0.055,
@@ -180,16 +225,16 @@ function extrude(shape: THREE.Shape, depth = 0.34) {
 /* --------------------------------------------------------------- shaders */
 
 function gridMaterial(light: boolean) {
-  return new THREE.ShaderMaterial({
+  return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
+    blending: light ? NormalBlending : AdditiveBlending,
+    side: DoubleSide,
     uniforms: {
       uTime: { value: 0 },
-      uPointer: { value: new THREE.Vector2(0.5, 0.5) },
-      uInk: { value: new THREE.Color(light ? 0x0a5d2a : 0x004818) },
-      uAccent: { value: new THREE.Color(light ? 0x0b7a3a : 0x00ff4d) },
+      uPointer: { value: new Vector2(0.5, 0.5) },
+      uInk: { value: new Color(light ? 0x0a5d2a : 0x004818) },
+      uAccent: { value: new Color(light ? 0x0b7a3a : 0x00ff4d) },
       uOpacity: { value: light ? 0.62 : 1 },
     },
     vertexShader: `
@@ -239,11 +284,11 @@ function gridMaterial(light: boolean) {
 }
 
 function rainGlassMaterial(light: boolean) {
-  return new THREE.ShaderMaterial({
+  return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
+    blending: light ? NormalBlending : AdditiveBlending,
+    side: DoubleSide,
     uniforms: { uTime: { value: 0 }, uLight: { value: light ? 1 : 0 } },
     vertexShader: `
       varying vec2 vUv;
@@ -280,11 +325,11 @@ function rainGlassMaterial(light: boolean) {
 }
 
 function hologramMaterial(light: boolean) {
-  return new THREE.ShaderMaterial({
+  return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
+    blending: light ? NormalBlending : AdditiveBlending,
+    side: DoubleSide,
     uniforms: { uTime: { value: 0 }, uLight: { value: light ? 1 : 0 } },
     vertexShader: `
       varying vec2 vUv;
@@ -319,13 +364,13 @@ function hologramMaterial(light: boolean) {
 }
 
 function dataMaterial(color: number, light: boolean) {
-  return new THREE.ShaderMaterial({
+  return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+    blending: light ? NormalBlending : AdditiveBlending,
     uniforms: {
       uTime: { value: 0 },
-      uColor: { value: new THREE.Color(color) },
+      uColor: { value: new Color(color) },
     },
     vertexShader: `
       varying vec2 vUv;
@@ -349,14 +394,14 @@ function dataMaterial(color: number, light: boolean) {
 }
 
 function volumetricMaterial(color: number, strength: number, light: boolean) {
-  return new THREE.ShaderMaterial({
+  return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
+    blending: light ? NormalBlending : AdditiveBlending,
+    side: DoubleSide,
     uniforms: {
       uTime: { value: 0 },
-      uColor: { value: new THREE.Color(color) },
+      uColor: { value: new Color(color) },
       uStrength: { value: strength },
     },
     vertexShader: `
@@ -404,18 +449,18 @@ export default function DevDocxScene() {
     if (!host) return;
 
     const light = theme === "light";
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(light ? 0xdde9df : 0x040806);
-    scene.fog = new THREE.FogExp2(light ? 0xd9e6dc : 0x061009, light ? 0.021 : 0.028);
+    const scene = new Scene();
+    scene.background = new Color(light ? 0xdde9df : 0x040806);
+    scene.fog = new FogExp2(light ? 0xd9e6dc : 0x061009, light ? 0.021 : 0.028);
 
-    const camera = new THREE.PerspectiveCamera(41, 1, 0.1, 40);
+    const camera = new PerspectiveCamera(41, 1, 0.1, 40);
     let lookX = 0.55;
     camera.position.set(0.18, 0.12, 8.35);
     camera.lookAt(lookX, 0.05, -0.35);
 
-    let renderer: THREE.WebGLRenderer;
+    let renderer: WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({
+      renderer = new WebGLRenderer({
         antialias: true,
         alpha: false,
         powerPreference: "high-performance",
@@ -441,24 +486,24 @@ export default function DevDocxScene() {
     renderer.setPixelRatio(
       Math.min(window.devicePixelRatio, fullQuality ? 1.75 : 1.35) * (softwareRenderer ? 0.72 : 1),
     );
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.outputColorSpace = SRGBColorSpace;
+    renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = light ? 1.0 : 1.3;
     renderer.domElement.className = "spatial-canvas";
     renderer.domElement.setAttribute("aria-hidden", "true");
     host.appendChild(renderer.domElement);
 
-    const world = new THREE.Group();
+    const world = new Group();
     world.position.x = 0.16;
     scene.add(world);
 
-    const geometries: THREE.BufferGeometry[] = [];
-    const materials: THREE.Material[] = [];
-    const textures: THREE.Texture[] = [];
-    const track = <T extends THREE.BufferGeometry | THREE.Material | THREE.Texture>(item: T) => {
-      if (item instanceof THREE.BufferGeometry) geometries.push(item);
-      else if (item instanceof THREE.Texture) textures.push(item);
-      else materials.push(item as THREE.Material);
+    const geometries: BufferGeometry[] = [];
+    const materials: Material[] = [];
+    const textures: Texture[] = [];
+    const track = <T extends BufferGeometry | Material | Texture>(item: T) => {
+      if (item instanceof BufferGeometry) geometries.push(item);
+      else if (item instanceof Texture) textures.push(item);
+      else materials.push(item as Material);
       return item;
     };
 
@@ -469,7 +514,7 @@ export default function DevDocxScene() {
     /* ---------------------------------------------------------- monogram */
 
     const metal = track(
-      new THREE.MeshPhysicalMaterial({
+      new MeshPhysicalMaterial({
         color: light ? 0x2f6b4a : 0xf1fff5,
         metalness: 1,
         roughness: light ? 0.2 : 0.085,
@@ -478,51 +523,51 @@ export default function DevDocxScene() {
         iridescence: 0.22,
         iridescenceIOR: 1.34,
         envMapIntensity: light ? 2.6 : 3.4,
-        emissive: new THREE.Color(light ? 0x0a3a1d : 0x00240f),
+        emissive: new Color(light ? 0x0a3a1d : 0x00240f),
         emissiveIntensity: light ? 0.18 : 0.32,
       }),
     );
 
-    const monogram = new THREE.Group();
+    const monogram = new Group();
     monogram.position.set(0.22, 0.08, -0.98);
     monogram.rotation.set(-0.05, -0.3, 0.025);
     monogram.scale.setScalar(0.9);
     world.add(monogram);
 
     const dGeo = track(extrude(dShape()));
-    const dMesh = new THREE.Mesh(dGeo, metal);
+    const dMesh = new Mesh(dGeo, metal);
     dMesh.position.x = -0.83;
     dMesh.userData.href = "/library";
     monogram.add(dMesh);
 
     const xGeo = track(extrude(xShape(), 0.36));
-    const xMesh = new THREE.Mesh(xGeo, metal);
+    const xMesh = new Mesh(xGeo, metal);
     xMesh.position.x = 0.93;
     xMesh.userData.href = "/library";
     monogram.add(xMesh);
 
     const edgeMat = track(
-      new THREE.LineBasicMaterial({
+      new LineBasicMaterial({
         color: light ? 0x0b5c2c : 0x9dffc0,
         transparent: true,
         opacity: light ? 0.34 : 0.2,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         depthWrite: false,
       }),
     );
     for (const [geometry, parent] of [
-      [new THREE.EdgesGeometry(dGeo, 32), dMesh],
-      [new THREE.EdgesGeometry(xGeo, 32), xMesh],
+      [new EdgesGeometry(dGeo, 32), dMesh],
+      [new EdgesGeometry(xGeo, 32), xMesh],
     ] as const) {
       track(geometry);
-      parent.add(new THREE.LineSegments(geometry, edgeMat));
+      parent.add(new LineSegments(geometry, edgeMat));
     }
 
     /* ------------------------------------------------------------- prism */
 
     const prismShape = roundedRect(1.88, 2.48, 0.24);
     const prismGeo = track(
-      new THREE.ExtrudeGeometry(prismShape, {
+      new ExtrudeGeometry(prismShape, {
         depth: 0.55,
         bevelEnabled: true,
         bevelThickness: 0.14,
@@ -535,7 +580,7 @@ export default function DevDocxScene() {
     prismGeo.center();
 
     const prismMat = track(
-      new THREE.MeshPhysicalMaterial({
+      new MeshPhysicalMaterial({
         color: 0xffffff,
         metalness: 0,
         roughness: softwareRenderer ? 0.08 : 0.022,
@@ -547,18 +592,18 @@ export default function DevDocxScene() {
         thickness: 0.48,
         ior: 1.43,
         dispersion: 1.8,
-        attenuationColor: new THREE.Color(light ? 0x0a7a3c : 0x7dffc0),
+        attenuationColor: new Color(light ? 0x0a7a3c : 0x7dffc0),
         attenuationDistance: 5.5,
         clearcoat: 0.65,
         clearcoatRoughness: 0.02,
         iridescence: 0.04,
         iridescenceIOR: 1.26,
         specularIntensity: 1,
-        specularColor: new THREE.Color(0xffffff),
+        specularColor: new Color(0xffffff),
         envMapIntensity: light ? 2 : 1.35,
       }),
     );
-    const prism = new THREE.Mesh(prismGeo, prismMat);
+    const prism = new Mesh(prismGeo, prismMat);
     prism.position.set(1.86, 0.16, 0.62);
     prism.rotation.set(-0.025, -0.18, 0.012);
     prism.scale.setScalar(0.94);
@@ -566,44 +611,44 @@ export default function DevDocxScene() {
     world.add(prism);
 
     const prismRainMat = track(rainGlassMaterial(light));
-    const prismRainGeo = track(new THREE.PlaneGeometry(1.7, 2.24));
-    const prismRain = new THREE.Mesh(prismRainGeo, prismRainMat);
+    const prismRainGeo = track(new PlaneGeometry(1.7, 2.24));
+    const prismRain = new Mesh(prismRainGeo, prismRainMat);
     prismRain.position.z = 0.44;
     prism.add(prismRain);
 
-    const prismEdgesGeo = track(new THREE.EdgesGeometry(prismGeo, 24));
+    const prismEdgesGeo = track(new EdgesGeometry(prismGeo, 24));
     const prismEdgesMat = track(
-      new THREE.LineBasicMaterial({
+      new LineBasicMaterial({
         color: light ? 0x0b5c2c : 0xd0ffe2,
         transparent: true,
         opacity: light ? 0.6 : 0.74,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         depthWrite: false,
       }),
     );
-    prism.add(new THREE.LineSegments(prismEdgesGeo, prismEdgesMat));
+    prism.add(new LineSegments(prismEdgesGeo, prismEdgesMat));
 
     // A razor-thin second rim makes the optical body legible against black
     // without turning it into a grey box in front of the monogram.
-    const prismRimGeo = track(new THREE.EdgesGeometry(prismGeo, 12));
+    const prismRimGeo = track(new EdgesGeometry(prismGeo, 12));
     const prismRimMat = track(
-      new THREE.LineBasicMaterial({
+      new LineBasicMaterial({
         color: light ? 0x067a33 : 0x35ff83,
         transparent: true,
         opacity: light ? 0.52 : 0.42,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         depthWrite: false,
       }),
     );
-    const prismRim = new THREE.LineSegments(prismRimGeo, prismRimMat);
+    const prismRim = new LineSegments(prismRimGeo, prismRimMat);
     prismRim.scale.setScalar(1.018);
     prism.add(prismRim);
 
     /* --------------------------------------------------------------- orb */
 
-    const orbGeo = track(new THREE.SphereGeometry(0.48, 64, 64));
+    const orbGeo = track(new SphereGeometry(0.48, 64, 64));
     const orbMat = track(
-      new THREE.MeshPhysicalMaterial({
+      new MeshPhysicalMaterial({
         color: light ? 0x9fe3bb : 0xa9ecff,
         metalness: 0.12,
         roughness: softwareRenderer ? 0.16 : 0.04,
@@ -620,62 +665,62 @@ export default function DevDocxScene() {
         envMapIntensity: light ? 1.9 : 1.85,
       }),
     );
-    const orb = new THREE.Mesh(orbGeo, orbMat);
+    const orb = new Mesh(orbGeo, orbMat);
     orb.position.set(2.3, 1.12, 1.28);
     orb.userData.href = "/effects/particle-sphere";
     world.add(orb);
 
-    const ringGeo = track(new THREE.TorusGeometry(0.74, 0.007, 8, 180));
+    const ringGeo = track(new TorusGeometry(0.74, 0.007, 8, 180));
     const ringMat = track(
-      new THREE.MeshBasicMaterial({
+      new MeshBasicMaterial({
         color: light ? 0x0b7a3a : 0x8dffb0,
         transparent: true,
         opacity: light ? 0.55 : 0.48,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         depthWrite: false,
       }),
     );
-    const ring = new THREE.Mesh(ringGeo, ringMat);
+    const ring = new Mesh(ringGeo, ringMat);
     ring.position.copy(orb.position);
     ring.rotation.set(1.12, 0.22, 0.4);
     world.add(ring);
 
-    const orbitGeo = track(new THREE.TorusGeometry(0.93, 0.005, 6, 180));
+    const orbitGeo = track(new TorusGeometry(0.93, 0.005, 6, 180));
     const orbitMat = track(
-      new THREE.MeshBasicMaterial({
+      new MeshBasicMaterial({
         color: light ? 0x0b6f8a : 0x6ed8ff,
         transparent: true,
         opacity: light ? 0.28 : 0.2,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         depthWrite: false,
       }),
     );
-    const orbit = new THREE.Mesh(orbitGeo, orbitMat);
+    const orbit = new Mesh(orbitGeo, orbitMat);
     orbit.position.copy(orb.position);
     orbit.rotation.set(0.42, 1.08, -0.16);
     world.add(orbit);
 
     /* --------------------------------------------------------- hologram */
 
-    const holoGeo = track(new THREE.PlaneGeometry(2.2, 1.22, 1, 1));
+    const holoGeo = track(new PlaneGeometry(2.2, 1.22, 1, 1));
     const holoMat = track(hologramMaterial(light));
-    const holo = new THREE.Mesh(holoGeo, holoMat);
+    const holo = new Mesh(holoGeo, holoMat);
     holo.position.set(0.52, 2.05, -2.25);
     holo.rotation.set(-0.04, -0.13, 0.015);
     holo.userData.href = "/effects/matrix-rain";
     world.add(holo);
 
-    const holoFrameGeo = track(new THREE.EdgesGeometry(holoGeo));
+    const holoFrameGeo = track(new EdgesGeometry(holoGeo));
     const holoFrameMat = track(
-      new THREE.LineBasicMaterial({
+      new LineBasicMaterial({
         color: light ? 0x0b7a3a : 0x4dffb0,
         transparent: true,
         opacity: light ? 0.5 : 0.35,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         depthWrite: false,
       }),
     );
-    const holoFrame = new THREE.LineSegments(holoFrameGeo, holoFrameMat);
+    const holoFrame = new LineSegments(holoFrameGeo, holoFrameMat);
     holoFrame.position.copy(holo.position);
     holoFrame.rotation.copy(holo.rotation);
     world.add(holoFrame);
@@ -685,74 +730,74 @@ export default function DevDocxScene() {
       [1.16, 0.62],
       [-1.16, -0.62],
     ] as const) {
-      const nodeGeo = track(new THREE.BoxGeometry(0.055, 0.055, 0.055));
+      const nodeGeo = track(new BoxGeometry(0.055, 0.055, 0.055));
       const nodeMat = track(
-        new THREE.MeshBasicMaterial({
+        new MeshBasicMaterial({
           color: light ? 0x067a33 : 0x8dffc0,
           transparent: true,
           opacity: 0.9,
-          blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+          blending: light ? NormalBlending : AdditiveBlending,
         }),
       );
-      const node = new THREE.Mesh(nodeGeo, nodeMat);
+      const node = new Mesh(nodeGeo, nodeMat);
       node.position.set(x, y, 0.02);
       holo.add(node);
     }
 
     /* ------------------------------------------------------- data flows */
 
-    const streamGroup = new THREE.Group();
+    const streamGroup = new Group();
     world.add(streamGroup);
-    const streamMaterials: THREE.ShaderMaterial[] = [];
-    const pulses: { mesh: THREE.Mesh; curve: THREE.Curve<THREE.Vector3>; offset: number; speed: number }[] = [];
+    const streamMaterials: ShaderMaterial[] = [];
+    const pulses: { mesh: Mesh; curve: Curve<Vector3>; offset: number; speed: number }[] = [];
 
     const curves = [
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(2.16, 1.52, 1.26),
-        new THREE.Vector3(2.14, 0.94, 1.78),
-        new THREE.Vector3(1.72, 0.34, 1.25),
-        new THREE.Vector3(1.5, 0.05, 1.02),
+      new CatmullRomCurve3([
+        new Vector3(2.16, 1.52, 1.26),
+        new Vector3(2.14, 0.94, 1.78),
+        new Vector3(1.72, 0.34, 1.25),
+        new Vector3(1.5, 0.05, 1.02),
       ]),
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(2.1, 1.82, 1.02),
-        new THREE.Vector3(1.82, 2.32, -0.42),
-        new THREE.Vector3(1.34, 2.05, -1.42),
-        new THREE.Vector3(1.28, 1.7, -2.2),
+      new CatmullRomCurve3([
+        new Vector3(2.1, 1.82, 1.02),
+        new Vector3(1.82, 2.32, -0.42),
+        new Vector3(1.34, 2.05, -1.42),
+        new Vector3(1.28, 1.7, -2.2),
       ]),
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0.42, 0.9, 0.7),
-        new THREE.Vector3(0.3, 1.36, -0.66),
-        new THREE.Vector3(0.72, 1.68, -1.55),
-        new THREE.Vector3(0.86, 1.72, -2.24),
+      new CatmullRomCurve3([
+        new Vector3(0.42, 0.9, 0.7),
+        new Vector3(0.3, 1.36, -0.66),
+        new Vector3(0.72, 1.68, -1.55),
+        new Vector3(0.86, 1.72, -2.24),
       ]),
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(1.52, -1.18, 0.76),
-        new THREE.Vector3(1.76, -1.68, 0.04),
-        new THREE.Vector3(2.02, -1.52, -0.86),
+      new CatmullRomCurve3([
+        new Vector3(1.52, -1.18, 0.76),
+        new Vector3(1.76, -1.68, 0.04),
+        new Vector3(2.02, -1.52, -0.86),
       ]),
     ] as const;
 
     curves.forEach((curve, index) => {
-      const tubeGeo = track(new THREE.TubeGeometry(curve, 72, 0.013, 5, false));
+      const tubeGeo = track(new TubeGeometry(curve, 72, 0.013, 5, false));
       const material = track(
         dataMaterial(index >= 2 ? (light ? 0x0b6f8a : CYAN) : light ? 0x0b7a3a : GREEN, light),
       );
-      streamMaterials.push(material as THREE.ShaderMaterial);
-      const tube = new THREE.Mesh(tubeGeo, material);
+      streamMaterials.push(material as ShaderMaterial);
+      const tube = new Mesh(tubeGeo, material);
       streamGroup.add(tube);
 
-      const pulseGeo = new THREE.SphereGeometry(index >= 2 ? 0.034 : 0.05, 12, 12);
-      const pulseMat = new THREE.MeshBasicMaterial({
+      const pulseGeo = new SphereGeometry(index >= 2 ? 0.034 : 0.05, 12, 12);
+      const pulseMat = new MeshBasicMaterial({
         color: light ? (index >= 2 ? 0x0b6f8a : 0x067a33) : index >= 2 ? CYAN : 0xd6ffe2,
         transparent: true,
         opacity: 0.95,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         depthWrite: false,
       });
       geometries.push(pulseGeo);
       materials.push(pulseMat);
       for (let bead = 0; bead < 2; bead += 1) {
-        const mesh = new THREE.Mesh(pulseGeo, pulseMat);
+        const mesh = new Mesh(pulseGeo, pulseMat);
         streamGroup.add(mesh);
         pulses.push({ mesh, curve, offset: bead * 0.5 + index * 0.16, speed: 0.055 + index * 0.012 });
       }
@@ -762,12 +807,12 @@ export default function DevDocxScene() {
 
     const shaftMaterialA = track(volumetricMaterial(light ? 0x0b7a3a : 0x69ff9f, 2.1, light));
     const shaftMaterialB = track(volumetricMaterial(light ? 0x0b6f8a : 0x67d8ff, 1.45, light));
-    const shaftGeoA = track(new THREE.CylinderGeometry(0.1, 1.5, 5.3, 28, 1, true));
-    const shaftGeoB = track(new THREE.CylinderGeometry(0.08, 0.85, 4.6, 24, 1, true));
-    const shaftA = new THREE.Mesh(shaftGeoA, shaftMaterialA);
+    const shaftGeoA = track(new CylinderGeometry(0.1, 1.5, 5.3, 28, 1, true));
+    const shaftGeoB = track(new CylinderGeometry(0.08, 0.85, 4.6, 24, 1, true));
+    const shaftA = new Mesh(shaftGeoA, shaftMaterialA);
     shaftA.position.set(0.55, 1.65, -3.25);
     shaftA.rotation.set(0.06, 0.1, 0.14);
-    const shaftB = new THREE.Mesh(shaftGeoB, shaftMaterialB);
+    const shaftB = new Mesh(shaftGeoB, shaftMaterialB);
     shaftB.position.set(2.9, 1.7, -2.8);
     shaftB.rotation.set(-0.04, -0.08, -0.18);
     world.add(shaftA, shaftB);
@@ -775,22 +820,22 @@ export default function DevDocxScene() {
     /* -------------------------------------------------------------- floor */
 
     const floorMat = track(gridMaterial(light));
-    const floorGeo = track(new THREE.PlaneGeometry(22, 22, 1, 1));
-    const floor = new THREE.Mesh(floorGeo, floorMat);
+    const floorGeo = track(new PlaneGeometry(22, 22, 1, 1));
+    const floor = new Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0.4, -1.72, -0.25);
     world.add(floor);
 
     const shadowMat = track(
-      new THREE.MeshBasicMaterial({
+      new MeshBasicMaterial({
         map: track(shadowTexture()),
         transparent: true,
         opacity: light ? 0.22 : 0.55,
         depthWrite: false,
       }),
     );
-    const shadowGeo = track(new THREE.PlaneGeometry(4.8, 2.4));
-    const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+    const shadowGeo = track(new PlaneGeometry(4.8, 2.4));
+    const shadow = new Mesh(shadowGeo, shadowMat);
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.set(1.1, -1.68, 0.28);
     world.add(shadow);
@@ -813,52 +858,52 @@ export default function DevDocxScene() {
       moteHome[index * 3 + 1] = y;
       moteHome[index * 3 + 2] = z;
     }
-    const moteGeo = track(new THREE.BufferGeometry());
-    moteGeo.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
+    const moteGeo = track(new BufferGeometry());
+    moteGeo.setAttribute("position", new BufferAttribute(motePositions, 3));
     const moteMat = track(
-      new THREE.PointsMaterial({
+      new PointsMaterial({
         color: light ? 0x0b7a3a : 0x8dffb8,
         size: light ? 0.03 : 0.034,
         map: glow,
         transparent: true,
         opacity: light ? 0.6 : 0.72,
         depthWrite: false,
-        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+        blending: light ? NormalBlending : AdditiveBlending,
         sizeAttenuation: true,
       }),
     );
-    const motes = new THREE.Points(moteGeo, moteMat);
+    const motes = new Points(moteGeo, moteMat);
     world.add(motes);
 
     /* --------------------------------------------------------- lighting */
 
-    const ambient = new THREE.AmbientLight(light ? 0xf7fff9 : 0xd9f5e3, light ? 1.25 : 0.92);
-    const hemisphere = new THREE.HemisphereLight(
+    const ambient = new AmbientLight(light ? 0xf7fff9 : 0xd9f5e3, light ? 1.25 : 0.92);
+    const hemisphere = new HemisphereLight(
       light ? 0xffffff : 0xf0fff5,
       light ? 0xcfe4d2 : 0x071a10,
       light ? 1 : 0.72,
     );
-    const key = new THREE.PointLight(light ? 0xffffff : 0xaaffc2, light ? 42 : 62, 28, 2);
+    const key = new PointLight(light ? 0xffffff : 0xaaffc2, light ? 42 : 62, 28, 2);
     key.position.set(3.8, 4.5, 5.8);
-    const front = new THREE.PointLight(0xffffff, light ? 30 : 34, 11, 2);
+    const front = new PointLight(0xffffff, light ? 30 : 34, 11, 2);
     front.position.set(-1.6, 1.2, 5.6);
-    const rim = new THREE.PointLight(light ? 0x8be8b0 : 0x72d8ff, light ? 22 : 46, 24, 2);
+    const rim = new PointLight(light ? 0x8be8b0 : 0x72d8ff, light ? 22 : 46, 24, 2);
     rim.position.set(-4.2, 0.2, 4.2);
-    const under = new THREE.PointLight(light ? 0x2f9a5c : 0x00ff41, light ? 12 : 28, 12, 2);
+    const under = new PointLight(light ? 0x2f9a5c : 0x00ff41, light ? 12 : 28, 12, 2);
     under.position.set(1.2, -1.45, 1.3);
-    const core = new THREE.PointLight(light ? 0xffffff : 0xd4ffdf, light ? 16 : 22, 7, 2);
+    const core = new PointLight(light ? 0xffffff : 0xd4ffdf, light ? 16 : 22, 7, 2);
     core.position.set(2.46, 1.58, 1.65);
-    const fill = new THREE.DirectionalLight(0xffffff, light ? 1.2 : 1.7);
+    const fill = new DirectionalLight(0xffffff, light ? 1.2 : 1.7);
     fill.position.set(-2.5, 4, 6);
     scene.add(ambient, hemisphere, key, rim, under, core, fill, front);
 
     /* -------------------------------------------------------- interaction */
 
-    const raycaster = new THREE.Raycaster();
-    const pointerNdc = new THREE.Vector2(2, 2);
-    const pointerTarget = new THREE.Vector2(0, 0);
-    const pointerCurrent = new THREE.Vector2(0, 0);
-    const pointerWorld = new THREE.Vector2(3, 3);
+    const raycaster = new Raycaster();
+    const pointerNdc = new Vector2(2, 2);
+    const pointerTarget = new Vector2(0, 0);
+    const pointerCurrent = new Vector2(0, 0);
+    const pointerWorld = new Vector2(3, 3);
     let pointerStrength = 0;
     let blast = 0;
     let hovered = -1;
@@ -980,7 +1025,7 @@ export default function DevDocxScene() {
         moteVelocity[offset + 1] = vy;
         moteVelocity[offset + 2] = vz;
       }
-      const attribute = moteGeo.getAttribute("position") as THREE.BufferAttribute;
+      const attribute = moteGeo.getAttribute("position") as BufferAttribute;
       attribute.needsUpdate = true;
     }
 
@@ -1059,7 +1104,12 @@ export default function DevDocxScene() {
     renderer.domElement.addEventListener("click", onClick);
 
     resize();
-    frame = requestAnimationFrame(tick);
+    // Compile shaders asynchronously before the first frame so the scene does
+    // not freeze the main thread while it waits for the GPU.
+    const start = () => {
+      if (alive) frame = requestAnimationFrame(tick);
+    };
+    renderer.compileAsync(scene, camera).then(start, start);
 
     return () => {
       alive = false;

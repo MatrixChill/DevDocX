@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { ArrowRight, Compass, Layers, Sparkles } from "lucide-react";
-import { PACK_BY_SLUG } from "@/lib/packs";
-import { TRAIL_BY_SLUG } from "@/lib/trails";
 import { recommend, useProfile } from "@/lib/profile";
 import { useI18n } from "@/lib/i18n";
-import { TRAIL_LEVEL_LABELS_EN, trailFor } from "@/lib/editorial";
-import { packFor } from "@/lib/support-editorial";
-import { openOnboarding } from "@/components/onboarding";
+import { openOnboarding } from "@/lib/onboarding-events";
 
-export function PersonalPanel() {
+export type PersonalTrail = { slug: string; title: string; minutes: number; steps: number };
+export type PersonalPack = { slug: string; name: string; items: number; levelLabel: string };
+
+export function PersonalPanel({
+  trails,
+  packs,
+}: {
+  trails: Record<string, PersonalTrail>;
+  packs: Record<string, PersonalPack>;
+}) {
   const { profile, ready } = useProfile();
   const { locale, t } = useI18n();
 
@@ -43,10 +48,8 @@ export function PersonalPanel() {
   }
 
   const pick = recommend(profile);
-  const baseTrail = TRAIL_BY_SLUG.get(pick.trail);
-  const basePack = PACK_BY_SLUG.get(pick.pack);
-  const trail = baseTrail ? trailFor(baseTrail, locale) : undefined;
-  const pack = basePack ? packFor(basePack, locale) : undefined;
+  const trail = trails[pick.trail];
+  const pack = packs[pick.pack];
   const labels = profile.interests.length > 0 ? profile.interests.slice(0, 3).join(" · ") : t("personal.allCatalogue");
 
   return (
@@ -79,7 +82,7 @@ export function PersonalPanel() {
                 {trail.title}
               </span>
               <span className="mt-0.5 block text-[calc(12px*var(--ts))] text-fg-faint">
-                {t("personal.trail")} · {trail.minutes} min · {trail.steps.length} {locale === "en" ? "steps" : "passos"}
+                {t("personal.trail")} · {trail.minutes} min · {trail.steps} {locale === "en" ? "steps" : "passos"}
               </span>
             </span>
             <ArrowRight size={14} className="ml-auto shrink-0 text-fg-faint transition group-hover:translate-x-0.5 group-hover:text-accent" />
@@ -94,7 +97,7 @@ export function PersonalPanel() {
             <span className="min-w-0">
               <span className="block text-[calc(12.5px*var(--ts))] font-medium">{pack.name}</span>
               <span className="mt-0.5 block text-[calc(12px*var(--ts))] text-fg-faint">
-                {t("personal.pack")} · {pack.items.length} {t("personal.items")} · {locale === "en" ? TRAIL_LEVEL_LABELS_EN[pack.level] : pack.level}
+                {t("personal.pack")} · {pack.items} {t("personal.items")} · {pack.levelLabel}
               </span>
             </span>
             <ArrowRight size={14} className="ml-auto shrink-0 text-fg-faint transition group-hover:translate-x-0.5 group-hover:text-copper" />

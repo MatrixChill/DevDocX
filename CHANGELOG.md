@@ -3,6 +3,21 @@
 All notable changes to DevDocX are recorded here. The project follows semantic versioning
 for the application (`0.x` until a stable `1.0`).
 
+## Unreleased — homepage performance
+
+- **Lighter initial load:** onboarding, command palette and page help load on demand;
+  homepage personalization receives compact server-localised data; library previews mount
+  their demo engine only near the viewport.
+- **Scene:** Three.js uses named imports and compiles shaders asynchronously before the first
+  frame; adaptive quality, software-renderer fallback, visibility/FPS limits and the
+  reduced-motion poster remain.
+- **Particle word:** small CPU-backed mask and a single pixel buffer replace the large GPU
+  readback and per-particle draw calls; the effect stays, the first-load stall goes.
+- **Lighthouse desktop (median of 5):** performance 70 → 99, TBT 893 → 94 ms, JavaScript
+  415 → 214 KB, longest task 547 → 195 ms; LCP 364 → 365 ms, CLS 0.0063 → 0.0089.
+  Details in `docs/PERFORMANCE-HOMEPAGE.md`. This change is separate from the security
+  commit for 0.70.1.
+
 ## 0.70.1 — 2026-12-18
 
 ### Security

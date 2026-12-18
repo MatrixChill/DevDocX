@@ -10,7 +10,7 @@ import { useGraphicsPlan } from "@/lib/use-graphics-plan";
 import { renderProfileLabel } from "@/lib/graphics-quality";
 import { capabilityNotes, detectCapabilities, probeWebGL, type Capabilities } from "@/lib/capabilities";
 import { useProfile, setLevel, resetProfile, type Level } from "@/lib/profile";
-import { openOnboarding } from "@/components/onboarding";
+import { openOnboarding } from "@/lib/onboarding-events";
 import { LocaleToggle } from "@/components/locale-toggle";
 import { useI18n } from "@/lib/i18n";
 import { importLimitMessage, importTooLarge } from "@/lib/import-guard";

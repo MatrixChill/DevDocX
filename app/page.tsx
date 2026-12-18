@@ -28,6 +28,7 @@ import { CATALOG_STATS, RESOURCES } from "@/lib/catalog";
 import { TRAILS } from "@/lib/trails";
 import { TRAIL_LEVEL_LABELS_EN, trailFor } from "@/lib/editorial";
 import { PACKS } from "@/lib/packs";
+import { packFor } from "@/lib/support-editorial";
 import { VISUAL_STYLES } from "@/lib/styles";
 import { EFFECT_ENTRIES } from "@/lib/effect-atlas";
 import { LIBRARY_ITEMS, descriptionFor, kindLabel, nameFor, previewLabel } from "@/lib/library";
@@ -279,6 +280,26 @@ export default async function HomePage() {
   const featured = RESOURCES.filter((resource) => resource.featured).slice(0, 6);
   const lead = featured[0];
   const trails = TRAILS.slice(0, 3).map((trail) => trailFor(trail, locale));
+  const personalTrails = Object.fromEntries(
+    TRAILS.map((trail) => {
+      const localised = trailFor(trail, locale);
+      return [trail.slug, { slug: trail.slug, title: localised.title, minutes: localised.minutes, steps: localised.steps.length }];
+    }),
+  );
+  const personalPacks = Object.fromEntries(
+    PACKS.map((pack) => {
+      const localised = packFor(pack, locale);
+      return [
+        pack.slug,
+        {
+          slug: pack.slug,
+          name: localised.name,
+          items: localised.items.length,
+          levelLabel: locale === "en" ? TRAIL_LEVEL_LABELS_EN[pack.level] : pack.level,
+        },
+      ];
+    }),
+  );
   const styles = STYLE_IDS.map((id) => VISUAL_STYLES.find((style) => style.id === id)).filter(
     (style): style is (typeof VISUAL_STYLES)[number] => Boolean(style),
   );
@@ -406,7 +427,7 @@ export default async function HomePage() {
 
       {/* ---------------------------------------------------------- personal */}
       <section className="home-section home-section--tight">
-        <PersonalPanel />
+        <PersonalPanel trails={personalTrails} packs={personalPacks} />
       </section>
 
       {/* ------------------------------------------------------------- bento */}

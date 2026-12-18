@@ -31,7 +31,9 @@ export function ParticleWord() {
     if (!enabled) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: true });
+    // Both canvases stay CPU-backed: the mask is read once and the main canvas
+    // is blitted from a pixel buffer, so a GPU context only adds upload stalls.
+    const ctx = canvas.getContext("2d", { alpha: true, willReadFrequently: true });
     if (!ctx) return;
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -41,6 +43,9 @@ export function ParticleWord() {
     let positions: Float32Array = new Float32Array();
     let velocities: Float32Array = new Float32Array();
     let count = 0;
+    let pixels: ImageData | null = null;
+    let pixelWidth = 0;
+    let pixelHeight = 0;
     let raf = 0;
     let last = 0;
     let visible = true;
@@ -48,25 +53,30 @@ export function ParticleWord() {
     const pointer = { x: -999, y: -999 };
     let burst = 0;
 
+    // Sample the glyph from a small mask: a 640×280 readback costs a long
+    // synchronous stall on first load, while 160×70 gives the same particle
+    // count at a sixteenth of the pixels.
+    const SAMPLE_W = 160;
+    const SAMPLE_H = 70;
+
     function sample() {
       const sampleCanvas = document.createElement("canvas");
-      sampleCanvas.width = 640;
-      sampleCanvas.height = 280;
-      const sampleCtx = sampleCanvas.getContext("2d");
+      sampleCanvas.width = SAMPLE_W;
+      sampleCanvas.height = SAMPLE_H;
+      const sampleCtx = sampleCanvas.getContext("2d", { willReadFrequently: true });
       if (!sampleCtx) return;
 
-      sampleCtx.clearRect(0, 0, 640, 280);
+      sampleCtx.clearRect(0, 0, SAMPLE_W, SAMPLE_H);
       sampleCtx.fillStyle = "#ffffff";
-      sampleCtx.font = '900 210px "Arial Black", "Helvetica Neue", sans-serif';
+      sampleCtx.font = '900 53px "Arial Black", "Helvetica Neue", sans-serif';
       sampleCtx.textAlign = "center";
       sampleCtx.textBaseline = "middle";
-      sampleCtx.fillText(WORD, 320, 144);
-      const pixels = sampleCtx.getImageData(0, 0, 640, 280).data;
+      sampleCtx.fillText(WORD, SAMPLE_W / 2, 36);
+      const pixels = sampleCtx.getImageData(0, 0, SAMPLE_W, SAMPLE_H).data;
       const points: { x: number; y: number }[] = [];
-      const step = 5;
-      for (let y = 0; y < 280; y += step) {
-        for (let x = 0; x < 640; x += step) {
-          if ((pixels[(y * 640 + x) * 4 + 3] ?? 0) < 145) continue;
+      for (let y = 0; y < SAMPLE_H; y += 1) {
+        for (let x = 0; x < SAMPLE_W; x += 1) {
+          if ((pixels[(y * SAMPLE_W + x) * 4 + 3] ?? 0) < 145) continue;
           points.push({ x, y });
         }
       }
@@ -83,8 +93,8 @@ export function ParticleWord() {
       const padding = 12;
       for (let index = 0; index < limit; index += 1) {
         const point = points[index]!;
-        const tx = padding + (point.x / 640) * (width - padding * 2);
-        const ty = 24 + (point.y / 280) * (height - 32);
+        const tx = padding + (point.x / SAMPLE_W) * (width - padding * 2);
+        const ty = 24 + (point.y / SAMPLE_H) * (height - 32);
         targets[index * 2] = tx;
         targets[index * 2 + 1] = ty;
         const angle = Math.random() * Math.PI * 2;
@@ -96,23 +106,44 @@ export function ParticleWord() {
       }
     }
 
+    let measuredWidth = 0;
+    let measuredHeight = 0;
     function resize() {
       const rect = canvas!.getBoundingClientRect();
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      canvas!.width = Math.round(width * dpr);
-      canvas!.height = Math.round(height * dpr);
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const nextWidth = Math.max(1, rect.width);
+      const nextHeight = Math.max(1, rect.height);
+      if (nextWidth === measuredWidth && nextHeight === measuredHeight && count > 0) return;
+      measuredWidth = nextWidth;
+      measuredHeight = nextHeight;
+      width = nextWidth;
+      height = nextHeight;
+      pixelWidth = Math.max(1, Math.round(width * dpr));
+      pixelHeight = Math.max(1, Math.round(height * dpr));
+      canvas!.width = pixelWidth;
+      canvas!.height = pixelHeight;
+      pixels = ctx!.createImageData(pixelWidth, pixelHeight);
       sample();
     }
 
     function frame(now: number) {
       raf = requestAnimationFrame(frame);
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || !pixels) return;
       if (now - last < 33) return;
       last = now;
-      ctx!.clearRect(0, 0, width, height);
+      // Draw into one pixel buffer instead of issuing hundreds of fillStyle
+      // and fillRect calls per frame. On software canvas those calls are the
+      // dominant cost and stall the main thread during the first paint.
+      const data = pixels.data;
+      data.fill(0);
       const light = document.documentElement.dataset.theme === "paper";
+      const normalR = light ? 6 : 0;
+      const normalG = light ? 122 : 255;
+      const normalB = light ? 51 : 65;
+      const headR = light ? 4 : 214;
+      const headG = light ? 105 : 255;
+      const headB = light ? 55 : 226;
+      const scaleX = pixelWidth / width;
+      const scaleY = pixelHeight / height;
 
       for (let index = 0; index < count; index += 1) {
         const offset = index * 2;
@@ -162,14 +193,26 @@ export function ParticleWord() {
 
         const settled = Math.min(1, Math.max(0, 1 - Math.hypot(tx - x, ty - y) / 30));
         const head = settled > 0.96 && index % 6 === 0;
-        const rgb = light
-          ? head ? "4, 105, 55" : "6, 122, 51"
-          : head ? "214,255,226" : "0,255,65";
-        ctx!.fillStyle = `rgba(${rgb},${(0.42 + settled * 0.54).toFixed(3)})`;
-        const size = index % 7 === 0 ? 1.8 : 1.25;
-        ctx!.fillRect(x, y, size, size);
+        const size = Math.max(1, Math.round((index % 7 === 0 ? 1.8 : 1.25) * dpr));
+        const alpha = Math.round((0.42 + settled * 0.54) * 255);
+        const left = Math.round(x * scaleX);
+        const top = Math.round(y * scaleY);
+        for (let oy = 0; oy < size; oy += 1) {
+          const py = top + oy;
+          if (py < 0 || py >= pixelHeight) continue;
+          for (let ox = 0; ox < size; ox += 1) {
+            const px = left + ox;
+            if (px < 0 || px >= pixelWidth) continue;
+            const at = (py * pixelWidth + px) * 4;
+            data[at] = head ? headR : normalR;
+            data[at + 1] = head ? headG : normalG;
+            data[at + 2] = head ? headB : normalB;
+            data[at + 3] = alpha;
+          }
+        }
       }
 
+      ctx!.putImageData(pixels, 0, 0);
       burst *= 0.93;
       if (burst < 0.01) burst = 0;
     }

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Compass, GraduationCap, Hammer, Sparkles, X } from "lucide-react";
 import clsx from "clsx";
 import { useI18n } from "@/lib/i18n";
+import { OPEN_EVENT } from "@/lib/onboarding-events";
 import {
   recommend,
   saveProfile,
@@ -15,12 +16,6 @@ import {
   type Goal,
   type Level,
 } from "@/lib/profile";
-
-const OPEN_EVENT = "ddx-onboarding-open";
-
-export function openOnboarding() {
-  window.dispatchEvent(new Event(OPEN_EVENT));
-}
 
 /** Question 1 — how much programming the visitor already does. */
 const EXPERIENCES: { id: Experience; label: string; labelEn: string; hint: string; hintEn: string; level: Level }[] = [
@@ -48,12 +43,12 @@ const BUDGETS: { id: Budget; label: string; labelEn: string; hint: string; hintE
   { id: "any", label: "Não tenho preferência", labelEn: "No preference", hint: "Sem filtro de orçamento nas recomendações.", hintEn: "No budget filter on recommendations." },
 ];
 
-export function Onboarding() {
+export function Onboarding({ autoOpen = false }: { autoOpen?: boolean }) {
   const router = useRouter();
   const { profile } = useProfile();
   const { locale } = useI18n();
   const en = locale === "en";
-  const [manualOpen, setManualOpen] = useState(false);
+  const [manualOpen, setManualOpen] = useState(autoOpen);
   const [step, setStep] = useState(0);
   const [level, setLevelChoice] = useState<Level>("guided");
   const [experience, setExperience] = useState<Experience>("never");

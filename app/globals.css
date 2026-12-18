@@ -2378,6 +2378,20 @@
   min-height: 0;
 }
 
+/* The live demo mounts only near the viewport; this poster keeps the card
+   frame painted with the same dark stage and signal grid until then. */
+.home-library__preview-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background:
+    radial-gradient(60% 80% at 50% 42%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 72%),
+    linear-gradient(to right, color-mix(in oklab, var(--accent) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--accent) 8%, transparent) 1px, transparent 1px),
+    #050806;
+  background-size: auto, 22px 22px, 22px 22px, auto;
+}
+
 .home-library__art--demo .library-card__preview-demo .ddx-demo {
   position: absolute;
   inset: 0;
