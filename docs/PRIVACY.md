@@ -80,8 +80,10 @@ limit, 45 seconds for a concurrency slot) and are lost on restart. They are not 
 When the shared store is configured (active in the public beta Production through the Vercel
 Marketplace Upstash variables `KV_REST_API_URL`/`KV_REST_API_TOKEN`; direct
 `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` are also accepted), the same client IP,
-request/token counters and expiry are stored in that Upstash Redis database. Without the store or
-if it is unreachable, counters stay in process memory for a short period. The hosting provider
+request/token counters and expiry are stored in that Upstash Redis database. When the store is
+configured but unreachable or slow, the assistant serves the deterministic local fallback and
+does not call the provider; counters stay in process memory only in local development without a
+shared store. The hosting provider
 may keep standard access logs (IP, path, user agent) under its own policy; this repository does
 not control that retention.
 
@@ -90,7 +92,7 @@ not control that retention.
 | Party | When | Data |
 | --- | --- | --- |
 | AI provider (Groq or a configured OpenAI-compatible endpoint) | only when the assistant is used and a key is configured | the question, recent messages, profile fields and retrieved public catalogue text |
-| Upstash Redis REST (shared limiter; active in public beta Production) | when the store is configured and the assistant is used | client IP and rate-limit/token/concurrency counters with expiry |
+| Upstash Redis REST (shared limiter; active in public beta Production) | when the store is configured and `/api/chat` or `/api/ai/health` is used | client IP and rate-limit/token/concurrency counters with expiry |
 | Hosting/CDN provider (Vercel) | every request | standard HTTP request data, plus firewall/bot signals, under its policy |
 
 No analytics, advertising, social widgets, remote fonts or third-party scripts are loaded.

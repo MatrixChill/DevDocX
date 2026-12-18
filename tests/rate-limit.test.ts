@@ -148,7 +148,7 @@ describe("shared windows", () => {
     expect((init.headers as Record<string, string>).authorization).toBe("Bearer market-token");
   });
 
-  it("falls back to memory when the shared store fails", async () => {
+  it("fails closed when the shared store fails instead of using per-instance memory", async () => {
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io");
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "token");
     vi.stubGlobal(
@@ -158,7 +158,7 @@ describe("shared windows", () => {
       }),
     );
     const states = await checkLimits([{ key: "fallback", limit: 2, windowMs: 1000 }]);
-    expect(states[0]).toMatchObject({ ok: true, shared: false, remaining: 1 });
+    expect(states[0]).toMatchObject({ ok: false, shared: false, unavailable: true, remaining: 0 });
   });
 
   it("limits concurrent slots and releases them", async () => {

@@ -4,7 +4,13 @@ import { RESOURCES, CATALOG_STATS } from "@/lib/catalog";
 import { retrieveForQuestion } from "@/lib/ai/retrieval";
 import { universalPicks, universalPromptBlock } from "@/lib/ai/universal-context";
 import { devdocxGuideBlock } from "@/lib/ai/devdocx-context";
-import { acquireConcurrencySlot, checkLimits, clientKey, sharedLimiterConfigured } from "@/lib/rate-limit";
+import {
+  acquireConcurrencySlot,
+  checkLimits,
+  clientKey,
+  sharedLimiterConfigured,
+  sharedLimiterRequired,
+} from "@/lib/rate-limit";
 import { bodyExceedsLimit, isSameOriginRequest, MAX_CHAT_BODY_BYTES, readBodyCapped } from "@/lib/request-guard";
 import { groqConfig } from "@/lib/ai/groq";
 import { planProject } from "@/lib/architect";
@@ -342,7 +348,33 @@ export async function POST(request: Request) {
     );
   }
 
+  // Production must not spend the provider key when the shared quota cannot
+  // be confirmed: different serverless instances would each allow the local
+  // budget. The client turns this into the deterministic catalogue answer.
+  const localOnly = (error: string, message: string, retryAfter = "30") =>
+    jsonError(
+      { error, message, mode: "local", fallback: "local" },
+      503,
+      { "retry-after": retryAfter },
+    );
+  if (sharedLimiterRequired() && !sharedLimiterConfigured()) {
+    return localOnly(
+      "shared_limiter_unconfigured",
+      locale === "en"
+        ? "The AI is temporarily unavailable because the shared quota is not configured. Deterministic catalogue search is still available."
+        : "A IA está temporariamente indisponível porque a quota partilhada não está configurada. A pesquisa determinística no catálogo continua disponível.",
+    );
+  }
+
   const slot = await acquireConcurrencySlot("chat:inflight", CHAT_LIMITS.concurrentStreams);
+  if (slot.unavailable) {
+    return localOnly(
+      "limiter_unavailable",
+      locale === "en"
+        ? "The AI is temporarily unavailable because the shared quota could not be verified. Deterministic catalogue search is still available."
+        : "A IA está temporariamente indisponível porque não foi possível confirmar a quota partilhada. A pesquisa determinística no catálogo continua disponível.",
+    );
+  }
   if (!slot.ok) {
     return jsonError(
       {
@@ -375,112 +407,165 @@ export async function POST(request: Request) {
     // Shared when Upstash is configured, in-memory otherwise. Invalid requests
     // were rejected above so they cannot spend budget. Every window is checked
     // and incremented atomically, and a rejected request consumes no daily
-    // request or token budget.
+    // request or token budget. One call to `reserveQuota` is required for
+    // every provider request, including each model fallback attempt: Groq's
+    // request and token quotas count provider calls, not user questions.
     const key = clientKey(request);
     const day = utcDayKey();
     const dayWindowMs = msUntilUtcMidnight();
-    const [
-      minuteLimit,
-      shortLimit,
-      ipDayLimit,
-      globalDayLimit,
-      tokenMinuteLimit,
-      tokenDayLimit,
-    ] = await checkLimits([
-      { key: "chat:minute", limit: CHAT_LIMITS.globalPerMinute, windowMs: 60_000 },
-      { key: `chat:ip:10m:${key}`, limit: CHAT_LIMITS.perIpTenMinutes, windowMs: 10 * 60_000 },
-      { key: `chat:ip:day:${day}:${key}`, limit: CHAT_LIMITS.perIpDay, windowMs: dayWindowMs },
-      { key: `chat:day:${day}`, limit: CHAT_LIMITS.globalPerDay, windowMs: dayWindowMs },
-      {
-        key: "chat:tokens:minute",
-        limit: CHAT_TOKEN_BUDGET.perMinute,
-        windowMs: 60_000,
-        cost: requestTokens,
-      },
-      {
-        key: `chat:tokens:day:${day}`,
-        limit: CHAT_TOKEN_BUDGET.perDay,
-        windowMs: dayWindowMs,
-        cost: requestTokens,
-      },
-    ]);
     const retryAfter = (state: { resetAt: number }) =>
       String(Math.max(1, Math.ceil((state.resetAt - Date.now()) / 1000)));
 
-    if ((minuteLimit && !minuteLimit.ok) || (tokenMinuteLimit && !tokenMinuteLimit.ok)) {
-      const blocked = minuteLimit && !minuteLimit.ok ? minuteLimit : tokenMinuteLimit;
-      if (blocked) {
+    const reserveQuota = async (): Promise<Response | null> => {
+      const [
+        minuteLimit,
+        shortLimit,
+        ipDayLimit,
+        globalDayLimit,
+        tokenMinuteLimit,
+        tokenDayLimit,
+      ] = await checkLimits([
+        { key: "chat:minute", limit: CHAT_LIMITS.globalPerMinute, windowMs: 60_000 },
+        { key: `chat:ip:10m:${key}`, limit: CHAT_LIMITS.perIpTenMinutes, windowMs: 10 * 60_000 },
+        { key: `chat:ip:day:${day}:${key}`, limit: CHAT_LIMITS.perIpDay, windowMs: dayWindowMs },
+        { key: `chat:day:${day}`, limit: CHAT_LIMITS.globalPerDay, windowMs: dayWindowMs },
+        {
+          key: "chat:tokens:minute",
+          limit: CHAT_TOKEN_BUDGET.perMinute,
+          windowMs: 60_000,
+          cost: requestTokens,
+        },
+        {
+          key: `chat:tokens:day:${day}`,
+          limit: CHAT_TOKEN_BUDGET.perDay,
+          windowMs: dayWindowMs,
+          cost: requestTokens,
+        },
+      ]);
+      const quotaState = [
+        minuteLimit,
+        shortLimit,
+        ipDayLimit,
+        globalDayLimit,
+        tokenMinuteLimit,
+        tokenDayLimit,
+      ];
+      const unavailable = quotaState.find((state) => !state || state.unavailable);
+      if (unavailable) {
+        return localOnly(
+          "limiter_unavailable",
+          locale === "en"
+            ? "The AI is temporarily unavailable because the shared quota could not be verified. Deterministic catalogue search is still available."
+            : "A IA está temporariamente indisponível porque não foi possível confirmar a quota partilhada. A pesquisa determinística no catálogo continua disponível.",
+          unavailable.resetAt > Date.now() ? retryAfter(unavailable) : "30",
+        );
+      }
+
+      if ((minuteLimit && !minuteLimit.ok) || (tokenMinuteLimit && !tokenMinuteLimit.ok)) {
+        const blocked = minuteLimit && !minuteLimit.ok ? minuteLimit : tokenMinuteLimit;
+        if (blocked) {
+          return jsonError(
+            {
+              error: "rate_limited",
+              message:
+                locale === "en"
+                  ? "The assistant is receiving too many requests right now. Try again in a moment or use catalogue search."
+                  : "O assistente está a receber demasiados pedidos neste momento. Tenta novamente em instantes ou usa a pesquisa do catálogo.",
+              mode: "local",
+            },
+            429,
+            { "retry-after": retryAfter(blocked) },
+          );
+        }
+      }
+      if (shortLimit && !shortLimit.ok) {
         return jsonError(
           {
             error: "rate_limited",
             message:
               locale === "en"
-                ? "The assistant is receiving too many requests right now. Try again in a moment or use catalogue search."
-                : "O assistente está a receber demasiados pedidos neste momento. Tenta novamente em instantes ou usa a pesquisa do catálogo.",
+                ? `You reached the limit for this period (${CHAT_LIMITS.perIpTenMinutes} questions every 10 minutes). Catalogue search is still available; try the AI again later.`
+                : `Atingiste o limite deste período (${CHAT_LIMITS.perIpTenMinutes} perguntas em 10 minutos). A pesquisa no catálogo continua disponível; tenta a IA novamente mais tarde.`,
             mode: "local",
           },
           429,
-          { "retry-after": retryAfter(blocked) },
+          { "retry-after": retryAfter(shortLimit) },
         );
       }
-    }
-    if (shortLimit && !shortLimit.ok) {
-      return jsonError(
-        {
-          error: "rate_limited",
-          message:
-            locale === "en"
-              ? `You reached the limit for this period (${CHAT_LIMITS.perIpTenMinutes} questions every 10 minutes). Catalogue search is still available; try the AI again later.`
-              : `Atingiste o limite deste período (${CHAT_LIMITS.perIpTenMinutes} perguntas em 10 minutos). A pesquisa no catálogo continua disponível; tenta a IA novamente mais tarde.`,
-          mode: "local",
-        },
-        429,
-        { "retry-after": retryAfter(shortLimit) },
-      );
-    }
-    if (ipDayLimit && !ipDayLimit.ok) {
-      return jsonError(
-        {
-          error: "daily_limit",
-          message:
-            locale === "en"
-              ? `You reached the daily limit of ${CHAT_LIMITS.perIpDay} questions. Catalogue search is still available; you can ask the AI again tomorrow.`
-              : `Atingiste o limite de ${CHAT_LIMITS.perIpDay} perguntas por dia. A pesquisa no catálogo continua disponível; podes perguntar à IA novamente amanhã.`,
-          mode: "local",
-        },
-        429,
-        { "retry-after": retryAfter(ipDayLimit) },
-      );
-    }
-    if ((globalDayLimit && !globalDayLimit.ok) || (tokenDayLimit && !tokenDayLimit.ok)) {
-      const blocked = globalDayLimit && !globalDayLimit.ok ? globalDayLimit : tokenDayLimit;
-      if (blocked) {
+      if (ipDayLimit && !ipDayLimit.ok) {
         return jsonError(
           {
             error: "daily_limit",
             message:
               locale === "en"
-                ? "The assistant's daily beta limit was reached. Catalogue search is still available; try again tomorrow."
-                : "O limite diário do assistente na beta foi atingido. A pesquisa no catálogo continua disponível; tenta novamente amanhã.",
+                ? `You reached the daily limit of ${CHAT_LIMITS.perIpDay} questions. Catalogue search is still available; you can ask the AI again tomorrow.`
+                : `Atingiste o limite de ${CHAT_LIMITS.perIpDay} perguntas por dia. A pesquisa no catálogo continua disponível; podes perguntar à IA novamente amanhã.`,
+            mode: "local",
+          },
+          429,
+          { "retry-after": retryAfter(ipDayLimit) },
+        );
+      }
+      if ((globalDayLimit && !globalDayLimit.ok) || (tokenDayLimit && !tokenDayLimit.ok)) {
+        const blocked = globalDayLimit && !globalDayLimit.ok ? globalDayLimit : tokenDayLimit;
+        if (blocked) {
+          return jsonError(
+            {
+              error: "daily_limit",
+              message:
+                locale === "en"
+                  ? "The assistant's daily beta limit was reached. Catalogue search is still available; try again tomorrow."
+                  : "O limite diário do assistente na beta foi atingido. A pesquisa no catálogo continua disponível; tenta novamente amanhã.",
+              mode: "local",
+            },
+            429,
+            { "retry-after": retryAfter(blocked) },
+          );
+        }
+      }
+      // Defence in depth: never reach the provider if any reserved window is
+      // missing or denied, even if a future window is added without a message.
+      const unexpected = quotaState.filter((state) => !state?.ok);
+      if (unexpected.length > 0) {
+        const blocked = unexpected[0]!;
+        return jsonError(
+          {
+            error: "rate_limited",
+            message:
+              locale === "en"
+                ? "The assistant's quota could not be reserved. Catalogue search is still available."
+                : "Não foi possível reservar a quota do assistente. A pesquisa no catálogo continua disponível.",
             mode: "local",
           },
           429,
           { "retry-after": retryAfter(blocked) },
         );
       }
-    }
+      return null;
+    };
+
+    const firstDenied = await reserveQuota();
+    if (firstDenied) return firstDenied;
 
     const controller = new AbortController();
     timeout = setTimeout(() => controller.abort(), CHAT_LIMITS.upstreamTimeoutMs);
     request.signal.addEventListener("abort", () => controller.abort());
 
     let upstream: Response | null = null;
+    let fallbackDenied: Response | null = null;
     let usedModel = models[0] ?? "unknown";
     let lastStatus = 0;
     let lastRetryAfter: string | null = null;
     let lastRemainingRequests: string | null = null;
 
-    for (const model of models) {
+    for (let index = 0; index < models.length; index += 1) {
+      const model = models[index]!;
+      if (index > 0) {
+        // Each fallback model is another provider request and token spend.
+        // It must hold its own valid reservation before the request is sent.
+        fallbackDenied = await reserveQuota();
+        if (fallbackDenied) break;
+      }
       const attempt = await fetch(`${baseUrl}/chat/completions`, {
         method: "POST",
         signal: controller.signal,
@@ -517,6 +602,8 @@ export async function POST(request: Request) {
       if (!retryable) break;
       // model retired/unavailable: try the next configured model
     }
+
+    if (fallbackDenied) return fallbackDenied;
 
     if (!upstream) {
       const rateLimited = lastStatus === 429;

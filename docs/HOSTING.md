@@ -92,9 +92,11 @@ connected through the official GitHub integration.
 
 - The shared rate limiter uses Upstash Redis REST when configured (active in Production through
   the Vercel Marketplace `KV_REST_API_URL`/`KV_REST_API_TOKEN`, or `UPSTASH_REDIS_REST_URL`/
-  `UPSTASH_REDIS_REST_TOKEN`). Without it, or if Upstash is unreachable, the code falls back to
-  memory per instance for 30 s and cross-instance enforcement relies on Vercel Bot
-  Protection/WAF and the Groq account caps.
+  `UPSTASH_REDIS_REST_TOKEN`). When configured, Upstash is authoritative: if it is unreachable or
+  slow, the assistant fails closed and uses the deterministic local fallback, without calling
+  Groq. In Vercel Production the shared store is mandatory. Memory per instance is used only in
+  local development without a shared store; the Vercel Bot Protection/WAF and the Groq account
+  caps remain independent layers.
 - The verification script is a maintenance task, not a runtime dependency. Run it locally or
   in CI and commit the regenerated `lib/data/verification.json`.
 - The service worker registers in production only. It caches same-origin GETs; bump the cache

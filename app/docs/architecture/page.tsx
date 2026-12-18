@@ -131,7 +131,7 @@ const COPY = {
     layers: "Camadas",
     limits: "Limites operacionais",
     limitsList: [
-      "· O rate limit da IA é em memória por instância: serve para abuso casual, não é distribuído.",
+      "· O limite da IA usa Upstash partilhado em produção e falha fechado para a pesquisa local se a quota não puder ser confirmada; em desenvolvimento local sem Upstash usa memória por instância.",
       "· Não há base de dados de utilizadores; logo, não há autorização multi-tenant a testar.",
       "· A PWA serve cache do shell; o catálogo é estático e funciona offline depois da primeira visita.",
       "· Tauri fica preparado como evolução, não implementado.",
@@ -148,7 +148,7 @@ const COPY = {
     layers: "Layers",
     limits: "Operating limits",
     limitsList: [
-      "· The AI rate limit is in memory per instance: it stops casual abuse, it is not distributed.",
+      "· The AI limit uses shared Upstash in production and fails closed to local search when the quota cannot be confirmed; local development without Upstash uses per-instance memory.",
       "· There is no user database, so there is no multi-tenant authorisation to test.",
       "· The PWA caches the shell; the catalogue is static and works offline after the first visit.",
       "· Tauri is prepared as a future step, not implemented.",

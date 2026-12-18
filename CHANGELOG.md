@@ -3,6 +3,38 @@
 All notable changes to DevDocX are recorded here. The project follows semantic versioning
 for the application (`0.x` until a stable `1.0`).
 
+## 0.70.1 — 2026-12-18
+
+### Security
+
+- **Shared AI limiter fails closed:** when Upstash is configured and fails, times out,
+  returns an invalid response, or returns a denied reservation, the assistant returns `503`
+  with `mode:"local"` and `fallback:"local"` and does not call Groq. Process-memory fallback
+  per instance is removed when a shared store is configured. In Vercel Production a missing
+  shared store blocks generation.
+- **Atomic window checks:** the Lua script reports `ok` per window and increments every
+  window only when all pass; a rejected token reservation no longer reports the request as
+  allowed or consumes request/quota counters.
+- **Model fallback reservations:** each fallback model attempt now reserves the request and
+  token windows again before the provider call. A provider request never happens without
+  its own valid reservation, even after a retired-model 404/400.
+- **Protected health check:** `GET /api/ai/health` now uses the shared per-client limiter
+  (10 requests/minute) and fails closed with `503` when the shared store is required but
+  missing or unavailable; the provider model list is not contacted in those cases.
+- **Auth clarified:** there are no accounts or inbound credentials on the public API; any
+  client-supplied `Authorization` header is ignored and the server authenticates to Groq
+  only with the server-side `GROQ_API_KEY`. This is covered by a regression test.
+- **Concurrency slots:** release is verified on success, cancellation, quota failure and
+  provider error; failed release is swallowed and the slot expires after its TTL.
+
+### Changed
+
+- Version raised to **0.70.1**; README, NOTICE, BETA and version references updated.
+- Tests: shared-limiter failure, invalid response, timeout, refused reservation, concurrency,
+  recovery, slot release/expiry, health shared limit and PT/EN local fallback UI.
+- Performance work for the homepage is kept as a separate change so this security release
+  can be published independently.
+
 ## 0.70.0 — 2026-12-18
 
 ### Added

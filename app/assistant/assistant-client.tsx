@@ -716,8 +716,11 @@ export function AssistantClient({ initialQuestion = "" }: { initialQuestion?: st
 
   function localAnswer(results: PublicResource[], question: string, universal: LocalLookup["universal"] = []): string {
     // The interface can be Portuguese while the question is English. The
-    // fallback is the only answer in that mode, so it must follow the question.
-    const answerIsEnglish = detectAnswerLanguage(question, locale) === "en";
+    // fallback is the only answer in that mode, so it must follow the question;
+    // when the short question has no language clue, follow the interface.
+    const answerLanguage = detectAnswerLanguage(question, locale);
+    const answerIsEnglish =
+      answerLanguage === "en" || (answerLanguage === "other" && locale === "en");
     if (results.length === 0) {
       return answerIsEnglish
         ? `I found no matching entries in the catalogue search for “${question}”. This does not prove the full catalogue has none. Try broader terms such as “ide”, “design system” or “agent”; search works without AI and never invents results.`

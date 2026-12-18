@@ -182,6 +182,45 @@ describe("chat route with a mocked Groq", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("reserves a separate quota slot for each fallback model attempt", async () => {
+    process.env.GROQ_API_KEY = "test-key";
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body)) as { model: string };
+      if (body.model === GROQ_DEFAULT_MODEL) {
+        return new Response(JSON.stringify({ error: { message: "model decommissioned" } }), { status: 404 });
+      }
+      return sse("resposta do fallback");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const first = await POST(chatRequest(userQuestion()));
+    expect(first.status).toBe(200);
+    await first.text();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    // First question used two provider reservations (primary + fallback), so
+    // the next question in the same minute hits the global per-minute limit.
+    const second = await POST(chatRequest(userQuestion()));
+    expect(second.status).toBe(429);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    await expect(second.json()).resolves.toMatchObject({ error: "rate_limited", mode: "local" });
+  });
+
+  it("does not call a fallback model when its own reservation is refused", async () => {
+    process.env.GROQ_API_KEY = "test-key";
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ error: { message: "model decommissioned" } }), { status: 404 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    // The long prompt fits one token reservation, but not two; the fallback
+    // must not be sent without its own valid reservation.
+    const response = await POST(chatRequest(userQuestion("x".repeat(4000))));
+    expect(response.status).toBe(429);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await expect(response.json()).resolves.toMatchObject({ error: "rate_limited", mode: "local" });
+  });
+
   it("does not retry a rate limit and reports it as upstream throttling", async () => {
     process.env.GROQ_API_KEY = "test-key";
     const fetchMock = vi.fn(async () => new Response("slow down", { status: 429 }));

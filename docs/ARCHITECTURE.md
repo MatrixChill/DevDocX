@@ -26,7 +26,7 @@ views) stay in `localStorage`; the AI route is stateless.
 | 4 | URL is the filter state | shareable, back/forward-safe, no store | `/explore` is dynamic (search params) |
 | 5 | Search implemented in-house | no hosted search dependency, PT/EN synonyms, predictable ranking, testable | no fuzzy typo tolerance beyond normalisation |
 | 6 | AI key server-only, retrieval pre-computed | no secret in the client, no tool-calling that could reach the network, bounded history and output | the model cannot browse live pages |
-| 7 | Layered AI limits: in-process + shared Upstash (Vercel Marketplace in Production) + Vercel WAF/Bot Protection | shared counters across instances and edge/provider caps; zero paid infrastructure | without Upstash env vars (or if unreachable) app counters fall back to memory per instance; WAF counters are regional; memory resets on deploy |
+| 7 | Layered AI limits: shared Upstash (Vercel Marketplace in Production) + Vercel WAF/Bot Protection + provider caps | shared counters across instances and edge/provider caps; zero paid infrastructure | if the configured shared store is unreachable or slow the assistant fails closed to the local deterministic fallback; in Vercel Production the shared store is required; WAF counters are regional |
 | 8 | Client-side tools for sensitive input (JWT, hashes, regex) | tokens never leave the browser | no server-side batch processing |
 | 9 | PWA now, Tauri later | installable without a native toolchain | the web app cannot install software |
 | 10 | Personalisation in `localStorage` (`ddx-profile`) | no account required, nothing leaves the browser, works offline | per-device; clearing storage resets it |
@@ -130,7 +130,9 @@ legibility never depends on the effect.
 2. Apply limits: shared Upstash Redis REST store when configured (active in Production),
    otherwise in-memory. Atomic check-first windows per IP: 4/10 min and 12/day; global: 2/min and
    75/day; token budgets: 6,000/min and 160,000/day reserved per request; 2 concurrent streams,
-   released on stream end, cancel or error. Rejected requests do not consume quota. Reject early
+   released on stream end, cancel or error (a failed release expires with the 45 s TTL). Each
+   model fallback attempt reserves its own request and token budget before any provider call.
+   Rejected requests do not consume quota. Reject early
    with `429`, clear PT/EN message, `retry-after` and `mode:"local"`. At the edge, Vercel Bot
    Protection and an 8 requests/60 s per-IP WAF rule protect `POST /api/chat`.
 3. Retrieve up to 5 catalogue resources plus the universal block and one deterministic alternative

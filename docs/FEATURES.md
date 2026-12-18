@@ -1,7 +1,7 @@
-# Features and honest state — 0.70.0 public edition
+# Features and honest state — 0.70.1 public edition
 
 Counts below are derived from the catalogue modules (`lib/stats.ts` / `scripts/catalog-stats.mjs`)
-on 2026-12-15; the 0.70.0 rows were checked against the modules and tests on 2026-12-18. They come from the data in this tree, not from older notes.
+on 2026-12-15; the 0.70.0 rows were checked against the modules and tests on 2026-12-18 and the 0.70.1 security changes are covered in `docs/TESTING.md`. They come from the data in this tree, not from older notes.
 
 ## Catalogue and discovery
 

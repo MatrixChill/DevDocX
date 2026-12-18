@@ -2,6 +2,13 @@
 
 Endereço: https://devdocx-web.vercel.app
 
+## Correções de segurança da 0.70.1
+
+- Limitador partilhado de IA fail-closed: se o Upstash estiver lento, inacessível ou devolver uma resposta inválida, o assistente responde em modo local sem chamar a Groq.
+- Cada tentativa de fallback entre modelos reserva a sua própria quota de pedidos e tokens.
+- `/api/ai/health` usa o limitador partilhado (10 pedidos/minuto) e também falha fechado.
+- A interface apresenta o fallback local em PT e EN; ver `CHANGELOG.md`.
+
 ## Novidades da 0.70.0
 
 - **Galerias por plataforma** em `/design/platforms`: 20 plataformas, 168 itens (108 componentes e 60 experiências originais), dossiês individuais, personalização de cor/velocidade/densidade, guardados no browser, Creative Boards, Creative Mixer, Workspace e exportação de prompt/tokens.

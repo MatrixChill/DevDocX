@@ -1,6 +1,6 @@
-# Security review — 0.69.0 public edition
+# Security review — 0.70.1 public edition
 
-Updated: 2026-12-16. This is a code and configuration review by the maintainer, not an
+Updated: 2026-12-18. This is a code and configuration review by the maintainer, not an
 independent penetration test. It covers the public edition of 0.69.0 with the 2026-12-16 AI
 activation; the development seed's earlier review history is not part of this repository.
 
@@ -27,9 +27,13 @@ The public beta keeps the network playground off and enables the AI route with l
 
 Remaining limitations, documented rather than hidden:
 
-1. The shared Upstash store is active in Production; if it is unset or unreachable, app
-   counters fall back to memory per process for 30 s and cross-instance enforcement relies on
-   the Vercel edge controls and provider caps. WAF counters are regional.
+1. The shared Upstash store is active in Production; if it is unreachable, slow or returns an
+   invalid response, `/api/chat` and `/api/ai/health` fail closed to the deterministic local
+   fallback and do not call the provider. In Vercel Production a missing store also blocks
+   generation and the health provider call. WAF counters are regional.
+4. There is no inbound authentication or user account on the public API; `/api/ai/health` is a
+   public GET protected by the shared per-client limit, caching and fail-closed behaviour.
+   Client-supplied `Authorization` headers are ignored and the Groq key is server-only.
 2. CSP still needs `'unsafe-inline'` for Next's bootstrap and runtime CSS variables.
 3. No independent security audit has been performed.
 
@@ -55,10 +59,14 @@ Remaining limitations, documented rather than hidden:
 ## Controls and real scope
 
 - **AI route:** same-origin check, 64 KiB body cap, atomic check-first per-IP/global request and
-  token limits, 2 concurrent streams, 30 s provider timeout, 600-token default output cap
-  (128–1200), 3000-char history trim, key server-side only, shared Upstash counters (active in
-  Production), Vercel Bot Protection + WAF, and Groq free-tier caps. `AI_DISABLED=1` is the
-  emergency off switch.
+  token limits, a separate request and token reservation for every model fallback attempt,
+  2 concurrent streams with TTL expiry and release on stream end/cancel/error, 30 s provider
+  timeout, 600-token default output cap (128–1200), 3000-char history trim, key server-side
+  only, shared Upstash counters (active in Production), Vercel Bot Protection + WAF, and Groq
+  free-tier caps. `AI_DISABLED=1` is the emergency off switch.
+- **Health route:** shared 10 requests/min per client, model list cached 10 min, fail-closed
+  503 when the shared store is unavailable or required but missing; no key or upstream payload
+  is returned.
 - **Playground:** allow-listed endpoint ids (never client URLs), IPv4/IPv6 private range
   refusal, HTTPS only, single DNS resolution with a pinned connection, no redirects, TLS
   verification kept, timeout and byte cap, per-client limit, small body limit. Disabled

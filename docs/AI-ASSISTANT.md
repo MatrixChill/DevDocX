@@ -1,6 +1,6 @@
 # Assistente de IA — beta pública
 
-Estado: **ativo** na beta pública desde 2026-12-16. A chave Groq existe apenas como variável secreta de Production na Vercel (`GROQ_API_KEY`) e é lida só no servidor, em `app/api/chat/route.ts` e `lib/ai/groq.ts`. O assistente funciona sem conta e mantém a pesquisa determinística do catálogo como alternativa.
+Estado: **ativo** na beta pública desde 2026-12-16. A chave Groq existe apenas como variável secreta de Production na Vercel (`GROQ_API_KEY`) e é lida só no servidor, em `app/api/chat/route.ts` e `lib/ai/groq.ts`. O assistente funciona sem conta e mantém a pesquisa determinística do catálogo como alternativa. Não existe autenticação de entrada nem contas: cabeçalhos `Authorization` enviados pelo cliente são ignorados; a chave usada para falar com a Groq vem apenas do ambiente do servidor.
 
 ## Modelos e recuperação
 
@@ -24,10 +24,11 @@ Estado: **ativo** na beta pública desde 2026-12-16. A chave Groq existe apenas 
 
 - Capacidade: **75 perguntas/dia** no total, dentro da meta de 70–80/dia e com 25% de margem sobre os 100 pedidos/dia da Groq. Os orçamentos de tokens ficam em 75% dos 8 000 tokens/minuto e 80% dos 200 000 tokens/dia publicados.
 - Cada pedido reserva `ceil((systemChars + historyChars) / 4) + outputTokens + 100` tokens (estimativa conservadora; o tokenizer `o200k_harmony` mediu 4,11–4,37 caracteres/token nos prompts reais).
-- As verificações são atómicas e verificam todas as janelas antes de incrementar: um pedido recusado não consome quota diária nem orçamento de tokens. Os slots de concorrência são adquiridos atomicamente e libertados no fim do stream, do cancelamento ou do erro.
+- As verificações são atómicas e verificam todas as janelas antes de incrementar: um pedido recusado não consome quota diária nem orçamento de tokens. Os slots de concorrência são adquiridos atomicamente e libertados no fim do stream, do cancelamento ou do erro; se a libertação falhar, o TTL de 45 s liberta o slot.
+- **Fallback entre modelos:** cada tentativa de modelo (principal e fallback após 404/400 de modelo indisponível) exige a sua própria reserva válida de pedido e tokens antes de chamar a Groq. Um fallback consome, por isso, mais uma unidade das janelas de pedido e o orçamento de tokens; se essa segunda reserva for recusada, o modelo alternativo não é chamado.
 - As janelas diárias alinham com a meia-noite UTC, como o reset da Groq.
 - Na Vercel, `TRUST_PROXY=1` é correto porque a plataforma substitui `x-forwarded-for`.
-- Contador partilhado: **ativo em Production** com Upstash for Redis (plano gratuito, 0 €, sem cartão), criado pelo Marketplace da Vercel (integração `upstash/upstash-kv`, recurso `devdocx-ai-limits`). A integração injeta `KV_REST_API_URL` e `KV_REST_API_TOKEN` (aceites em alternativa a `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`). Sem essas variáveis, ou se a base estiver inacessível, o código usa memória por instância durante 30 s e os limites entre instâncias ficam pela Vercel e pela Groq.
+- Contador partilhado: **ativo em Production** com Upstash for Redis (plano gratuito, 0 €, sem cartão), criado pelo Marketplace da Vercel (integração `upstash/upstash-kv`, recurso `devdocx-ai-limits`). A integração injeta `KV_REST_API_URL` e `KV_REST_API_TOKEN` (aceites em alternativa a `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`). Quando configurado, o Upstash é autoritativo: se estiver lento, inacessível ou devolver uma resposta inválida, o assistente **falha fechado** (HTTP 503, `mode:"local"`, `fallback:"local"`) e a UI responde com a pesquisa determinística no catálogo, sem chamar a Groq. Não há fallback para memória por instância quando existe um contador partilhado configurado, porque cada instância poderia gastar o orçamento global completo. Em Production (`VERCEL_ENV=production`) a ausência do contador partilhado também bloqueia a geração. A memória por instância só é usada em desenvolvimento local sem Upstash.
 - Limites gratuitos da Groq: medidos em 2026-12-16 nos cabeçalhos da conta (`x-ratelimit-limit-requests: 100` pedidos/dia; `x-ratelimit-limit-tokens: 8000` tokens/minuto); o plano publicado indica 200.000 tokens/dia; a comunicação de 1/12/2026 indica 10 pedidos/minuto a partir de 14/12/2026. O plano gratuito não exige cartão e não tem spend limit; sem meio de pagamento não há cobrança automática.
 
 ## Mensagens e fallback
@@ -36,7 +37,8 @@ Estado: **ativo** na beta pública desde 2026-12-16. A chave Groq existe apenas 
 - Se a Vercel ou outro proxy devolver 429 sem JSON, a UI mostra uma mensagem clara em PT/EN.
 - Limite da Groq: `429` distingue quota diária (`x-ratelimit-remaining-requests: 0` ou `retry-after > 300`) de limitação temporária; não há retry automático.
 - Fornecedor indisponível ou timeout: `502 {"error":"unreachable","mode":"local"}` com mensagem PT/EN; a UI usa a pesquisa local.
-- Sem chave ou com `AI_DISABLED=1`: `503 {"error":"disabled","mode":"local"}` sem chamada ao fornecedor; `/api/ai/health` indica `configured:false` e não consulta a Groq quando desativado, com cache de modelos de 10 min e limite de 10 pedidos/minuto.
+- Sem chave ou com `AI_DISABLED=1`: `503 {"error":"disabled","mode":"local"}` sem chamada ao fornecedor; `/api/ai/health` indica `configured:false` e não consulta a Groq quando desativado.
+- `/api/ai/health` usa o limitador partilhado com 10 pedidos/minuto por cliente e cache de modelos de 10 min. Se o Upstash estiver configurado e falhar, responder `503` com `error:"limiter_unavailable"` e `reachable:null` sem chamar a Groq; em Vercel Production sem Upstash responde `503` com `error:"shared_limiter_unconfigured"`.
 - A UI mostra o estado `IA ativa · <modelo>` / `AI active · <model>`, também em mobile.
 
 ## Custos e controlo

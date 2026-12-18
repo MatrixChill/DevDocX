@@ -131,6 +131,122 @@ test.describe("assistant without a provider", () => {
     await expect(page.getByText(/Modo de pesquisa local/i).first()).toBeVisible();
   });
 
+  test("shows the local fallback in Portuguese when the shared quota cannot be verified", async ({ page }) => {
+    await page.route("**/api/chat", async (route) => {
+      if (route.request().method() === "POST") {
+        await route.fulfill({
+          status: 503,
+          contentType: "application/json",
+          headers: { "retry-after": "30" },
+          body: JSON.stringify({
+            error: "limiter_unavailable",
+            message:
+              "A IA está temporariamente indisponível porque não foi possível confirmar a quota partilhada. A pesquisa determinística no catálogo continua disponível.",
+            mode: "local",
+            fallback: "local",
+          }),
+        });
+      } else {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({
+            configured: true,
+            disabled: false,
+            provider: "groq",
+            model: "openai/gpt-oss-120b",
+            fallbackModels: ["openai/gpt-oss-20b"],
+            mode: "provider",
+            maxOutputTokens: 600,
+            limits: {
+              perTenMinutes: 4,
+              perDay: 12,
+              globalPerMinute: 2,
+              globalPerDay: 75,
+              tokenBudgetPerMinute: 6000,
+              tokenBudgetPerDay: 160000,
+              concurrentStreams: 2,
+              store: "shared",
+            },
+          }),
+        });
+      }
+    });
+    await skipOnboarding(page);
+    await page.goto("/assistant");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    const box = page.getByRole("textbox", { name: "Mensagem para o assistente" });
+    await box.click();
+    await box.pressSequentially("editor de código", { delay: 15 });
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await expect(
+      page.getByText(/A IA está temporariamente indisponível porque não foi possível confirmar a quota partilhada/i).first(),
+    ).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/Modo de pesquisa local/i).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/pesquisa determinística no catálogo/i).first()).toBeVisible();
+  });
+
+  test("shows the local fallback in English when the shared quota cannot be verified", async ({ page, context }) => {
+    await context.addCookies([
+      { name: "ddx-locale", value: "en", domain: "127.0.0.1", path: "/" },
+    ]);
+    await page.route("**/api/chat", async (route) => {
+      if (route.request().method() === "POST") {
+        await route.fulfill({
+          status: 503,
+          contentType: "application/json",
+          headers: { "retry-after": "30" },
+          body: JSON.stringify({
+            error: "limiter_unavailable",
+            message:
+              "The AI is temporarily unavailable because the shared quota could not be verified. Deterministic catalogue search is still available.",
+            mode: "local",
+            fallback: "local",
+          }),
+        });
+      } else {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({
+            configured: true,
+            disabled: false,
+            provider: "groq",
+            model: "openai/gpt-oss-120b",
+            fallbackModels: ["openai/gpt-oss-20b"],
+            mode: "provider",
+            maxOutputTokens: 600,
+            limits: {
+              perTenMinutes: 4,
+              perDay: 12,
+              globalPerMinute: 2,
+              globalPerDay: 75,
+              tokenBudgetPerMinute: 6000,
+              tokenBudgetPerDay: 160000,
+              concurrentStreams: 2,
+              store: "shared",
+            },
+          }),
+        });
+      }
+    });
+    await skipOnboarding(page);
+    await page.goto("/assistant");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
+    const box = page.getByRole("textbox", { name: "Message to the assistant" });
+    await box.click();
+    await box.pressSequentially("code editor", { delay: 15 });
+    await page.getByRole("button", { name: "Send" }).click();
+    await expect(
+      page.getByText(/The AI is temporarily unavailable because the shared quota could not be verified/i).first(),
+    ).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/Local search mode/i).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/Deterministic catalogue search is still available/i).first()).toBeVisible();
+  });
+
   test("renders a mocked provider answer without real credentials or external quota", async ({ page }) => {
     const posted: string[] = [];
     await page.route("**/api/chat", async (route) => {

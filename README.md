@@ -6,7 +6,7 @@
 
 [Português](README.md) · [English](README.en.md)
 
-**Versão 0.70.0 — beta pública** · **Licença do código:** MIT · **Idiomas:** Português (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
+**Versão 0.70.1 — beta pública** · **Licença do código:** MIT · **Idiomas:** Português (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
 
 > **Website (beta pública):** https://devdocx-web.vercel.app
 
@@ -259,7 +259,7 @@ Resultados medidos nesta variante pública:
 | `npx vitest run` | **772/772** (103 ficheiros), 0 falhas (2026-12-18) |
 | `npm run build` | exit 0 (2026-12-18) |
 | `npm audit --audit-level=high` | 0 vulnerabilidades |
-| Playwright (build de produção local 0.70.0) | **Chromium 220/220**; **Firefox 207 + 13 skipped**; **WebKit 207 + 13 skipped**, 0 falhas (2026-12-18) |
+| Playwright (build de produção local 0.70.1) | **Chromium 222/222**; **Firefox 209 + 13 skipped**; **WebKit 209 + 13 skipped**, 0 falhas (2026-12-18) |
 | Build 0.69.0 de desenvolvimento | TypeScript, ESLint, Vitest 680/680, Playwright 3 motores, Lighthouse 99/95/91/99 (medianas) — detalhes em `docs/TESTING.md` |
 
 Os testes E2E usam a IA desativada e o playground de rede desligado de forma determinística. Validação real da IA (local, 2026-12-16): 7/7 perguntas PT/EN, 429 com `retry-after`, 502 com fornecedor indisponível e contador Upstash testado; detalhes em [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md). Validação em produção (2026-12-16, código `9d1dad3`): `GET /api/chat` com `store:"shared"` e limites 75/6000/160000, respostas reais PT/EN 200 com `openai/gpt-oss-120b` sem fuga de chave, 3.º pedido com 429 da aplicação (`retry-after: 54`) e fallback determinístico, contadores confirmados no Upstash e layout mobile 390 px sem overflow; Bot Protection em `Challenge` e WAF de 8/60 s. Resultados, limitações e o que não foi verificado estão em [`docs/TESTING.md`](docs/TESTING.md).

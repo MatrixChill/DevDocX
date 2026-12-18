@@ -1,5 +1,28 @@
 # Testing and evidence — DevDocX public edition
 
+## 0.70.1 security release preparation (2026-12-18)
+
+Measured on this machine against the local 0.70.1 production build on `127.0.0.1:3115` with
+`AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`; no push, deployment or real quota use was done.
+
+| Gate | Result |
+| --- | --- |
+| `tsc --noEmit` / `eslint .` | 0 errors |
+| `vitest run` | **795/795** (104 files), 0 failures |
+| `npm run build` | exit 0 |
+| Playwright Chromium | **222 passed** (3.9 min), 0 failed |
+| Playwright Firefox | **209 passed + 13 skipped** (4.5 min), 0 failed |
+| Playwright WebKit | **209 passed + 13 skipped** (7.4 min), 0 failed |
+
+The 13 skips are the same declared browser capabilities as the 0.70.0 run. The security
+changes were tested with a fake Upstash REST EVAL store and mocked provider `fetch`, so no
+real Redis database or provider quota was consumed. The isolated suite covers unavailable
+Redis, timeout (800 ms), invalid window/slot responses, refused token reservation, concurrency
+across simulated instances, window rollover, 30 s recovery, slot release/expiry/TTL, the
+route's `503` local fallback, production without Upstash, `/api/ai/health` shared limiting and
+client `Authorization` ignore, and the PT/EN local fallback presentation in all three engines.
+The homepage performance work is kept in a separate commit.
+
 ## 0.70.0 release preparation (2026-12-18)
 
 Measured on this machine against the local 0.70.0 production build on `127.0.0.1:3115` with

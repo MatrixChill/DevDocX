@@ -6,7 +6,7 @@
 
 [Português](README.md) · [English](README.en.md)
 
-**Version 0.70.0 — public beta** · **Code licence:** MIT · **Languages:** Portuguese (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
+**Version 0.70.1 — public beta** · **Code licence:** MIT · **Languages:** Portuguese (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
 
 > **Website (public beta):** https://devdocx-web.vercel.app
 
@@ -259,7 +259,7 @@ Measured results on this public variant:
 | `npx vitest run` | **772/772** (103 files), 0 failures (2026-12-18) |
 | `npm run build` | exit 0 (2026-12-18) |
 | `npm audit --audit-level=high` | 0 vulnerabilities |
-| Playwright (0.70.0 local production build) | **Chromium 220/220**; **Firefox 207 + 13 skipped**; **WebKit 207 + 13 skipped**, 0 failures (2026-12-18) |
+| Playwright (0.70.1 local production build) | **Chromium 222/222**; **Firefox 209 + 13 skipped**; **WebKit 209 + 13 skipped**, 0 failures (2026-12-18) |
 | 0.69.0 development build | TypeScript, ESLint, Vitest 680/680, Playwright 3 engines, Lighthouse 99/95/91/99 (medians) — details in `docs/TESTING.md` |
 
 E2E tests deterministically disable AI and the network playground. Live local validation of the AI (2026-12-16): 7/7 PT/EN questions, 429 with `retry-after`, 502 with the provider unavailable and a shared Upstash counter test; details in [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md) (Portuguese). Production validation (2026-12-16, code `9d1dad3`): `GET /api/chat` reported `store:"shared"` and limits 75/6000/160000, real PT/EN answers returned 200 on `openai/gpt-oss-120b` with no key leak, a third request returned the app 429 (`retry-after: 54`) with deterministic fallback, Upstash counters were confirmed, and the 390 px mobile layout had no overflow; Bot Protection in `Challenge` mode and an 8/60 s WAF. Results, limits and what was not verified are in [`docs/TESTING.md`](docs/TESTING.md) (Portuguese).
