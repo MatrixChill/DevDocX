@@ -18,6 +18,7 @@ import { searchResources } from "@/lib/search";
 import { searchUniversal } from "@/lib/universal-index";
 import { NAV_AREAS, NAV_SEARCH_ALIASES, navAreaText, navItemText } from "@/lib/navigation";
 import { normaliseText } from "@/lib/search";
+import { galleryItemHref, searchGalleryItems } from "@/lib/gallery-integration";
 import type { Locale } from "@/lib/i18n";
 
 import { keyFor, type PaletteGroup, type PaletteResult } from "@/lib/palette-contract";
@@ -136,6 +137,19 @@ export function buildPalette(input: string, locale: Locale, limit = 6): PaletteR
     }));
     exactCount += rows.length;
     add({ label: en ? "Library matches" : "Correspondências na biblioteca", rows });
+  }
+
+  const galleryHits = intent.wantsApi ? [] : searchGalleryItems(query, locale, limit);
+  if (galleryHits.length > 0) {
+    const rows = galleryHits.map((hit) => ({
+      href: galleryItemHref(hit),
+      label: locale === "en" ? hit.item.title.en : hit.item.title.pt,
+      hint: `${hit.gallery.name} · ${hit.item.kind === "experience" ? (en ? "experience" : "experiência") : en ? "component" : "componente"}`,
+      kind: "library",
+      exact: true,
+    }));
+    exactCount += rows.length;
+    add({ label: en ? "Platform galleries" : "Galerias por plataforma", rows });
   }
 
   if (!intent.wantsApi) {

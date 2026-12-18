@@ -1,5 +1,6 @@
 import { developmentRows } from "@/lib/data/development";
 import { aiRows } from "@/lib/data/ai";
+import { aiExpansionRows } from "@/lib/data/ai-expansion";
 import { designRows } from "@/lib/data/design";
 import { integrationRows } from "@/lib/data/integrations";
 import { toolRows } from "@/lib/data/tools";
@@ -32,6 +33,7 @@ import { RESOURCE_SUMMARY_EN } from "@/lib/data/summaries-en";
 const ALL_ROWS: Row[] = [
   ...developmentRows,
   ...aiRows,
+  ...aiExpansionRows,
   ...designRows,
   ...integrationRows,
   ...toolRows,

@@ -147,7 +147,7 @@ describe("Color & Gradient Studio data", () => {
 
 describe("component detail copy in English", () => {
   it("translates technique, accessibility and usage for every component", () => {
-    expect(DESIGN_COMPONENTS.length).toBe(74);
+    expect(DESIGN_COMPONENTS.length).toBe(108);
     for (const component of DESIGN_COMPONENTS) {
       const detail = COMPONENT_DETAIL_EN[component.id];
       expect(detail, component.id).toBeTruthy();

@@ -8158,5 +8158,29 @@
     "checkedAt": "2026-12-14",
     "httpStatus": 200,
     "finalUrl": "https://excalidraw.com/"
+  },
+  "gambiarraapi": {
+    "status": "ok",
+    "checkedAt": "2026-12-17",
+    "httpStatus": 200,
+    "finalUrl": "https://gambiarraapi.cloud/"
+  },
+  "gambiarra-llm-club": {
+    "status": "ok",
+    "checkedAt": "2026-12-17",
+    "httpStatus": 200,
+    "finalUrl": "https://gambiarra.club/"
+  },
+  "gambiarra-arena": {
+    "status": "ok",
+    "checkedAt": "2026-12-17",
+    "httpStatus": 200,
+    "finalUrl": "https://github.com/gambiarraclub/gambiarra-arena"
+  },
+  "owasp-genai-security-project": {
+    "status": "ok",
+    "checkedAt": "2026-12-17",
+    "httpStatus": 200,
+    "finalUrl": "https://genai.owasp.org/"
   }
 }

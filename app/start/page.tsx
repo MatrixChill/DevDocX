@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
 import { StartGuide } from "@/components/start-guide";
+import { IntentPhrases } from "@/components/intent-phrases";
 import { getServerLocale } from "@/lib/locale-server";
 
 const COPY = {
@@ -66,6 +67,9 @@ export default async function StartPage() {
       </section>
 
       <div className="mx-auto max-w-[900px] px-5 py-8">
+        <div className="mb-8">
+          <IntentPhrases locale={locale} />
+        </div>
         <StartGuide />
       </div>
     </div>

@@ -54,6 +54,16 @@ const DISCOVERY = [
     en: { label: "Individual components", body: "One interface piece at a time, with code and constraints.", preview: "our own demo" },
   },
   {
+    href: "/design/platforms",
+    pt: { label: "Galerias por plataforma", body: "Vinte plataformas com categorias, experiências, personalização e guardados locais.", preview: "demonstrações originais" },
+    en: { label: "Galleries by platform", body: "Twenty platforms with categories, experiments, customisation and local saves.", preview: "original demos" },
+  },
+  {
+    href: "/design/reference",
+    pt: { label: "Análise de imagem de referência", body: "Paleta medida, estilo estimado, fontes, materiais, efeitos e componentes equivalentes.", preview: "processamento local" },
+    en: { label: "Reference image analysis", body: "Measured palette, estimated style, fonts, materials, effects and equivalent components.", preview: "local processing" },
+  },
+  {
     href: "/library",
     pt: { label: "Bibliotecas de componentes", body: "Conjuntos completos, com demo, poster ou preview pendente declarado.", preview: "demonstração ou poster" },
     en: { label: "Component libraries", body: "Full sets, each marked as demo, poster or pending preview.", preview: "demo or poster" },
@@ -124,7 +134,7 @@ const COPY = {
     componentsTitle: (count: number) =>
       `${count} componentes com demonstração, técnica, licença e acessibilidade.`,
     componentsBody:
-      "Magic UI, React Bits, Aceternity, Rare UI, Codrops e shadcn/ui — filtrados por origem, categoria e técnica, com exemplos de uso e relações com skills e recursos.",
+      "Vinte plataformas — shadcn/ui, Motion, Figma, Framer, Penpot, Blender, Spline, Rive, GSAP, Three.js, Babylon.js, Uiverse, 21st.dev, Codrops, Tailwind Plus, HyperUI, Magic UI, React Bits, Aceternity e Rare UI — filtradas por origem, categoria e técnica, com exemplos de uso e relações com skills e recursos.",
     componentsCta: "Explorar componentes",
     typeTitle: "Typography Studio — 12 famílias reais, eixos e comparação.",
     typeBody:
@@ -160,7 +170,7 @@ const COPY = {
     componentsTitle: (count: number) =>
       `${count} components with a demo, technique, licence and accessibility notes.`,
     componentsBody:
-      "Magic UI, React Bits, Aceternity, Rare UI, Codrops and shadcn/ui — filtered by source, category and technique, with usage examples and links to skills and resources.",
+      "Twenty platforms — shadcn/ui, Motion, Figma, Framer, Penpot, Blender, Spline, Rive, GSAP, Three.js, Babylon.js, Uiverse, 21st.dev, Codrops, Tailwind Plus, HyperUI, Magic UI, React Bits, Aceternity and Rare UI — filtered by source, category and technique, with usage examples and links to skills and resources.",
     componentsCta: "Explore components",
     typeTitle: "Typography Studio — 12 real families, axes and comparison.",
     typeBody:
@@ -209,8 +219,8 @@ export default async function DesignPage() {
             </h2>
             <p className="text-[calc(13px*var(--ts))] text-fg-muted">
               {locale === "en"
-                ? "Twelve entry points, each on an existing page. No new hub."
-                : "Doze pontos de entrada, cada um numa página que já existe. Sem hub novo."}
+                ? "Fourteen entry points, each on an existing page. No new hub."
+                : "Catorze pontos de entrada, cada um numa página que já existe. Sem hub novo."}
             </p>
           </div>
           <ul className="mt-3 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">

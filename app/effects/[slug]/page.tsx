@@ -12,6 +12,8 @@ import { STYLE_BY_ID } from "@/lib/styles";
 import { resourcesWithTag } from "@/lib/catalog";
 import { signatureForEffect } from "@/lib/signature-lab";
 import { DemoStage } from "@/components/design/demo-stage";
+import { DiscoveryActions } from "@/components/discovery-actions";
+import { effectDiscoveryActions } from "@/lib/discovery-actions";
 import { Badge } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -118,6 +120,7 @@ export default async function EffectPage({ params }: { params: Promise<{ slug: s
     .slice(0, 5);
   const index = EFFECT_ENTRIES.findIndex((entry) => entry.id === effect.id);
   const next = EFFECT_ENTRIES[(index + 1) % EFFECT_ENTRIES.length]!;
+  const discoveryActions = effectDiscoveryActions(effect.id, locale);
 
   return (
     <div>
@@ -149,7 +152,7 @@ export default async function EffectPage({ params }: { params: Promise<{ slug: s
                 {style && <Badge tone="outline">{style.name}</Badge>}
               </div>
             </div>
-            <div className="h-[360px] overflow-hidden rounded-lg border border-line">
+            <div id="demo" className="h-[360px] scroll-mt-24 overflow-hidden rounded-lg border border-line">
               <DemoStage kind={effect.demo} name={name} />
             </div>
           </div>
@@ -196,6 +199,8 @@ export default async function EffectPage({ params }: { params: Promise<{ slug: s
               <p className="text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">{accessibility}</p>
             </div>
           </section>
+
+          <DiscoveryActions items={discoveryActions} locale={locale} />
 
           <section>
             <h2 className="kicker mb-3">{labels.docs}</h2>

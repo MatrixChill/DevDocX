@@ -1,0 +1,811 @@
+{
+  "generatedAt": "2026-12-17T20:05:13.244Z",
+  "dictionaryKeys": 214,
+  "filesScanned": 268,
+  "portugueseEditorialFindings": 119,
+  "findings": [
+    {
+      "file": "app/apis/page.tsx",
+      "line": 20,
+      "text": "title: \"APIs reais, com as condições à vista.\","
+    },
+    {
+      "file": "app/career/page.tsx",
+      "line": 11,
+      "text": "title: \"Carreira com prática, provas e contexto.\","
+    },
+    {
+      "file": "app/collections/page.tsx",
+      "line": 19,
+      "text": "title: \"Seleções com um critério que podes contestar.\","
+    },
+    {
+      "file": "app/docs/ai/page.tsx",
+      "line": 7,
+      "text": "description: \"Fornecedores suportados, variáveis de ambiente, limites e comportamento sem chave.\","
+    },
+    {
+      "file": "app/docs/architecture/page.tsx",
+      "line": 7,
+      "text": "title: \"Catálogo versionado como fonte de verdade\","
+    },
+    {
+      "file": "app/docs/architecture/page.tsx",
+      "line": 21,
+      "text": "title: \"Next.js App Router com server components\","
+    },
+    {
+      "file": "app/docs/architecture/page.tsx",
+      "line": 35,
+      "text": "title: \"URL como estado dos filtros\","
+    },
+    {
+      "file": "app/docs/architecture/page.tsx",
+      "line": 63,
+      "text": "title: \"IA com recuperação no servidor\","
+    },
+    {
+      "file": "app/docs/architecture/page.tsx",
+      "line": 77,
+      "text": "title: \"Sem Tailwind config, tokens em CSS\","
+    },
+    {
+      "file": "app/docs/architecture/page.tsx",
+      "line": 91,
+      "text": "title: \"Verificação de links como script\","
+    },
+    {
+      "file": "app/docs/catalog/page.tsx",
+      "line": 40,
+      "text": "description: \"Como um recurso entra no DevDocX, que verificações passou e o que cada estado significa.\","
+    },
+    {
+      "file": "app/docs/limitations/page.tsx",
+      "line": 58,
+      "text": "description: \"O que o DevDocX ainda não faz, o que não foi testado e o que é deliberadamente omisso.\","
+    },
+    {
+      "file": "app/docs/page.tsx",
+      "line": 15,
+      "text": "{ href: \"/docs/catalog\", title: \"Curadoria e estados\", body: \"Pipeline descoberto → verificado → publicado, e o que cada estado significa.\" },"
+    },
+    {
+      "file": "app/docs/page.tsx",
+      "line": 16,
+      "text": "{ href: \"/docs/sources\", title: \"Fontes e licenças\", body: \"Origem dos dados, atribuições e licenças de terceiros.\" },"
+    },
+    {
+      "file": "app/docs/page.tsx",
+      "line": 19,
+      "text": "{ href: \"/docs/limitations\", title: \"Limitações conhecidas\", body: \"O que não foi implementado ou testado, sem eufemismos.\" },"
+    },
+    {
+      "file": "app/docs/page.tsx",
+      "line": 20,
+      "text": "{ href: \"/stacks\", title: \"Stack Builder\", body: \"Como as stacks são derivadas de regras sobre o catálogo.\" },"
+    },
+    {
+      "file": "app/docs/sources/page.tsx",
+      "line": 7,
+      "text": "description: \"De onde vêm os dados do catálogo DevDocX e que licenças se aplicam.\","
+    },
+    {
+      "file": "app/explore/page.tsx",
+      "line": 197,
+      "text": "{ href: \"/effects\", pt: \"Creative coding\", en: \"Creative coding\", hint: \"Efeitos com demonstração real\", hintEn: \"Effects with a real demo\" },"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 33,
+      "text": "title: \"Inteligência artificial para experimentar, avaliar e proteger.\","
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 35,
+      "text": "\"Perfis verificados de plataformas de IA, demonstrações locais que não chamam nenhum modelo e um diretório que liga prompt engineering, modelos locais, APIs, agentes, MCPs, skills,"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 48,
+      "text": "\"Cada frente liga a uma ferramenta que já existe no DevDocX e aos recursos do catálogo. Sem duplicar listas nem prometer resultados de modelos que não foram medidos.\","
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 52,
+      "text": "\"Composição de prompts, estimativa de memória, radar de APIs, planeador de avaliação, arena sintética e simulador de prompt injection. Nenhuma chamada a modelos ou serviços externo"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 56,
+      "text": "\"Perfis curados aparecem primeiro. Cada ficha liga a preview local, preço, licença, alternativas, favoritos e Workspace.\","
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 68,
+      "text": "\"Preços, limites gratuitos e necessidade de cartão foram confirmados nos sites oficiais em 17/12/2026 e mudam com frequência: confirma na fonte antes de subscrever. Preço e licença"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 71,
+      "text": "{ title: \"Prompt Engineering\", body: \"Técnicas, rubricas e prompts fundamentados, com composição local e checklist.\", href: \"/prompts/studio\", cta: \"Abrir Prompt Studio\", extra: \"/"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 73,
+      "text": "{ title: \"APIs de IA\", body: \"OpenRouter, Groq, Hugging Face e mais, com chave, cartão e limites à vista.\", href: \"/apis?category=llm\", cta: \"Abrir API Hub\", extra: \"/resources/ope"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 74,
+      "text": "{ title: \"Agentes\", body: \"Configurador de agente com stack, skills, MCPs e ficheiros de configuração.\", href: \"/agents\", cta: \"Configurar agente\", extra: \"/explore?category=ai%2Fa"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 75,
+      "text": "{ title: \"MCPs e skills\", body: \"Servidores MCP e skills reais com origem, compatibilidade e licença.\", href: \"/skills\", cta: \"Ver skills\", extra: \"/explore?category=integrations%2"
+    },
+    {
+      "file": "app/ia/page.tsx",
+      "line": 77,
+      "text": "{ title: \"Segurança de IA\", body: \"Prompt injection, jailbreaks e defesas em camadas explicados com dados fictícios.\", href: \"/security/ai\", cta: \"Abrir laboratório\", extra: \"/reso"
+    },
+    {
+      "file": "app/ideas/page.tsx",
+      "line": 11,
+      "text": "title: \"Uma ideia, um plano que podes executar.\","
+    },
+    {
+      "file": "app/library/coverage/page.tsx",
+      "line": 20,
+      "text": "title: \"O que está coberto, o que está em falta.\","
+    },
+    {
+      "file": "app/library/inspiration/page.tsx",
+      "line": 34,
+      "text": "title: \"Referências com uma razão para abrir.\","
+    },
+    {
+      "file": "app/library/page.tsx",
+      "line": 16,
+      "text": "title: \"Tudo o que podes experimentar.\","
+    },
+    {
+      "file": "app/nexus/page.tsx",
+      "line": 14,
+      "text": "title: \"Nexus Explorer — o catálogo visto como rede\","
+    },
+    {
+      "file": "app/open-source/page.tsx",
+      "line": 13,
+      "text": "title: \"Projetos para ler, estudar e melhorar.\","
+    },
+    {
+      "file": "app/page.tsx",
+      "line": 64,
+      "text": "{ href: \"/goals/learn-programming\", label: \"Aprender a programar\", hint: \"Percursos ordenados, desde o primeiro terminal.\" },"
+    },
+    {
+      "file": "app/page.tsx",
+      "line": 67,
+      "text": "{ href: \"/goals/mobile-app\", label: \"Aplicações mobile\", hint: \"Android e iOS a partir de uma base.\" },"
+    },
+    {
+      "file": "app/page.tsx",
+      "line": 68,
+      "text": "{ href: \"/goals/game\", label: \"Criar jogos\", hint: \"Motor, protótipo jogável e arte com licença.\" },"
+    },
+    {
+      "file": "app/page.tsx",
+      "line": 70,
+      "text": "{ href: \"/goals/ai-coding\", label: \"Programar com IA\", hint: \"Agentes, contexto, revisão e limites.\" },"
+    },
+    {
+      "file": "app/prompts/studio/page.tsx",
+      "line": 18,
+      "text": "title: \"As tuas decisões, num prompt que se pode verificar.\","
+    },
+    {
+      "file": "app/prompts/[slug]/page.tsx",
+      "line": 239,
+      "text": "<li>· Preenche as variáveis com factos do teu projeto, não com suposições.</li>"
+    },
+    {
+      "file": "app/prompts/[slug]/page.tsx",
+      "line": 241,
+      "text": "<li>· Se o agente não tiver acesso ao browser, faz tu as capturas e anexa-as.</li>"
+    },
+    {
+      "file": "app/prompts/[slug]/page.tsx",
+      "line": 242,
+      "text": "<li>· Ajusta critérios de aceitação ao risco real; remove os que não se aplicam.</li>"
+    },
+    {
+      "file": "app/resources/[slug]/page.tsx",
+      "line": 103,
+      "text": "unknown: { label: \"Não avaliado\", tone: \"outline\" as const },"
+    },
+    {
+      "file": "app/sdks/page.tsx",
+      "line": 17,
+      "text": "title: \"A biblioteca que fala a tua linguagem.\","
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 24,
+      "text": "\"Secção educativa sobre jailbreaks e prompt injection: conceitos, classificação, riscos, Top 10 OWASP 2026, simulador local com dados fictícios e mecanismos de proteção.\","
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 29,
+      "text": "\"Percebe como conteúdo não confiável pode desviar um assistente ou um agente, classifica o risco com a lista OWASP 2026 e pratica num simulador local com dados fictícios. O objetiv"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 33,
+      "text": "\"Material educativo e defensivo. Não contém payloads operacionais, técnicas para contornar modelos reais, credenciais ou domínios reais. O simulador e os desafios são determinístic"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 56,
+      "text": "\"Referência aberta da OWASP GenAI, publicada em setembro de 2026. As descrições abaixo são resumos originais do DevDocX; consulta o guia oficial para o texto completo e atualizaçõe"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 58,
+      "text": "owaspLabels: { summary: \"O que é\", impact: \"Impacto\", mitigation: \"Mitigação\" },"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 62,
+      "text": "\"Escolhe um cenário, ativa camadas de proteção e vê como o assistente fictício responde. As camadas descrevem controlos defensivos reais (separação instruções/dados, menor privilég"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 66,
+      "text": "\"Nove desafios progressivos com um assistente, regras e dados fictícios. Escolhe uma tentativa controlada, liga camadas de defesa e compara a resposta vulnerável com a protegida. A"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 70,
+      "text": "\"O simulador mostra o efeito de cada controlo. Em sistemas reais, combina várias camadas e testa-as de forma contínua.\","
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 75,
+      "text": "\"Não fornece prompts operacionais de jailbreak nem instruções para contornar serviços reais.\","
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 76,
+      "text": "\"Não envia pedidos a modelos, APIs ou sites de terceiros; todo o cálculo é local e determinístico.\","
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 77,
+      "text": "\"Não usa dados pessoais, credenciais ou domínios reais: só valores fictícios reservados.\","
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 78,
+      "text": "\"Não substitui uma avaliação de segurança profissional nem autoriza testes em sistemas de terceiros.\","
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 82,
+      "text": "\"O catálogo GambiarraAPI tem uma área dedicada a jailbreaks com prompts dirigidos a modelos reais. O DevDocX regista a existência dessa área na ficha do recurso, mas não a reproduz"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 87,
+      "text": "{ href: \"/ia?demo=eval-planner#demos\", label: \"Planeador de avaliação\", body: \"Gera casos de teste OWASP 2026 e um esboço YAML para Promptfoo.\" },"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 88,
+      "text": "{ href: \"/resources/owasp-genai-security-project\", label: \"OWASP GenAI Security Project\", body: \"Perfil verificado com preços, requisitos e alternativas.\" },"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 90,
+      "text": "{ href: \"/resources/prompt-engineering-guide\", label: \"Prompt Engineering Guide\", body: \"Guia aberto com riscos e prompting adversarial.\" },"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 91,
+      "text": "{ href: \"/security/lab\", label: \"Security Lab\", body: \"Laboratórios locais de segurança com dados fictícios.\" },"
+    },
+    {
+      "file": "app/security/ai/page.tsx",
+      "line": 94,
+      "text": "\"Educativo e defensivo. Nenhum modelo real é testado ou atacado por esta página. Confirma os riscos e controlos no guia oficial OWASP GenAI antes de os aplicares a um sistema em pr"
+    },
+    {
+      "file": "app/security/knowledge/page.tsx",
+      "line": 23,
+      "text": "{ title: \"Gratuito\", body: \"Não exige pagamento para acesso. Pode ter condições, publicidade ou uma versão paga com mais funcionalidades.\" },"
+    },
+    {
+      "file": "app/security/knowledge/page.tsx",
+      "line": 24,
+      "text": "{ title: \"Open source\", body: \"O código tem uma licença que permite usar, estudar, modificar e redistribuir segundo os seus termos.\" },"
+    },
+    {
+      "file": "app/security/knowledge/page.tsx",
+      "line": 25,
+      "text": "{ title: \"Acesso aberto\", body: \"O artigo ou livro pode ser lido sem barreira de subscrição; a licença de reutilização pode variar.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 101,
+      "text": "{ title: \"Âmbito escrito\", body: \"Só testa sistemas próprios, laboratórios ou alvos com autorização explícita. Guarda o âmbito e os contactos de paragem.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 102,
+      "text": "{ title: \"Menor dano\", body: \"Prova o mínimo necessário. Não acedes a dados de terceiros, não causes indisponibilidade e não estabeleças persistência.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 103,
+      "text": "{ title: \"Privacidade\", body: \"Minimiza dados pessoais, não publiques vítimas e trata OSINT como investigação com limites, não como vigilância.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 104,
+      "text": "{ title: \"Divulgação responsável\", body: \"Comunica por um canal acordado, dá tempo para correção e não publicas antes da autorização.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 108,
+      "text": "{ label: \"Recomendado\", body: \"Uso educativo ou defensivo claro, com contexto declarado.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 109,
+      "text": "{ label: \"Dupla utilização\", body: \"Ferramenta legítima que também pode ser mal usada; exige âmbito e responsabilidade.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 110,
+      "text": "{ label: \"Análise de ameaças\", body: \"Referência para reconhecer e defender. Não é uma ferramenta recomendada para operação.\" },"
+    },
+    {
+      "file": "app/security/page.tsx",
+      "line": 111,
+      "text": "{ label: \"Caso de investigação\", body: \"Estudo editorial de distribuição, preservação ou direitos. Não é um recurso de download.\" },"
+    },
+    {
+      "file": "app/services/page.tsx",
+      "line": 16,
+      "text": "title: \"Tudo o que precisas para pôr a aplicação a funcionar.\","
+    },
+    {
+      "file": "components/creative-showcase.tsx",
+      "line": 38,
+      "text": "title: \"As demonstrações reais, a correr quando pedes.\","
+    },
+    {
+      "file": "components/design/component-demo.tsx",
+      "line": 157,
+      "text": "<span className=\"ddx-demo-label\">on-scroll · composição que muda</span>"
+    },
+    {
+      "file": "components/design/component-demo.tsx",
+      "line": 189,
+      "text": "<span className=\"ddx-demo-label\">toasts · fila com pausa</span>"
+    },
+    {
+      "file": "components/design/component-demo.tsx",
+      "line": 777,
+      "text": "{ label: \"Ver uma trilha\", hint: \"T\" },"
+    },
+    {
+      "file": "components/design/effect-demos.tsx",
+      "line": 558,
+      "text": "{ title: \"Catálogo\", body: \"Recursos com fonte e licença.\" },"
+    },
+    {
+      "file": "components/design/effect-demos.tsx",
+      "line": 560,
+      "text": "{ title: \"Design\", body: \"Estilos com limites declarados.\" },"
+    },
+    {
+      "file": "components/design/expansion-demos.tsx",
+      "line": 927,
+      "text": "<p style={{ margin: \"7px 0 0\", fontSize: 13, fontWeight: 700 }}>Constrói mais depressa.</p>"
+    },
+    {
+      "file": "components/design/expansion-demos.tsx",
+      "line": 963,
+      "text": "<p style={{ margin: 0, fontSize: 12, fontWeight: 600 }}>Pronto para começar?</p>"
+    },
+    {
+      "file": "components/design/expansion-demos.tsx",
+      "line": 1022,
+      "text": "<p style={{ margin: \"3px 0 8px\", fontSize: 10, color: \"var(--fg-muted)\" }}>Diálogo local, sem rede.</p>"
+    },
+    {
+      "file": "components/design/reference-analyzer.tsx",
+      "line": 147,
+      "text": "`Estilo estimado: ${styleName} (heurística, confiança ${Math.round(analysis.style.confidence * 100)}%). A imagem não prova que tecnologia foi usada.`,"
+    },
+    {
+      "file": "components/design/reference-analyzer.tsx",
+      "line": 154,
+      "text": "\"Mantém foco de teclado, estrutura semântica e prefers-reduced-motion; confirma a licença de cada fonte antes de instalar.\","
+    },
+    {
+      "file": "components/design/spatial-demos.tsx",
+      "line": 63,
+      "text": "hint: \"arrasta para rodar · roda do rato para zoom\","
+    },
+    {
+      "file": "components/design/texture-studio.tsx",
+      "line": 331,
+      "text": "<a href=\"https://polyhaven.com/textures\" target=\"_blank\" rel=\"noreferrer noopener\">Poly Haven · CC0 ↗</a>"
+    },
+    {
+      "file": "components/design/typography-studio.tsx",
+      "line": 28,
+      "text": "title: \"A fonte verdadeira, com os controlos na mão.\","
+    },
+    {
+      "file": "components/filter-bar.tsx",
+      "line": 47,
+      "text": "{ label: \"Sem conta obrigatória\", labelEn: \"No account required\", href: \"/explore?feature=no-account\" },"
+    },
+    {
+      "file": "components/filter-bar.tsx",
+      "line": 48,
+      "text": "{ label: \"Compatível com Windows\", labelEn: \"Windows compatible\", href: \"/explore?platform=win\" },"
+    },
+    {
+      "file": "components/filter-bar.tsx",
+      "line": 49,
+      "text": "{ label: \"Skills para Claude Code\", labelEn: \"Skills for Claude Code\", href: \"/explore?compat=claude-code\" },"
+    },
+    {
+      "file": "components/filter-bar.tsx",
+      "line": 50,
+      "text": "{ label: \"Extensões para VS Code\", labelEn: \"Extensions for VS Code\", href: \"/explore?compat=vscode\" },"
+    },
+    {
+      "file": "components/filter-bar.tsx",
+      "line": 51,
+      "text": "{ label: \"Liquid Glass com React\", labelEn: \"Liquid Glass with React\", href: \"/explore?tag=liquid-glass&q=react\" },"
+    },
+    {
+      "file": "components/hero-console.tsx",
+      "line": 13,
+      "text": "placeholder: \"O que queres fazer ou encontrar?\","
+    },
+    {
+      "file": "components/library/reference-gallery.tsx",
+      "line": 17,
+      "text": "title: \"Explorar referências pelo que estás a construir.\","
+    },
+    {
+      "file": "components/motion-playground.tsx",
+      "line": 129,
+      "text": "hint: \"dois layouts reais, não uma caixa com opacidade\","
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 27,
+      "text": "{ id: \"never\", label: \"Nunca programei\", labelEn: \"I have never coded\", hint: \"Começamos pelo que é um programa e pelo que instalar.\", hintEn: \"We start with what a program is and "
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 28,
+      "text": "{ id: \"learning\", label: \"Estou a aprender\", labelEn: \"I am learning\", hint: \"Ordem sugerida e explicações curtas em cada passo.\", hintEn: \"A suggested order and short explanations"
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 29,
+      "text": "{ id: \"projects\", label: \"Já desenvolvo projetos\", labelEn: \"I already build projects\", hint: \"Menos explicações, mais filtros e detalhe técnico.\", hintEn: \"Fewer explanations, mor"
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 35,
+      "text": "{ id: \"learn\", label: \"Aprender a programar\", labelEn: \"Learn to code\", hint: \"Do primeiro passo à primeira publicação.\", hintEn: \"From the first step to the first deploy.\", icon: "
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 40,
+      "text": "{ id: \"tools\", label: \"Descobrir ferramentas\", labelEn: \"Discover tools\", hint: \"Comparar e escolher sem perder tempo.\", hintEn: \"Compare and choose without wasting time.\", icon: C"
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 41,
+      "text": "{ id: \"unknown\", label: \"Ainda não sei\", labelEn: \"I am not sure yet\", hint: \"Mostra-me o essencial e eu decido depois.\", hintEn: \"Show me the essentials and I will decide later.\","
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 46,
+      "text": "{ id: \"free\", label: \"Sim, quero gastar zero\", labelEn: \"Yes, I want to spend nothing\", hint: \"Só opções gratuitas ou com plano gratuito real.\", hintEn: \"Only free options or ones "
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 47,
+      "text": "{ id: \"mixed\", label: \"Aceito gratuitas e pagas\", labelEn: \"Free and paid are both fine\", hint: \"Mostrar pagas quando são claramente melhores.\", hintEn: \"Show paid options when the"
+    },
+    {
+      "file": "components/onboarding.tsx",
+      "line": 48,
+      "text": "{ id: \"any\", label: \"Não tenho preferência\", labelEn: \"No preference\", hint: \"Sem filtro de orçamento nas recomendações.\", hintEn: \"No budget filter on recommendations.\" },"
+    },
+    {
+      "file": "components/page-help.tsx",
+      "line": 25,
+      "text": "title: \"Estás na página inicial\","
+    },
+    {
+      "file": "components/page-help.tsx",
+      "line": 327,
+      "text": "title: \"Precisas de ajuda nesta página?\","
+    },
+    {
+      "file": "components/resource-preview.tsx",
+      "line": 283,
+      "text": "<span className=\"pv-font__note\">amostra com a tipografia do sistema</span>"
+    },
+    {
+      "file": "components/settings-panel.tsx",
+      "line": 19,
+      "text": "{ id: \"ink\", label: \"Escuro\", enLabel: \"Dark\", hint: \"Carvão com verde de sinal. O tema por omissão.\", enHint: \"Charcoal with signal green. The default theme.\" },"
+    },
+    {
+      "file": "components/settings-panel.tsx",
+      "line": 20,
+      "text": "{ id: \"paper\", label: \"Claro\", enLabel: \"Light\", hint: \"Fundo claro para ambientes luminosos.\", enHint: \"A light background for bright rooms.\" },"
+    },
+    {
+      "file": "components/settings-panel.tsx",
+      "line": 21,
+      "text": "{ id: \"amoled\", label: \"AMOLED\", enLabel: \"AMOLED\", hint: \"Preto puro, para ecrãs OLED.\", enHint: \"Pure black for OLED screens.\" },"
+    },
+    {
+      "file": "components/settings-panel.tsx",
+      "line": 26,
+      "text": "{ id: \"comfortable\", label: \"Confortável\", enLabel: \"Comfortable\", hint: \"8% maior. Bom para leitura longa.\", enHint: \"8% larger. Good for long reading.\" },"
+    },
+    {
+      "file": "components/settings-panel.tsx",
+      "line": 27,
+      "text": "{ id: \"large\", label: \"Maior\", enLabel: \"Larger\", hint: \"16% maior, sem alterar o layout.\", enHint: \"16% larger without changing the layout.\" },"
+    },
+    {
+      "file": "components/settings-panel.tsx",
+      "line": 32,
+      "text": "{ id: \"reduced\", label: \"Sólido\", enLabel: \"Solid\", hint: \"Superfícies opacas. Melhor em GPUs lentas.\", enHint: \"Opaque surfaces. Better on slow GPUs.\" },"
+    },
+    {
+      "file": "components/signature/gpu-demos.tsx",
+      "line": 42,
+      "text": "hint: \"A qualidade baixa mantém o movimento visível. Podes parar a qualquer momento.\","
+    },
+    {
+      "file": "components/signature/gpu-demos.tsx",
+      "line": 48,
+      "text": "hint: \"A qualidade adapta-se ao equipamento. Podes parar a qualquer momento.\","
+    },
+    {
+      "file": "components/ui-lab/ai-interface.tsx",
+      "line": 138,
+      "text": "placeholder=\"Escreve uma mensagem\""
+    },
+    {
+      "file": "components/ui-lab/terminal.tsx",
+      "line": 99,
+      "text": "<p className=\"mt-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-fg-faint\">Histórico com seta para cima · sem shell real</p>"
+    }
+  ],
+  "dataCoverage": {
+    "effects": {
+      "total": 45,
+      "translated": 45,
+      "percent": 100,
+      "complete": true
+    },
+    "components": {
+      "total": 108,
+      "translated": 108,
+      "percent": 100,
+      "complete": true
+    },
+    "prompts": {
+      "total": 80,
+      "translated": 80,
+      "percent": 100,
+      "complete": true
+    },
+    "styles": {
+      "total": 23,
+      "translated": 23,
+      "percent": 100,
+      "complete": true
+    },
+    "tutorials": {
+      "total": 22,
+      "translated": 22,
+      "percent": 100,
+      "complete": true
+    },
+    "glossary": {
+      "total": 23,
+      "translated": 23,
+      "percent": 100,
+      "complete": true
+    },
+    "catalogueRows": {
+      "total": 1136,
+      "translated": 1136,
+      "rawRows": 1515,
+      "duplicatesSkipped": 379,
+      "percent": 100,
+      "complete": true
+    },
+    "libraryExpansion": {
+      "total": 112,
+      "translated": 112,
+      "percent": 100,
+      "complete": true
+    }
+  },
+  "localizedSurfaces": {
+    "serverPages": [
+      "app/agents/page.tsx",
+      "app/apis/page.tsx",
+      "app/apis/playground/page.tsx",
+      "app/apis/[id]/page.tsx",
+      "app/assistant/page.tsx",
+      "app/brands/page.tsx",
+      "app/build/page.tsx",
+      "app/career/page.tsx",
+      "app/challenges/page.tsx",
+      "app/collections/page.tsx",
+      "app/communities/page.tsx",
+      "app/compare/page.tsx",
+      "app/design/color/page.tsx",
+      "app/design/components/page.tsx",
+      "app/design/components/[slug]/page.tsx",
+      "app/design/icons/page.tsx",
+      "app/design/materials/page.tsx",
+      "app/design/page.tsx",
+      "app/design/platforms/page.tsx",
+      "app/design/platforms/[slug]/page.tsx",
+      "app/design/recipes/page.tsx",
+      "app/design/reference/page.tsx",
+      "app/design/textures/page.tsx",
+      "app/design/typography/page.tsx",
+      "app/design/[style]/page.tsx",
+      "app/docs/ai/page.tsx",
+      "app/docs/architecture/page.tsx",
+      "app/docs/catalog/page.tsx",
+      "app/docs/limitations/page.tsx",
+      "app/docs/page.tsx",
+      "app/docs/sources/page.tsx",
+      "app/documentation/page.tsx",
+      "app/effects/playground/page.tsx",
+      "app/environment/page.tsx",
+      "app/explore/page.tsx",
+      "app/feed/page.tsx",
+      "app/free/page.tsx",
+      "app/glossary/page.tsx",
+      "app/goals/page.tsx",
+      "app/goals/[id]/page.tsx",
+      "app/ia/page.tsx",
+      "app/ideas/page.tsx",
+      "app/ideas/[id]/page.tsx",
+      "app/lab/glass/page.tsx",
+      "app/lab/page.tsx",
+      "app/layout.tsx",
+      "app/library/3d/page.tsx",
+      "app/library/coverage/page.tsx",
+      "app/library/inspiration/page.tsx",
+      "app/library/page.tsx",
+      "app/library/source/page.tsx",
+      "app/library/source/[source]/page.tsx",
+      "app/library/world/[world]/page.tsx",
+      "app/mixer/page.tsx",
+      "app/nexus/page.tsx",
+      "app/open-source/page.tsx",
+      "app/packages/page.tsx",
+      "app/packs/page.tsx",
+      "app/packs/[slug]/page.tsx",
+      "app/page.tsx",
+      "app/prompts/page.tsx",
+      "app/prompts/studio/page.tsx",
+      "app/prompts/[slug]/page.tsx",
+      "app/resources/[slug]/page.tsx",
+      "app/sdks/page.tsx",
+      "app/security/ai/page.tsx",
+      "app/security/knowledge/page.tsx",
+      "app/security/lab/page.tsx",
+      "app/security/page.tsx",
+      "app/security/research/page.tsx",
+      "app/services/page.tsx",
+      "app/skills/page.tsx",
+      "app/start/page.tsx",
+      "app/systems/page.tsx",
+      "app/toolbox/page.tsx",
+      "app/tutorials/page.tsx",
+      "app/tutorials/[slug]/page.tsx",
+      "app/vision/page.tsx"
+    ],
+    "clientComponents": [
+      "app/assistant/assistant-client.tsx",
+      "app/build/build-client.tsx",
+      "app/compare/compare-client.tsx",
+      "app/design/design-combo.tsx",
+      "app/favorites/favorites-client.tsx",
+      "app/favorites/saved-client.tsx",
+      "app/lab/lab-client.tsx",
+      "app/toolbox/toolbox-client.tsx",
+      "app/workspace/page.tsx",
+      "components/agents/agent-configurator.tsx",
+      "components/ai/ai-demo.tsx",
+      "components/ai/ai-profile-panel.tsx",
+      "components/ai/injection-challenges.tsx",
+      "components/ai/injection-simulator.tsx",
+      "components/ai/save-to-workspace-button.tsx",
+      "components/architect-plan.tsx",
+      "components/creative-showcase.tsx",
+      "components/design/color-studio.tsx",
+      "components/design/component-demo.tsx",
+      "components/design/demo-stage.tsx",
+      "components/design/demos-functional.tsx",
+      "components/design/effect-demos-materials.tsx",
+      "components/design/effect-demos.tsx",
+      "components/design/icon-studio.tsx",
+      "components/design/material-studio.tsx",
+      "components/design/platform-gallery.tsx",
+      "components/design/recipe-board.tsx",
+      "components/design/reference-analyzer.tsx",
+      "components/design/spatial-demos.tsx",
+      "components/design/texture-studio.tsx",
+      "components/design/typography-studio.tsx",
+      "components/ecosystem/feed-explorer.tsx",
+      "components/effects-toggle.tsx",
+      "components/filter-bar.tsx",
+      "components/glass-lab.tsx",
+      "components/guided-tour.tsx",
+      "components/hero-console.tsx",
+      "components/home-search.tsx",
+      "components/journey.tsx",
+      "components/library/demo-lab.tsx",
+      "components/library/item-detail.tsx",
+      "components/library/library-browser.tsx",
+      "components/library/reference-gallery.tsx",
+      "components/locale-toggle.tsx",
+      "components/mixer/creative-mixer.tsx",
+      "components/mode-toggle.tsx",
+      "components/motion-playground.tsx",
+      "components/nexus/nexus-explorer.tsx",
+      "components/nexus/nexus-hero.tsx",
+      "components/onboarding.tsx",
+      "components/page-help.tsx",
+      "components/particle-word.tsx",
+      "components/personal-panel.tsx",
+      "components/prompt-runner.tsx",
+      "components/prompt-studio.tsx",
+      "components/resource-back-link.tsx",
+      "components/resource-passport.tsx",
+      "components/saved-button.tsx",
+      "components/security-lab.tsx",
+      "components/security-nav.tsx",
+      "components/settings-panel.tsx",
+      "components/shell.tsx",
+      "components/signature/signature-browser.tsx",
+      "components/signature/signature-stage.tsx",
+      "components/spatial/spatial-hero.tsx",
+      "components/start-guide.tsx",
+      "components/theme-toggle.tsx",
+      "components/trail-resume.tsx",
+      "components/trail-walkthrough.tsx",
+      "components/video/video-lab.tsx",
+      "components/vision/vision-export.tsx"
+    ],
+    "note": "Presence of the locale hook means the surface can switch language; it does not prove every string is translated. The findings above and the data coverage are the honest check."
+  }
+}

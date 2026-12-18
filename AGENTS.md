@@ -18,6 +18,61 @@ its data.
 6. **Do not weaken checks to go green.** Fix the cause. Do not delete assertions, add blanket
    lint disables or skip tests to make a command pass.
 
+## Development philosophy — discover, understand, experiment, implement
+
+DevDocX is at the same time a discovery engine, a library, a learning platform, an experimental
+laboratory and a creation environment. Every feature, existing or future, follows these rules:
+
+1. **Discover, understand, experiment, implement.** When we research an external platform, add the
+   platform itself to the catalogue, identify the individual resources it offers, explain its main
+   features and differences, build our own working demonstrations of the relevant features, let the
+   visitor experiment and customise them inside DevDocX, and give instructions to use them in real
+   projects. Respect licences, attribution and intellectual property; write original implementations
+   when needed.
+2. **Complete pages for each platform.** A relevant platform has its own page with official logo
+   and recognisable identity, an authentic visual presentation, what it is and what it is for,
+   where it stands out, strengths and limits, when to use it and when to choose another option,
+   project examples, an individual gallery of its resources, alternatives and comparisons, required
+   technologies, price, licence and free limits, and assistant integration. A visitor must
+   understand the platform's usefulness without leaving DevDocX.
+3. **Design is an experimental library.** Keep independent galleries for glass, orbs and particles,
+   kinetic type, cursors, page transitions, shaders and WebGL, 3D, fluids, lighting and materials,
+   animated backgrounds, scroll and parallax, experimental navigation, UI components, AI interfaces,
+   dashboards and complete sites, and motion graphics. Every preview must demonstrate what it
+   announces — no repeated generic cards. When applicable, let visitors use pointer, touch or
+   keyboard, change colour, speed, intensity, size and behaviour, view fullscreen, simulate
+   desktop, tablet and phone, compare variants, save to the Creative Board, open in the Creative
+   Mixer with the chosen parameters, export configuration, own code and prompts, and read
+   requirements and performance impact.
+4. **AI follows the same philosophy.** Integrate useful AI platforms and resources directly in
+   DevDocX: prompt engineering, system prompts, specialised agents, skills and MCPs, local models,
+   context engineering, evaluation, automation, answer comparison and model safety. Jailbreak and
+   prompt-injection education uses isolated laboratory models, controlled challenges, fictional
+   rules, result evaluation and comparison of vulnerable and protected behaviour. Never provide
+   mechanisms to bypass the protections of real third-party services.
+5. **Navigation by intent.** A visitor must not need to know tool names. Natural sentences such as
+   "I want an impressive website" or "I want AI that runs on my computer" lead to a personalised
+   path with visual examples, tools, libraries, technologies, tutorials, prompts and next steps.
+6. **Intelligent discovery.** Offer "more like this", "where can I use this?", "how do I implement
+   it?", "try it now", "combine with other effects", "compare alternatives", "explain for a
+   beginner", "show free options", "find a lighter version" and "create a project with this".
+   A search with no exact match must show relevant alternatives and state honestly that the
+   original request was not found.
+7. **Deep assistant integration.** The assistant knows the real resources, demonstrations,
+   features, pages and possibilities of DevDocX. When someone asks for help building an app, it
+   recommends technologies, shows existing visual demonstrations, suggests designs, explains
+   decisions, builds a plan and points to the Workspace. Answers include interactive cards with
+   useful actions whenever possible.
+8. **Quality and autonomy.** Work in cycles: research references, find gaps, implement, test and
+   fix. Do not set artificial quantity targets: every entry must add real value. Preserve the
+   Matrix identity, readability improvements, the three themes, the adaptive engine, accessibility
+   and performance on modest hardware. Do not change Groq, Upstash or Vercel settings without
+   need, and do not buy paid services. Validate locally, show visual evidence and wait for
+   authorisation before publishing a new version.
+
+Before calling a feature done, ask: could someone who has never used DevDocX find it, understand
+it, try it and apply it in a project without outside help? If not, it is not done.
+
 ## Commands
 
 ```bash

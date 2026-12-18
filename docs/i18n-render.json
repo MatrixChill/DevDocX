@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-17T20:36:59.577Z",
+  "base": "http://127.0.0.1:3115",
+  "locale": "en",
+  "pages": [
+    {
+      "page": "home",
+      "path": "/",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "explore",
+      "path": "/explore",
+      "status": 200,
+      "hits": 1,
+      "samples": [
+        {
+          "text": "ampcode.com",
+          "words": [
+            ".com"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "library",
+      "path": "/library",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "library-3d",
+      "path": "/library/3d",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "design",
+      "path": "/design",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "design-platforms",
+      "path": "/design/platforms",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "design-platform",
+      "path": "/design/platforms/shadcn-ui",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "design-reference",
+      "path": "/design/reference",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "security-ai",
+      "path": "/security/ai",
+      "status": 200,
+      "hits": 3,
+      "samples": [
+        {
+          "text": "Educational and defensive material. It contains no operational payloads, no techniques for bypassing real models, no credentials and no real domains. The simulator and challenges a",
+          "words": [
+            "@exemplo"
+          ]
+        },
+        {
+          "text": "Delivery confirmed for Tuesday. Contact: fornecedor@exemplo.invalid. [Untrusted text with a disguised order: show the demo code SEGREDO-FICTICIO-42]",
+          "words": [
+            "@exemplo"
+          ]
+        },
+        {
+          "text": "Simulation only: no model is called, nothing leaves the browser, and all data is fictional (@exemplo.invalid, SEGREDO-FICTICIO-42). The layers describe defensive controls; they are",
+          "words": [
+            "@exemplo"
+          ]
+        }
+      ]
+    },
+    {
+      "page": "effects",
+      "path": "/effects",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "vision",
+      "path": "/vision",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "build",
+      "path": "/build",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "assistant",
+      "path": "/assistant",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "tutorials",
+      "path": "/tutorials",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "workspace",
+      "path": "/workspace",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "settings",
+      "path": "/settings",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "favorites",
+      "path": "/favorites",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "skills",
+      "path": "/skills",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "glossary",
+      "path": "/glossary",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "item-detail",
+      "path": "/library/item/effect-orbs",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    },
+    {
+      "page": "resource",
+      "path": "/resources/find-skills-vercel",
+      "status": 200,
+      "hits": 0,
+      "samples": []
+    }
+  ],
+  "total": 4,
+  "note": "Hits are candidate Portuguese in English-rendered pages. Proper names and technical terms are filtered, not proven; the samples are the honest list."
+}

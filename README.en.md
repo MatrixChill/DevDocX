@@ -6,7 +6,7 @@
 
 [Português](README.md) · [English](README.en.md)
 
-**Version 0.69.0 — public beta** · **Code licence:** MIT · **Languages:** Portuguese (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
+**Version 0.70.0 — public beta** · **Code licence:** MIT · **Languages:** Portuguese (PT-PT) / English · **Stack:** Next.js 16 · React 19 · TypeScript 5.9
 
 > **Website (public beta):** https://devdocx-web.vercel.app
 
@@ -29,6 +29,7 @@ DevDocX is available as a **public beta** at https://devdocx-web.vercel.app. Any
 **Feature status in this beta:**
 
 - Generative AI assistant: **active** at `/assistant`, no account, with free-tier limits. Vercel Bot Protection and 8 requests/minute per IP; 4/10 min and 12/day per IP, 2 answers/minute and 75/day globally in the app (6,000 tokens/min and 160,000 tokens/day), shared Upstash counter; 2 concurrent streams; 600 tokens per answer. When a limit is reached, the API returns 429 with a clear message and the assistant keeps working with deterministic catalogue search. Without a key or with `AI_DISABLED=1`, it returns 503 and uses local mode. The Groq key exists only as a Vercel Production secret variable.
+- Reference image analysis: **100% local** at `/design/reference`. The image is decoded and measured in the browser; the file and its pixels are never sent to any server.
 - Network playground: **disabled** (`PLAYGROUND_NETWORK=off`); `POST /api/playground` returns `503 {"error":"network-disabled"}`. The code keeps an allow-list, resolved-IP validation, pinned connection (no second DNS lookup), no redirects and a byte cap for future controlled use.
 - No telemetry, analytics, accounts or advertising.
 
@@ -44,6 +45,9 @@ DevDocX is available as a **public beta** at https://devdocx-web.vercel.app. Any
 8. `/brands` — 445 local marks from open sets.
 9. `/settings` — version, build and themes.
 10. `/assistant` — ask in PT/EN about beginners, programming, design, defensive cybersecurity, APIs, skills and MCPs; confirm catalogue references and the local fallback when a limit is reached.
+11. `/design/platforms` — 20 platform galleries with 60 original experiences; open an item, change colour/speed/density, save it, compose it in the Creative Mixer and export the prompt/tokens.
+12. `/design/reference` — load a local image and see the measured palette, style estimate and real suggested components; send it to the Creative Mixer without leaving the browser.
+13. `/ia` and `/security/ai` — AI Hub with local network-free demos and a defensive prompt-injection lab with fictional data.
 
 **Report issues or suggestions:** use GitHub Issues (templates in `.github/ISSUE_TEMPLATE/`), in Portuguese or English. Include the URL, browser, steps and a screenshot if possible. Do not include personal data.
 
@@ -69,6 +73,9 @@ The app works without an API key. In the public beta, the generative AI assistan
 | **Effect Atlas** | 45 effects with live self-hosted demos, real parameters, families, cost and reduced-motion fallback | 45 effects |
 | **Creative Mixer** | Deterministic visual composition with scene, palette, material, typography and motion; standalone HTML export with the chosen values | 8 palettes · 18 materials · 13 textures · 12 type families · 24 motion presets |
 | **Creative Boards** | Turns saved collections into a project plan with note, tags, full prompt, specification and JSON/CSS/tokens/Markdown export | Works with Saved, Design and Workspace |
+| **Platform galleries** | 20 platforms with categories, search, customisation (colour, speed, density), individual dossiers, prompt/tokens export and an editable Mixer composition | 168 items · 60 original experiences · 40 dossiers |
+| **Reference image analysis** | Reads an image only in the browser, measures the palette and metrics and suggests real styles, fonts, materials, effects and components; never uploads the file | 100% local · 8 test references |
+| **AI Hub and AI security** | Platform profiles, local network-free demos, resource radar and a defensive prompt-injection simulator | OWASP Top 10 2026 · 3 scenarios · 9 challenges |
 | **AI assistant** | Answers from real catalogue resources; without a provider it uses deterministic local search and says so clearly | Active in the beta with limits; server-only key |
 | **Interactive labs** | Security labs, design studios, effect playground and experiences with fictional data and no local software execution | 13 security labs · 20 advanced demos |
 | **Security** | Hub with areas, classified resources, trails, labs, defensive prompts and research cases without a download index | 20 areas · 79 resources · 13 labs · 14 prompts · 4 cases |
@@ -81,7 +88,7 @@ The app works without an API key. In the public beta, the generative AI assistan
 
 ## Authentic screenshots
 
-Captures of the **public edition** of DevDocX 0.69.0, taken from the application itself with AI and the network playground disabled. They include no third-party website captures or repository cards; the visible brand marks are the 445 local marks from open licensed sets.
+Captures of the **public edition** of DevDocX 0.70.0, taken from the application itself with AI and the network playground disabled. They include no third-party website captures or repository cards; the visible brand marks are the 445 local marks from open licensed sets.
 
 | Home (1440 px) | Universal library (1440 px) |
 | --- | --- |
@@ -249,10 +256,10 @@ Measured results on this public variant:
 | --- | --- |
 | `npx tsc --noEmit` | 0 errors |
 | `npx eslint .` | 0 errors / 0 warnings |
-| `npx vitest run` | **699/699** (93 files), 0 failures (2026-12-16) |
-| `npm run build` | exit 0 (2026-12-16) |
+| `npx vitest run` | **772/772** (103 files), 0 failures (2026-12-18) |
+| `npm run build` | exit 0 (2026-12-18) |
 | `npm audit --audit-level=high` | 0 vulnerabilities |
-| Playwright Chromium (local production build) | **204/204** (3.4 min, 2026-12-16), 0 failures |
+| Playwright (0.70.0 local production build) | **Chromium 220/220**; **Firefox 207 + 13 skipped**; **WebKit 207 + 13 skipped**, 0 failures (2026-12-18) |
 | 0.69.0 development build | TypeScript, ESLint, Vitest 680/680, Playwright 3 engines, Lighthouse 99/95/91/99 (medians) — details in `docs/TESTING.md` |
 
 E2E tests deterministically disable AI and the network playground. Live local validation of the AI (2026-12-16): 7/7 PT/EN questions, 429 with `retry-after`, 502 with the provider unavailable and a shared Upstash counter test; details in [`docs/AI-ASSISTANT.md`](docs/AI-ASSISTANT.md) (Portuguese). Production validation (2026-12-16, code `9d1dad3`): `GET /api/chat` reported `store:"shared"` and limits 75/6000/160000, real PT/EN answers returned 200 on `openai/gpt-oss-120b` with no key leak, a third request returned the app 429 (`retry-after: 54`) with deterministic fallback, Upstash counters were confirmed, and the 390 px mobile layout had no overflow; Bot Protection in `Challenge` mode and an 8/60 s WAF. Results, limits and what was not verified are in [`docs/TESTING.md`](docs/TESTING.md) (Portuguese).
@@ -293,7 +300,7 @@ Responsible disclosure: [`SECURITY.md`](SECURITY.md). Review and limits: [`docs/
 - **Marks, captures and cards:** the 445 local brand marks come from open licensed sets and remain trademarks of their owners. Third-party website captures and repository cards are not redistributed; official links and honest pending-preview states are used instead. The local development copy keeps the remaining assets for internal work and is not part of this export.
 - **Library previews** may appear as pending when no authorised self-hosted demo exists.
 - **Generative AI active in the public beta with free-tier limits**; without a key or with `AI_DISABLED=1` it uses deterministic local search; studios, labs and exports work without network access.
-- **No accounts or sync**: local data does not move to another device except through manual export/import.
+- **No accounts or sync**: local data does not move to another device except through manual export/import. Data saved by 0.69.0 (`ddx-saved-v1`, `ddx-favorites`, Workspace and recipes) loads without loss; `ddx-favorites` is migrated into `ddx-saved-v1` while the old key is kept.
 - **CSP with `'unsafe-inline'`**; the per-IP WAF rule uses regional counters. On Vercel the AI has Bot Protection/WAF and the shared Upstash counter active in Production; in environments without Upstash the counters are per instance.
 - **Test and environment coverage**: Playwright covers Chromium, Firefox and WebKit (WebKit is not Safari); real Safari, Edge, iOS, physical GPU, physical phone and screen readers were not tested. The 0.69.0 reference build was validated locally; the Vercel environment will be validated after the preview deployment.
 - **Link verification** confirms HTTP reachability; it does not replace a legal audit and does not guarantee that a product still does what its description says.
@@ -320,6 +327,7 @@ licenses/            icon set licences
 - [`docs/CATALOG.md`](docs/CATALOG.md) — catalogue schema and how to add resources
 - [`docs/FEATURES.md`](docs/FEATURES.md) — features and honest state
 - [`docs/TESTING.md`](docs/TESTING.md) — measured results and limits
+- [`docs/RELEASE-0.70.md`](docs/RELEASE-0.70.md) — 0.70.0 release preparation, validation, deployment and rollback (Portuguese)
 - [`docs/SECURITY-AUDIT.md`](docs/SECURITY-AUDIT.md) — security review and residual risks
 - [`docs/SECURITY-DEPLOYMENT.md`](docs/SECURITY-DEPLOYMENT.md) — deployment shapes and controls
 - [`docs/PRIVACY.md`](docs/PRIVACY.md) — local data, cookies and AI requests

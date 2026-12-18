@@ -19,6 +19,9 @@ import { Icon } from "@/components/icon";
 import { ResourceGrid } from "@/components/resource-item";
 import { StyleSwatch } from "@/components/style-swatch";
 import { SaveGoalButton } from "@/components/save-goal-button";
+import { LazyDemo } from "@/components/design/lazy-demo";
+import { EFFECT_COPY } from "@/lib/effect-atlas-en";
+import { EFFECT_FAMILY_EN } from "@/lib/library";
 
 type Params = Promise<{ id: string }>;
 
@@ -45,9 +48,11 @@ export default async function GoalPage({ params }: { params: Params }) {
   const en = locale === "en";
   const resources = goalResources(goal, 12);
   const trails = goalTrails(goal).map((trail) => trailFor(trail, locale));
-  // Effect entries only have reviewed Portuguese copy today; showing them in the
-  // English edition would leak untranslated text, so they stay in PT only.
-  const effects = en ? [] : goalEffects(goal);
+  const effects = goalEffects(goal);
+  const difficultyEn: Record<string, string> = { baixa: "low", média: "medium", alta: "high" };
+  const assistantQuery = en
+    ? `Give me a step-by-step plan for: ${goal.title.en}`
+    : `Dá-me um plano passo a passo para: ${goal.title.pt}`;
   const styles = goalStyles(goal);
   const prompts = goalPrompts(goal).map((prompt) => promptFor(prompt, locale));
 
@@ -72,6 +77,20 @@ export default async function GoalPage({ params }: { params: Params }) {
               <p className="mt-3 max-w-[58ch] text-[calc(14px*var(--ts))] leading-relaxed text-fg-muted">{goal.summary[locale]}</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <SaveGoalButton name={goal.title[locale]} slugs={resources.map((resource) => resource.slug)} locale={locale} />
+                {goal.demoHref && (
+                  <Link
+                    href={goal.demoHref}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-[calc(12px*var(--ts))] font-semibold text-accent-ink transition hover:brightness-105"
+                  >
+                    <Sparkles size={13} /> {goal.demoLabel?.[locale] ?? (en ? "Try it now" : "Experimentar agora")}
+                  </Link>
+                )}
+                <Link
+                  href={`/assistant?q=${encodeURIComponent(assistantQuery)}`}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-accent/35 bg-accent/10 px-3 py-1.5 text-[calc(12px*var(--ts))] font-medium text-accent transition hover:bg-accent/20"
+                >
+                  <Wand2 size={13} /> {en ? "Ask for a plan" : "Pedir um plano"}
+                </Link>
                 <Link
                   href={`/prompts/studio?goal=${goal.id}`}
                   className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-[calc(12px*var(--ts))] text-fg-muted transition hover:border-line-strong hover:text-fg"
@@ -158,13 +177,23 @@ export default async function GoalPage({ params }: { params: Params }) {
                     <Link
                       key={effect.id}
                       href={`/effects/${effect.id}`}
-                      className="group rounded-lg border border-line bg-surface/60 p-3 transition hover:border-accent/40"
+                      className="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface/60 transition hover:border-accent/40"
                     >
-                      <p className="text-[calc(12.5px*var(--ts))] font-medium">{effect.name}</p>
-                      <p className="mt-1 text-[calc(11.5px*var(--ts))] leading-relaxed text-fg-muted">{effect.summary}</p>
-                      <p className="mt-1.5 font-mono text-[calc(10px*var(--ts))] uppercase tracking-[0.1em] text-fg-faint">
-                        {effect.family} · {effect.difficulty}
-                      </p>
+                      <div className="h-[110px] border-b border-line">
+                        <LazyDemo kind={effect.demo} />
+                      </div>
+                      <div className="p-3">
+                        <p className="text-[calc(12.5px*var(--ts))] font-medium">
+                          {en ? EFFECT_COPY[effect.id]?.name ?? effect.name : effect.name}
+                        </p>
+                        <p className="mt-1 text-[calc(11.5px*var(--ts))] leading-relaxed text-fg-muted">
+                          {en ? EFFECT_COPY[effect.id]?.summary ?? effect.summary : effect.summary}
+                        </p>
+                        <p className="mt-1.5 font-mono text-[calc(10px*var(--ts))] uppercase tracking-[0.1em] text-fg-faint">
+                          {en ? EFFECT_FAMILY_EN[effect.family] ?? effect.family : effect.family} ·{" "}
+                          {en ? difficultyEn[effect.difficulty] ?? effect.difficulty : effect.difficulty}
+                        </p>
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -216,6 +245,30 @@ export default async function GoalPage({ params }: { params: Params }) {
               </div>
             )}
           </div>
+        </section>
+      )}
+
+      {effects.length === 0 && goal.demoHref && (
+        <section className="mx-auto max-w-[1120px] px-5 pb-2">
+          <Link
+            href={goal.demoHref}
+            className="group flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/30 bg-accent/[0.05] p-4 transition hover:border-accent/55"
+          >
+            <div>
+              <p className="kicker text-accent">{en ? "Local demonstration" : "Demonstração local"}</p>
+              <p className="mt-1 text-[calc(14px*var(--ts))] font-semibold text-fg">
+                {goal.demoLabel?.[locale] ?? (en ? "Try it now" : "Experimentar agora")}
+              </p>
+              <p className="mt-1 max-w-[62ch] text-[calc(12px*var(--ts))] leading-relaxed text-fg-muted">
+                {en
+                  ? "Runs in this browser with deterministic results and no external model call."
+                  : "Corre neste browser com resultados determinísticos e sem chamar modelos externos."}
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-accent/45 px-3 py-2 text-[calc(12px*var(--ts))] font-medium text-accent">
+              {en ? "Open" : "Abrir"} <ArrowRight size={12} />
+            </span>
+          </Link>
         </section>
       )}
 

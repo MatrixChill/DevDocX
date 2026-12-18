@@ -3,9 +3,38 @@
 All notable changes to DevDocX are recorded here. The project follows semantic versioning
 for the application (`0.x` until a stable `1.0`).
 
-## Unreleased — 2026-12-16
+## 0.70.0 — 2026-12-18
+
+### Added
+
+- **Platform galleries (`/design/platforms` and `/design/platforms/<slug>`):** 20 platform
+galleries with categories, search, 168 items (108 components and 60 original interactive
+experiences, three per platform), 60 unique engines, 40 individual dossiers (advantages,
+limitations, use cases, alternatives and examples), accent/speed/density controls that change
+  the result, saving in the single `ddx-saved-v1` store, Creative Boards, editable Creative Mixer
+  recipes, Workspace items, prompt/tokens export and deep links `?item=<id>`.
+- **Reference image analysis (`/design/reference`):** local pixel analysis with measured palette,
+  luminance, saturation, contrast, spatial metrics and eight reference fixtures; estimates for
+  visual style, typefaces, materials, effects and real library components; actions to copy CSS
+  tokens or the implementation brief, open live demos, open the style page and compose an
+  editable Mixer recipe. The image is decoded in the browser and never uploaded.
+- **AI Hub (`/ia`) and AI Security Lab (`/security/ai`):** verified AI platform profiles, local
+  demos that call no model, a resource radar, OWASP Top 10 for LLM applications 2026 and a local
+  defensive lab with 3 scenarios and 9 progressive challenges using fictional `.invalid` data.
+- **Universal integration:** the command palette, assistant context, recommendations, Favorites,
+  Creative Boards and Workspace resolve gallery and experience items; discovery actions are
+  grouped behind a disclosure on catalogue pages.
+- **Saved data compatibility:** 0.69.0 `ddx-saved-v1`, `ddx-favorites` and Workspace data load
+  without loss; the old favourites key is migrated into the shared store and kept in place.
+  Exported 0.69.0 files (without `gallery`/`mixers`) import cleanly.
 
 ### Changed
+
+- Version raised to **0.70.0**; README, BETA, FEATURES, TESTING, PRIVACY, HOSTING and NOTICE updated.
+- Favorites hydration is asserted explicitly with the app's `html[data-hydrated="true"]` signal
+  in the regression test instead of a network-idle wait.
+- Gallery previews choose a readable accent ink locally (`accentInk`); `CssToggle`, `FaqAccordion`
+  and `SplitHover` accessibility fixes; mobile deep links scroll to the selected item.
 
 - First real-user feedback pass, applied across the platform:
   - **Legibility and contrast:** secondary text tokens raised in all three themes
@@ -93,7 +122,13 @@ for the application (`0.x` until a stable `1.0`).
 
 ### Validation
 
-- TypeScript 0, ESLint 0, Vitest 699/699 (93 files), build exit 0; live local Groq test 7/7
+- 0.70.0 gates (2026-12-18): TypeScript 0, ESLint 0, Vitest **772/772** (103 files), production
+  build exit 0, `npm audit --audit-level=high` 0 vulnerabilities. Full Playwright on the local
+  production build: **Chromium 220 passed** (3.9 min), **Firefox 207 passed + 13 skipped**
+  (4.6 min), **WebKit 207 passed + 13 skipped** (7.4 min), 0 failures; includes the new
+  compatibility, privacy and offline standalone-export tests. Details in `docs/TESTING.md` and
+  `docs/RELEASE-0.70.md`.
+- Earlier beta validation (0.69.0 build): TypeScript 0, ESLint 0, Vitest 699/699 (93 files), build exit 0; live local Groq test 7/7
   PT/EN; 429, 502 and guard checks passed; temporary Upstash database test passed.
 - Production validation on 2026-12-16 (code `9d1dad3`): `GET /api/chat` reported
   `store:"shared"` and limits 75/day, 6,000 tokens/min and 160,000 tokens/day; PT/EN answers

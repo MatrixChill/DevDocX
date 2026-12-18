@@ -238,6 +238,23 @@ describe("chat route with a mocked Groq", () => {
     expect(upstreamSignal?.aborted).toBe(true);
   });
 
+  it("sends matching platform gallery deep links to the upstream prompt without leaking the key", async () => {
+    process.env.GROQ_API_KEY = "test-key-secret";
+    const fetchMock = vi.fn(async () => sse("Usa o diálogo com foco preso do shadcn/ui."));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await POST(chatRequest(userQuestion("Como faço um diálogo com foco preso no shadcn?")));
+    expect(response.status).toBe(200);
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const upstreamBody = JSON.parse(String(init.body)) as { messages: Array<{ role: string; content: string }> };
+    const joined = upstreamBody.messages.map((message) => message.content).join("\n");
+    expect(joined).toContain("/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus");
+    expect(joined).toContain("galerias por plataforma");
+    expect(joined).not.toContain("test-key-secret");
+    expect(JSON.stringify([...response.headers.entries()])).not.toContain("test-key-secret");
+    await expect(response.text()).resolves.toContain("diálogo com foco preso");
+  });
+
   it("ignores malformed upstream chunks instead of leaking them", async () => {
     process.env.GROQ_API_KEY = "test-key";
     vi.stubGlobal(

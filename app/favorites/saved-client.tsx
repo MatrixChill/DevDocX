@@ -59,6 +59,7 @@ import {
 } from "@/lib/mixer";
 import { importMixerSaved, mixerRef, readMixerSaved, useMixerSaved } from "@/lib/mixer-store";
 import { addItem, commitWorkspace, createProject, readWorkspace } from "@/lib/workspace";
+import { resolveGalleryRef } from "@/lib/gallery-integration";
 
 type SavedUniversalItem = {
   ref: string;
@@ -96,7 +97,7 @@ type Row = {
 
 export function SavedClient() {
   const { locale, t } = useI18n();
-  const { items, collections } = useSaved();
+  const { state: savedState, items, collections } = useSaved();
   const mixerRecipes = useMixerSaved();
   const [resources, setResources] = useState<Record<string, PublicResource>>({});
   const [library, setLibrary] = useState<Record<string, SavedLibraryItem>>({});
@@ -213,6 +214,22 @@ export function SavedClient() {
       : collections.find((collection) => collection.id === active)?.items ?? [];
     return visibleRefs
       .map((ref): Row | null => {
+        if (ref.startsWith("gallery:")) {
+          const hit = resolveGalleryRef(ref);
+          if (!hit) return null;
+          const config = savedState.gallery[hit.item.id];
+          return {
+            ref,
+            name: locale === "en" ? hit.item.title.en : hit.item.title.pt,
+            source: hit.gallery.name,
+            description: locale === "en" ? hit.item.summary.en : hit.item.summary.pt,
+            href: `/design/platforms/${hit.gallery.slug}?item=${encodeURIComponent(hit.item.id)}`,
+            meta: `${hit.item.kind === "experience" ? (locale === "en" ? "experience" : "experiência") : locale === "en" ? "component" : "componente"} · ${hit.gallery.license}${config ? ` · ${config.accent} · ${config.speed}× · ${config.density}` : ""}`,
+            kind: "component",
+            group: "demo",
+            markName: hit.gallery.name,
+          };
+        }
         if (ref.startsWith("library:")) {
           const item = library[ref.slice("library:".length)];
           if (!item) return null;
@@ -378,7 +395,7 @@ export function SavedClient() {
           .filter(Boolean)
           .every((term) => haystack.includes(term));
       });
-  }, [items, collections, active, library, universal, resources, query, locale, mixerRecipes]);
+  }, [items, collections, active, library, universal, resources, query, locale, mixerRecipes, savedState.gallery]);
 
   function boardInput() {
     // Custom Signature Lab presets travel with the board when their library
@@ -412,6 +429,23 @@ export function SavedClient() {
         },
       ];
     });
+    const galleryPresets = rows.flatMap((row) => {
+      if (!row.ref.startsWith("gallery:")) return [];
+      const hit = resolveGalleryRef(row.ref);
+      const config = hit ? savedState.gallery[hit.item.id] : undefined;
+      if (!hit || !config) return [];
+      return [
+        {
+          name: row.name,
+          demo: `${hit.gallery.name} · gallery`,
+          detail:
+            locale === "en"
+              ? `Accent ${config.accent}, speed ${config.speed}×, density ${config.density}`
+              : `Destaque ${config.accent}, velocidade ${config.speed}×, densidade ${config.density}`,
+          values: { accent: config.accent, speed: config.speed, density: config.density },
+        },
+      ];
+    });
     return {
       name: activeCollection?.name ?? (locale === "en" ? "Saved board" : "Board guardado"),
       note: boardNote,
@@ -424,7 +458,7 @@ export function SavedClient() {
         description: row.description,
         group: row.group,
       })),
-      presets: [...presets, ...studioPresets].slice(0, 20),
+      presets: [...presets, ...studioPresets, ...galleryPresets].slice(0, 20),
       mixers: rows.flatMap((row) => {
         if (!row.ref.startsWith("mixer:")) return [];
         const entry = mixerRecipes.find((item) => item.id === row.ref.slice("mixer:".length));

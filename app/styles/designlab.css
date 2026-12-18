@@ -2133,6 +2133,16 @@ html[data-quality="off"] .ddx-demo * {
 }
 @media (prefers-reduced-motion: reduce) {
   .ddx-liquid-button__shine { animation: none; opacity: 0.4; }
+  .ddx-demo [style*="ddx-exp-"] { animation: none !important; }
+}
+
+@keyframes ddx-exp-spin {
+  from { transform: rotateX(24deg) rotateY(0deg); }
+  to { transform: rotateX(24deg) rotateY(360deg); }
+}
+@keyframes ddx-exp-drop {
+  from { transform: translateY(-28px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 /* Cards in the library run the demo as a live thumbnail: controls belong to the
@@ -2141,3 +2151,11 @@ html[data-quality="off"] .ddx-demo * {
 .library-card__media .ddx-demo-spatial canvas { min-height: 0; }
 .library-card__media .ddx-spatial__bar,
 .library-card__media .ddx-spatial__hint { display: none; }
+
+/* Platform experience engines: 2D rotation, pop-in and falling objects. */
+@keyframes ddx-x-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ddx-x-pop { from { opacity: 0; transform: translateY(6px) scale(0.88); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ddx-x-fall { 0% { transform: translateY(-60px); opacity: 0; } 70% { transform: translateY(2px); opacity: 1; } 85% { transform: translateY(-6px); } 100% { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ddx-demo [style*="ddx-x-"] { animation: none !important; }
+}

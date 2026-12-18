@@ -44,7 +44,7 @@ test.describe("navigation names", () => {
     await page.goto("/design");
     const section = page.getByRole("region", { name: "Começa pelo que precisas" });
     await expect(section).toBeVisible();
-    await expect(section.locator("a")).toHaveCount(12);
+    await expect(section.locator("a")).toHaveCount(14);
     await expect(section.getByRole("link", { name: /Liquid Glass/ })).toHaveAttribute("href", "/lab/glass");
   });
 });

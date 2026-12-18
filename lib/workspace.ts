@@ -14,6 +14,7 @@ export type WorkspaceItemKind =
   | "extension"
   | "recipe"
   | "effect"
+  | "experience"
   | "tutorial"
   | "reference"
   | "stack"
@@ -55,6 +56,7 @@ export const WORKSPACE_KINDS: { id: WorkspaceItemKind; label: string; hint: stri
   { id: "extension", label: "Extensão", hint: "IDE, browser ou plugin" },
   { id: "recipe", label: "Receita", hint: "Combinação de design" },
   { id: "effect", label: "Efeito", hint: "Do Effect Atlas" },
+  { id: "experience", label: "Experiência", hint: "Demonstração de uma plataforma de design" },
   { id: "tutorial", label: "Tutorial", hint: "Passo a passo a seguir" },
   { id: "reference", label: "Referência", hint: "Documentação ou exemplo" },
   { id: "stack", label: "Stack", hint: "Ambiente completo" },

@@ -170,6 +170,7 @@ export const NAV_AREAS: NavArea[] = [
     icon: "sparkles",
     href: "/assistant",
     items: [
+      { href: "/ia", label: "IA Hub", hint: "Demos locais, perfis verificados, modelos e segurança de IA" },
       { href: "/assistant", label: "Assistente", hint: "Perguntas em linguagem natural" },
       { href: "/packs", label: "Packs com contexto", hint: "Combinações verificadas para o teu objetivo" },
     ],
@@ -279,6 +280,7 @@ export const NAV_SEARCH_ALIASES: Record<string, string[]> = {
     "ios",
   ],
   "/assistant": ["ia", "ai", "perguntar", "ask"],
+  "/ia": ["ia hub", "ai hub", "inteligência artificial", "prompt injection", "ollama"],
   "/library/inspiration": ["referências", "websites", "inspiração", "inspiration"],
   "/mixer": ["misturador", "creative mixer"],
   "/build": ["criar projeto", "build project"],
@@ -406,6 +408,7 @@ const EN: Record<string, { label: string; short: string; description: string; it
     short: "AI",
     description: "Search by intent and answers grounded in the catalogue.",
     items: {
+      "/ia": { label: "AI Hub", hint: "Local demos, verified profiles, models and AI security" },
       "/assistant": { label: "Assistant", hint: "Questions in natural language" },
       "/packs": { label: "Context packs", hint: "Verified combinations for your goal" },
     },

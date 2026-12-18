@@ -32,4 +32,14 @@ export const EXTRA_BRANDS: ExtraBrand[] = [
     license: "MIT + Commons Clause (repository); the mark remains a trademark",
     licenseUrl: "https://github.com/DavidHDev/react-bits/blob/main/LICENSE",
   },
+  {
+    key: "owasp",
+    names: ["OWASP GenAI Security Project", "OWASP"],
+    title: "OWASP",
+    // Black mark from Simple Icons' CC0 set; inverted once on dark themes.
+    tone: "dark",
+    sourceName: "Simple Icons 16.40.0",
+    license: "CC0-1.0 (repository); the mark remains a trademark",
+    licenseUrl: "https://simpleicons.org/?q=owasp",
+  },
 ];

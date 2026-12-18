@@ -100,6 +100,42 @@ connected through the official GitHub integration.
 - The service worker registers in production only. It caches same-origin GETs; bump the cache
   name in `public/sw.js` when changing the shell.
 
+## Validated production rollout and rollback (0.70.0)
+
+Current public production deployment: `https://devdocx-web.vercel.app` points to
+`dpl_8ZFGuZQMjRpKxtDDRBHpHhFqgQP5` (project `devdocx`, Production, Ready 2026-12-17 15:05 UTC,
+commit `33185f2`, version 0.69.0). This is the rollback target.
+
+Vercel **Preview** currently has no environment variables (the Production secrets and Upstash
+variables exist only in Production). Do not copy `GROQ_API_KEY` or Upstash credentials to
+Preview or any public URL.
+
+Strategy to validate 0.70.0 with real Production configuration before the public domain changes:
+
+1. **Local gate:** `npm run typecheck && npm run lint && npm test && npm run build`, dependency
+audit, Playwright (three engines), axe and Lighthouse against the local production build.
+2. **Preview without secrets:** create a normal Preview deployment (`vercel deploy`, no `--prod`).
+It runs with `AI_DISABLED=1` by default, so it validates the build, routes, layout and the
+assistant's deterministic fallback without exposing Production credentials.
+3. **Production build with the alias held back:** after the owner authorises deployment, run
+`vercel deploy --prod --skip-domain`. Vercel builds with the existing Production variables
+(`AI_DISABLED=0`, `GROQ_API_KEY` as a Secret, `AI_MAX_TOKENS=600`, `TRUST_PROXY=1`,
+`PLAYGROUND_NETWORK=off`, `KV_REST_API_*` for Upstash) but does **not** move
+`devdocx-web.vercel.app` yet. The command returns a unique deployment URL.
+4. **Validate the unique Production URL:** check `/settings` (version `0.70.0`, new commit, fresh
+build time), `/api/chat` GET (`configured:true`, `store:"shared"`, limits 75/6000/160000),
+`/api/ai/health` (`reachable:true`), one PT and one EN answer, the 429 fallback and that
+Upstash counters increment only for accepted requests. Check the new routes and a browser smoke.
+5. **Promote only after passing:** `vercel promote <deployment-url>` moves the public alias to the
+validated deployment. Confirm the live domain serves the new version and run a short smoke.
+
+**Rollback:** use Vercel Instant Rollback / `vercel rollback` (or `vercel promote` on the previous
+deployment) to point `devdocx-web.vercel.app` back to `dpl_8ZFGuZQMjRpKxtDDRBHpHhFqgQP5` in
+seconds. No database migration or stored-data change is involved; local user data in browsers is
+unaffected because both versions read the same `localStorage` keys and 0.70.0 only adds optional
+fields. If a code revert is needed, revert the release commit on `main`; do not rewrite history
+while the production alias is being rolled back.
+
 ## Checklist before publishing
 
 - [ ] `npm run typecheck && npm run lint && npm test && npm run build`

@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-17T20:15:37.092Z",
+  "base": "http://127.0.0.1:3115",
+  "sitemap": {
+    "total": 2356,
+    "failures": []
+  },
+  "internal": {
+    "pagesCrawled": 49,
+    "total": 483,
+    "failures": []
+  },
+  "galleryDeepLinks": {
+    "total": 168,
+    "failures": []
+  },
+  "externalSources": {
+    "total": 20,
+    "counts": {
+      "ok": 17,
+      "restricted": 3
+    },
+    "rows": [
+      {
+        "url": "https://www.blender.org",
+        "status": "403 (restricted)",
+        "source": "blender"
+      },
+      {
+        "url": "https://uiverse.io",
+        "status": "403 (restricted)",
+        "source": "uiverse"
+      },
+      {
+        "url": "https://rareui.com",
+        "status": "429 (restricted)",
+        "source": "rare-ui"
+      }
+    ]
+  }
+}

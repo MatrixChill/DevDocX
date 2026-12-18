@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-17T20:31:49.869Z",
+  "runs": [
+    {
+      "name": "home-published",
+      "mode": "mobile",
+      "url": "https://devdocx-web.vercel.app/",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 1451,
+      "lcpMs": 1451,
+      "tbtMs": 47,
+      "cls": 0.001,
+      "speedIndexMs": 2404,
+      "transferKb": 640
+    },
+    {
+      "name": "home-published",
+      "mode": "desktop",
+      "url": "https://devdocx-web.vercel.app/",
+      "performance": 83,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 421,
+      "lcpMs": 421,
+      "tbtMs": 391,
+      "cls": 0.011,
+      "speedIndexMs": 1010,
+      "transferKb": 902
+    },
+    {
+      "name": "dossier-shadcn-published",
+      "mode": "mobile",
+      "url": "https://devdocx-web.vercel.app/resources/shadcn-ui",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 1303,
+      "lcpMs": 1303,
+      "tbtMs": 17,
+      "cls": 0,
+      "speedIndexMs": 1580,
+      "transferKb": 433
+    },
+    {
+      "name": "dossier-shadcn-published",
+      "mode": "desktop",
+      "url": "https://devdocx-web.vercel.app/resources/shadcn-ui",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 430,
+      "lcpMs": 430,
+      "tbtMs": 0,
+      "cls": 0.003,
+      "speedIndexMs": 702,
+      "transferKb": 474
+    }
+  ]
+}

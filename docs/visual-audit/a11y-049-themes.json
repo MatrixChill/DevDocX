@@ -1,0 +1,276 @@
+{
+  "generatedAt": "2026-12-18T09:21:13.952Z",
+  "base": "http://127.0.0.1:3115",
+  "states": [
+    {
+      "theme": "ink",
+      "viewport": "desktop",
+      "page": "home",
+      "path": "/",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2
+    },
+    {
+      "theme": "ink",
+      "viewport": "desktop",
+      "page": "platforms",
+      "path": "/design/platforms",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "theme": "ink",
+      "viewport": "desktop",
+      "page": "gallery",
+      "path": "/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "ink",
+      "viewport": "desktop",
+      "page": "reference",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "ink",
+      "viewport": "desktop",
+      "page": "reference-result",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "ink",
+      "viewport": "mobile",
+      "page": "home",
+      "path": "/",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 2
+    },
+    {
+      "theme": "ink",
+      "viewport": "mobile",
+      "page": "platforms",
+      "path": "/design/platforms",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "theme": "ink",
+      "viewport": "mobile",
+      "page": "gallery",
+      "path": "/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "ink",
+      "viewport": "mobile",
+      "page": "reference",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "ink",
+      "viewport": "mobile",
+      "page": "reference-result",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "desktop",
+      "page": "home",
+      "path": "/",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2
+    },
+    {
+      "theme": "paper",
+      "viewport": "desktop",
+      "page": "platforms",
+      "path": "/design/platforms",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "desktop",
+      "page": "gallery",
+      "path": "/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "desktop",
+      "page": "reference",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "desktop",
+      "page": "reference-result",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "mobile",
+      "page": "home",
+      "path": "/",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 2
+    },
+    {
+      "theme": "paper",
+      "viewport": "mobile",
+      "page": "platforms",
+      "path": "/design/platforms",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "mobile",
+      "page": "gallery",
+      "path": "/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "mobile",
+      "page": "reference",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "paper",
+      "viewport": "mobile",
+      "page": "reference-result",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "desktop",
+      "page": "home",
+      "path": "/",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 2
+    },
+    {
+      "theme": "amoled",
+      "viewport": "desktop",
+      "page": "platforms",
+      "path": "/design/platforms",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "desktop",
+      "page": "gallery",
+      "path": "/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "desktop",
+      "page": "reference",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "desktop",
+      "page": "reference-result",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "mobile",
+      "page": "home",
+      "path": "/",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 2
+    },
+    {
+      "theme": "amoled",
+      "viewport": "mobile",
+      "page": "platforms",
+      "path": "/design/platforms",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "mobile",
+      "page": "gallery",
+      "path": "/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "mobile",
+      "page": "reference",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    },
+    {
+      "theme": "amoled",
+      "viewport": "mobile",
+      "page": "reference-result",
+      "path": "/design/reference",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 1
+    }
+  ]
+}

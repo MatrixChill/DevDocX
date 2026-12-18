@@ -93,6 +93,82 @@ describe("universal saved store", () => {
     expect(state.collections[0]?.items).toEqual(["library:component-split-text"]);
   });
 
+  it("migrates the legacy gallery store into one shared saved store", async () => {
+    localStorage.setItem(
+      "ddx-gallery-saved-v1",
+      JSON.stringify({ "shadcn-ui-x-dialog-focus": { accent: "#336699", speed: 1.4, density: 3, label: "shadcn/ui · dialog-focus" } }),
+    );
+    const { readSaved } = await import("@/lib/saved");
+    const state = readSaved();
+    expect(state.items.map((entry) => entry.ref)).toContain("gallery:shadcn-ui-x-dialog-focus");
+    expect(state.gallery["shadcn-ui-x-dialog-focus"]).toEqual({
+      accent: "#336699",
+      speed: 1.4,
+      density: 3,
+      label: "shadcn/ui · dialog-focus",
+    });
+    expect(localStorage.getItem("ddx-gallery-saved-v1")).toBeNull();
+    expect(JSON.parse(localStorage.getItem("ddx-saved-v1") ?? "{}").gallery["shadcn-ui-x-dialog-focus"].accent).toBe("#336699");
+  });
+
+  it("saves, updates, exports and removes a gallery configuration without a parallel key", async () => {
+    const { readSaved, toggleGallerySaved, updateGalleryConfig, readGalleryConfig, exportSaved, toggleSaved } = await import("@/lib/saved");
+    toggleGallerySaved("shadcn-ui-x-dialog-focus", { accent: "#336699", speed: 1.4, density: 3, label: "Dialog" });
+    expect(readGalleryConfig("shadcn-ui-x-dialog-focus")?.density).toBe(3);
+    updateGalleryConfig("shadcn-ui-x-dialog-focus", { accent: "#112233", speed: 0.8, density: 1, label: "Dialog" });
+    const state = readSaved();
+    expect(state.gallery["shadcn-ui-x-dialog-focus"]).toEqual({ accent: "#112233", speed: 0.8, density: 1, label: "Dialog" });
+    expect(Object.keys(state.gallery)).toHaveLength(1);
+    expect(JSON.parse(exportSaved()).gallery).toHaveProperty("shadcn-ui-x-dialog-focus");
+    expect(localStorage.getItem("ddx-gallery-saved-v1")).toBeNull();
+    toggleSaved("gallery:shadcn-ui-x-dialog-focus");
+    expect(readSaved().gallery["shadcn-ui-x-dialog-focus"]).toBeUndefined();
+    expect(readSaved().items).toHaveLength(0);
+  });
+
+  it("imports a 0.69.0 saved file with no gallery or mixers field", async () => {
+    const legacyFile = JSON.stringify({
+      format: "devdocx-saved-library",
+      version: 1,
+      exportedAt: "2026-12-15T10:00:00.000Z",
+      items: [{ ref: "resource:react", addedAt: "2026-12-15T10:00:00.000Z" }],
+      collections: [
+        {
+          id: "c-old",
+          name: "Portfólio",
+          items: ["resource:react"],
+          note: "nota",
+          tags: ["beta"],
+          createdAt: "2026-12-15T10:00:00.000Z",
+          updatedAt: "2026-12-15T10:00:00.000Z",
+        },
+      ],
+    });
+    const { importSaved, readSaved } = await import("@/lib/saved");
+    const result = importSaved(legacyFile);
+    expect(result.error).toBeUndefined();
+    expect(result.mixers).toEqual([]);
+    expect(readSaved().items.map((entry) => entry.ref)).toEqual(["resource:react"]);
+    expect(readSaved().collections[0]).toMatchObject({ id: "c-old", name: "Portfólio", items: ["resource:react"] });
+    expect(readSaved().gallery).toEqual({});
+  });
+
+  it("reads a 0.69.0 localStorage state without a gallery field and keeps it", async () => {
+    localStorage.setItem(
+      "ddx-saved-v1",
+      JSON.stringify({
+        version: 1,
+        items: [{ ref: "library:effect-liquid-glass", addedAt: "2026-12-15T10:00:00.000Z" }],
+        collections: [{ id: "c-old", name: "Efeitos", items: ["library:effect-liquid-glass"] }],
+      }),
+    );
+    const { readSaved } = await import("@/lib/saved");
+    const state = readSaved();
+    expect(state.items).toHaveLength(1);
+    expect(state.collections[0]?.id).toBe("c-old");
+    expect(state.gallery).toEqual({});
+  });
+
   it("rejects invalid JSON without wiping the current state", async () => {
     const { importSaved, createCollection, readSaved } = await import("@/lib/saved");
     createCollection("Importante");

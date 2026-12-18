@@ -18,7 +18,7 @@ const COPY = {
   pt: {
     metadataTitle: "Componentes — demonstrações, licenças e código",
     metadataDescription:
-      "Componentes reais de Magic UI, React Bits, Aceternity, Rare UI, Codrops e shadcn/ui: demonstração ao vivo, técnica, dependências, acessibilidade e licença.",
+      "Componentes reais de vinte plataformas de design — shadcn/ui, Motion, Figma, Framer, Penpot, Blender, Spline, Rive, GSAP, Three.js, Babylon.js, Uiverse, 21st.dev, Codrops, Tailwind Plus, HyperUI, Magic UI, React Bits, Aceternity e Rare UI: demonstração ao vivo, técnica, dependências, acessibilidade e licença.",
     explorer: "Design Explorer · componentes",
     count: (count: number) => `${count} componentes reais`,
     demos: "demonstrações originais",
@@ -46,7 +46,7 @@ const COPY = {
   en: {
     metadataTitle: "Components — demos, licences and code",
     metadataDescription:
-      "Real components from Magic UI, React Bits, Aceternity, Rare UI, Codrops and shadcn/ui: live demo, technique, dependencies, accessibility and licence.",
+      "Real components from twenty design platforms — shadcn/ui, Motion, Figma, Framer, Penpot, Blender, Spline, Rive, GSAP, Three.js, Babylon.js, Uiverse, 21st.dev, Codrops, Tailwind Plus, HyperUI, Magic UI, React Bits, Aceternity and Rare UI: live demo, technique, dependencies, accessibility and licence.",
     explorer: "Design Explorer · components",
     count: (count: number) => `${count} real components`,
     demos: "original demos",

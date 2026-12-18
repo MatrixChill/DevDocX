@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:50:19.508Z",
+  "generatedAt": "2026-12-17T20:33:48.444Z",
   "pages": [
     {
       "path": "/",
@@ -93,6 +93,34 @@
       "incomplete": 1
     },
     {
+      "path": "/design/platforms",
+      "name": "platform-galleries",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 1
+    },
+    {
+      "path": "/design/platforms/shadcn-ui",
+      "name": "platform-gallery",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
+      "path": "/design/reference",
+      "name": "reference-image",
+      "violations": [],
+      "passes": 27,
+      "incomplete": 1
+    },
+    {
+      "path": "/security/ai",
+      "name": "ai-security-lab",
+      "violations": [],
+      "passes": 29,
+      "incomplete": 1
+    },
+    {
       "path": "/prompts",
       "name": "prompts",
       "violations": [],
@@ -131,7 +159,7 @@
       "path": "/start",
       "name": "start",
       "violations": [],
-      "passes": 25,
+      "passes": 26,
       "incomplete": 1
     },
     {
@@ -159,35 +187,35 @@
       "path": "/effects/liquid-glass",
       "name": "effect",
       "violations": [],
-      "passes": 26,
+      "passes": 28,
       "incomplete": 1
     },
     {
       "path": "/effects/fluid-ink",
       "name": "fluid-ink",
       "violations": [],
-      "passes": 26,
+      "passes": 28,
       "incomplete": 1
     },
     {
       "path": "/effects/dispersion",
       "name": "dispersion",
       "violations": [],
-      "passes": 24,
+      "passes": 26,
       "incomplete": 1
     },
     {
       "path": "/effects/magnetic-field",
       "name": "magnetic-field",
       "violations": [],
-      "passes": 26,
+      "passes": 28,
       "incomplete": 1
     },
     {
       "path": "/effects/type-particles",
       "name": "type-particles",
       "violations": [],
-      "passes": 26,
+      "passes": 28,
       "incomplete": 1
     },
     {

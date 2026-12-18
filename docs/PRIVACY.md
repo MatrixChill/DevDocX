@@ -1,6 +1,6 @@
 # Privacy policy — DevDocX
 
-Last updated: 2026-12-16. This describes the software in this repository, not a hosted service
+Last updated: 2026-12-18. This describes the software in this repository, not a hosted service
 operated by someone else. A hosting operator must publish their own contact and retention terms.
 In the public beta, the generative AI assistant is active with Groq and layered limits, so a
 question you submit is sent to that provider. Rate-limit counters (with the client IP) are stored
@@ -13,6 +13,8 @@ in the shared Upstash Redis database active in Production. The network playgroun
 - Settings, favourites, progress, notes and drafts stay in your browser's `localStorage`.
 - The only data sent to a server are the questions and profile fields you submit to the assistant,
   and only when an AI provider is configured (active in the public beta with Groq).
+- Reference images loaded at `/design/reference` are decoded and measured in the browser. The file
+  and its pixels are never uploaded or sent to any service; there is no upload endpoint.
 - One cookie stores your language choice.
 - The service worker caches pages and static assets in your browser so the catalogue can load
   offline.
@@ -23,12 +25,13 @@ in the shared Upstash Redis database active in Production. The network playgroun
 | --- | --- | --- |
 | Theme, text size, transparency, motion, density | `localStorage` (`ddx-theme`, `ddx-preferences`, render-quality keys) | apply your interface choices |
 | Onboarding answers and experience level | `localStorage` (`ddx-profile`) | choose the explanation level |
-| Favourites and saved library items | `localStorage` (`ddx-favorites`, `ddx-saved-v1`) | keep a local collection |
+| Favourites, saved library items and gallery configurations | `localStorage` (`ddx-favorites`, `ddx-saved-v1`) | keep a local collection; `ddx-favorites` is migrated into `ddx-saved-v1` and kept |
 | Trail and lab progress | `localStorage` (`ddx-trail-progress`) | resume a trail |
 | Workspace projects and tasks | `localStorage` (`ddx-workspace-v1`) | local project notes |
 | Assistant history | `localStorage` (`ddx-assistant-history`), only after you enable it | continue a conversation |
 | Prompt drafts, signature presets, design workspace | `localStorage` | keep work in progress |
 | Recent searches | `localStorage` (`ddx-recent-searches`) | command-palette suggestions |
+| Reference image analysis | never stored or sent | decoded and measured in memory for the current page only |
 
 There is no server-side profile and no synchronisation between devices. "Erase everything" in
 Settings removes the known DevDocX keys; clearing site data in the browser removes all of them.

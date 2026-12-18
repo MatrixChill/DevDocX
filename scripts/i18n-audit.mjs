@@ -65,7 +65,7 @@ const dataCoverage = {
     total: countOccurrences("lib/effect-atlas.ts", /^    id: "/gm),
     translated: countKeys("lib/effect-atlas-en.ts", "EFFECT_COPY"),
   },
-  components: { total: 68, translated: countKeys("lib/library-copy-en.ts", "COMPONENT_COPY_EN") },
+  components: { total: countOccurrences("lib/components.ts", /^  c\("/gm), translated: countKeys("lib/library-copy-en.ts", "COMPONENT_COPY_EN") },
   prompts: { total: countOccurrences("lib/prompts.ts", /    slug: "/g), translated: countKeys("lib/prompts-en.ts", "PROMPT_EN") },
   styles: { total: countOccurrences("lib/styles.ts", /^  \{/gm), translated: countKeys("lib/style-copy-en.ts", "STYLE_COPY_EN") },
   tutorials: { total: countOccurrences("lib/trails.ts", /    slug: "/g), translated: countKeys("lib/trails-en.ts", "TRAIL_EN") },

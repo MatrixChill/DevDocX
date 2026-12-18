@@ -6,6 +6,7 @@ import { getServerLocale } from "@/lib/locale-server";
 import { Badge } from "@/components/ui";
 import { Icon } from "@/components/icon";
 import { ResourceMark } from "@/components/resource-mark";
+import { IntentPhrases } from "@/components/intent-phrases";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale();
@@ -44,6 +45,9 @@ export default async function GoalsPage() {
       </section>
 
       <section className="mx-auto max-w-[1120px] px-5 py-8">
+        <div className="mb-8">
+          <IntentPhrases locale={locale} />
+        </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {GOALS.map((goal) => {
             const picks = goalResources(goal, 24);

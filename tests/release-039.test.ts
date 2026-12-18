@@ -22,7 +22,7 @@ describe("DevDocX 0.39 engineering and creative release", () => {
       expect(EFFECT_COPY[id]?.technique.trim().length, id).toBeGreaterThan(40);
     }
     expect(EFFECT_ENTRIES.length).toBeGreaterThanOrEqual(45);
-    expect(LIBRARY_STATS.total).toBe(736);
+    expect(LIBRARY_STATS.total).toBe(770);
     expect(new Set(LIBRARY_ITEMS.map((item) => item.id)).size).toBe(LIBRARY_ITEMS.length);
   });
 

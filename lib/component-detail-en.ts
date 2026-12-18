@@ -394,4 +394,174 @@ export const COMPONENT_DETAIL_EN: Record<string, ComponentDetailEn> = {
       "History is a list; sending has a name and a documented shortcut, and the false reply identifies itself as a demo.",
     usage: "Input for an assistant or an AI product demo.",
   },
+  "motion-spring": {
+    technique: "CSS transition with a spring cubic-bezier; click toggles the state and the label shows the scale.",
+    a11y: "The button keeps a visible focus ring and the state is announced with aria-pressed.",
+    usage: "Tactile feedback on buttons and selectable cards.",
+  },
+  "motion-gesture": {
+    technique: "Pointer events with capture, a travel limit and a spring snap back; works with mouse and touch.",
+    a11y: "Dragging is optional; the same content stays readable without interaction.",
+    usage: "Draggable cards, reorderable lists and sliding sheets.",
+  },
+  "figma-frame": {
+    technique: "A box with pseudo corner handles and a size label; clicking toggles selection.",
+    a11y: "Handles are decorative; real selection uses a button with aria-pressed.",
+    usage: "Documenting visual editors and layout systems.",
+  },
+  "figma-variables": {
+    technique: "Token list in local state; each swatch is a button with a name and hex value.",
+    a11y: "Each swatch has an accessible name with the token and value; text contrast does not depend on colour.",
+    usage: "Documenting design tokens and themes.",
+  },
+  "framer-scroll": {
+    technique: "Progress 0–100 mapped to rotateX and translateY with a short transition.",
+    a11y: "The control is a named range input; the transform is decorative.",
+    usage: "Sections with light parallax and content entry.",
+  },
+  "framer-stack": {
+    technique: "Breakpoint buttons change grid-template-columns and width with a transition.",
+    a11y: "Buttons use aria-pressed and DOM order is preserved at every size.",
+    usage: "Responsive layout and stack demonstrations.",
+  },
+  "penpot-grid": {
+    technique: "A range from 2 to 12 columns changes grid-template-columns; columns are decorative.",
+    a11y: "The range has a name; the grid is not the only way to understand the structure.",
+    usage: "Explaining layout grids and vertical rhythm.",
+  },
+  "penpot-tokens": {
+    technique: "Three swatches and a mode button; values are fixed and visible.",
+    a11y: "The button states the current mode and swatches have borders so colour is not the only cue.",
+    usage: "Introducing themes and tokens to design teams.",
+  },
+  "blender-viewport": {
+    technique: "CSS 3D with six faces and pointer-event rotation; no WebGL.",
+    a11y: "Rotation is optional; the cube is decorative and carries no essential information.",
+    usage: "Explaining 3D navigation and cameras.",
+  },
+  "blender-modifier": {
+    technique: "A range from 1 to 8 changes the element count and height with a transition.",
+    a11y: "The range has a name and the element count is shown as text.",
+    usage: "Teaching modifiers and procedural repetition.",
+  },
+  "spline-scene": {
+    technique: "Coordinates relative to the container mapped to rotateX/rotateY with a short transition.",
+    a11y: "The effect is decorative and turns off under prefers-reduced-motion.",
+    usage: "Covers and cards with a light 3D scene.",
+  },
+  "spline-event": {
+    technique: "A button with aria-pressed toggles colour, rotation and scale with a spring.",
+    a11y: "The state is announced with aria-pressed and the text changes from ON to OFF.",
+    usage: "Simple interactions on 3D scenes and icons.",
+  },
+  "rive-state": {
+    technique: "A button with aria-pressed toggles scale and colour of an indicator with a spring.",
+    a11y: "The current state appears as text and in aria-pressed, not only by colour.",
+    usage: "Animated buttons and state indicators.",
+  },
+  "rive-timeline": {
+    technique: "A range from 0 to 100 controls the width of a fill with a linear transition.",
+    a11y: "The range has a name and the percentage value is shown as text.",
+    usage: "Explaining frame-by-frame animation and keyframes.",
+  },
+  "gsap-timeline": {
+    technique: "A range from 0 to 100 activates each step by threshold; short transitions per step.",
+    a11y: "Each step is readable text; colour is not the only progress cue.",
+    usage: "Entry sequences and chained animations.",
+  },
+  "gsap-scroll": {
+    technique: "A container with internal scroll; onScroll computes the percentage and updates the text.",
+    a11y: "Scrolling is native and progress is shown as text, not only through motion.",
+    usage: "Narratives with pinned sections and progress.",
+  },
+  "three-material": {
+    technique: "Radial gradient and saturation filter controlled by a roughness range.",
+    a11y: "The control has a name; the sphere is decorative and the value is shown as text.",
+    usage: "Introducing materials, roughness and gloss.",
+  },
+  "three-light": {
+    technique: "A range from 0 to 100 moves the centre of the radial gradient that simulates the light.",
+    a11y: "The range has a name and the angle is shown as text.",
+    usage: "Explaining lighting and shading.",
+  },
+  "babylon-scene": {
+    technique: "A CSS 3D rotation animation with a pause button; the state is visible in the text.",
+    a11y: "The button says pause or continue; the animation turns off under reduced motion.",
+    usage: "Introducing 3D engines and render loops.",
+  },
+  "babylon-physics": {
+    technique: "Local state adds spheres up to five; each enters with a drop animation.",
+    a11y: "The button has a name and the sphere counter is shown as text.",
+    usage: "Explaining gravity and collisions in 3D engines.",
+  },
+  "uiverse-switch": {
+    technique: "A visually hidden native input, a clickable label and an indicator transition.",
+    a11y: "Uses a real checkbox, so it works with keyboard and screen readers.",
+    usage: "Preferences and binary options.",
+  },
+  "uiverse-loader": {
+    technique: "A partially coloured border in rotation; a range changes the animation duration.",
+    a11y: "The loader is decorative; the loading state must be announced as text.",
+    usage: "Short loading states.",
+  },
+  "21st-pricing": {
+    technique: "Local state toggles the value and caption; the button states the current period.",
+    a11y: "The button has a name and the current period appears as text.",
+    usage: "Pricing pages and plan comparison.",
+  },
+  "21st-testimonial": {
+    technique: "Local index state and a next button; the quote and name change together.",
+    a11y: "The button has a name; the quote is plain text and does not auto-advance.",
+    usage: "Social proof on product pages.",
+  },
+  "codrops-reveal": {
+    technique: "A range from 0 to 100 changes the clip-path inset; the background stays visible.",
+    a11y: "The range has a name and the percentage is shown as text.",
+    usage: "Image reveals and before/after comparisons.",
+  },
+  "codrops-scramble": {
+    technique: "A short interval swaps characters for glyphs and resolves them one by one; cleared at the end.",
+    a11y: "The final text is readable and the button allows a replay without automatic motion.",
+    usage: "Short titles and text transitions.",
+  },
+  "tw-hero": {
+    technique: "A column container with typographic hierarchy and an action button; no external images.",
+    a11y: "Hierarchy uses a single h1 on the page and the button is a real interactive element.",
+    usage: "Product pages and landing pages.",
+  },
+  "tw-shell": {
+    technique: "A button toggles the sidebar column with a grid transition.",
+    a11y: "The button states open or close and focus stays visible.",
+    usage: "Dashboard and internal application layouts.",
+  },
+  "hyperui-cta": {
+    technique: "Local state changes the button label; no request is sent.",
+    a11y: "The button has a name and the confirmation is announced as text.",
+    usage: "Page endings and calls to action.",
+  },
+  "hyperui-newsletter": {
+    technique: "Required email input, submit with preventDefault and a message stating that nothing was sent.",
+    a11y: "The field has an accessible label and the native browser error is kept.",
+    usage: "Email capture with browser validation.",
+  },
+  "shadcn-dialog-pattern": {
+    technique: "Local state opens an overlay panel with role=dialog and a close button.",
+    a11y: "The dialog has an accessible name and closes by button; focus must be managed in the real component.",
+    usage: "Confirmations and forms in an overlay.",
+  },
+  "shadcn-select-field": {
+    technique: "A styled select element with controlled state; the value appears in the caption.",
+    a11y: "Uses a native select, so it works with keyboard and screen readers.",
+    usage: "Choosing one option from a few.",
+  },
+  "shadcn-progress-bar": {
+    technique: "A range controls the fill width; aria-valuenow reflects the value.",
+    a11y: "Progress has role=progressbar and an updated accessible value.",
+    usage: "Task progress and loading states.",
+  },
+  "shadcn-alert-box": {
+    technique: "Local state shows or hides the alert with role=status; the button restores it.",
+    a11y: "The alert uses role=status and the close button has an accessible name.",
+    usage: "Status messages and confirmations.",
+  },
 };

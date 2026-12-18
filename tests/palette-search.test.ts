@@ -31,6 +31,20 @@ describe("shared palette search", () => {
     expect(merged[1]!.rows.map((row) => row.href)).toEqual(["/resources/foo"]);
   });
 
+  it("surfaces real platform gallery demonstrations with direct deep links", () => {
+    const pt = buildPalette("diálogo com foco preso", "pt");
+    const group = pt.groups.find((entry) => entry.label === "Galerias por plataforma");
+    expect(group, "gallery group").toBeDefined();
+    expect(group!.rows[0]?.href).toBe("/design/platforms/shadcn-ui?item=shadcn-ui-x-dialog-focus");
+    expect(group!.rows[0]?.label).toBe("Diálogo com foco preso");
+    expect(group!.rows[0]?.hint).toContain("shadcn/ui");
+
+    const en = buildPalette("spring layout", "en");
+    const enGroup = en.groups.find((entry) => entry.label === "Platform galleries");
+    expect(enGroup, "English gallery group").toBeDefined();
+    expect(enGroup!.rows.some((row) => row.href === "/design/platforms/motion?item=motion-x-spring-layout")).toBe(true);
+  });
+
   it("keeps an invented word empty", () => {
     const result = buildPalette("zorblaxtron", "pt");
     expect(result.empty).toBe(true);

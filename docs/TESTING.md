@@ -1,6 +1,54 @@
-# Testing and evidence — 0.69.0 public edition
+# Testing and evidence — DevDocX public edition
 
-Updated: 2026-12-15. Results below were measured on this machine (Windows, Node 24.13.0,
+## 0.70.0 release preparation (2026-12-18)
+
+Measured on this machine against the local 0.70.0 production build on `127.0.0.1:3115` with
+`AI_DISABLED=1` and `PLAYGROUND_NETWORK=off`; no push, deployment or domain change was done.
+
+| Gate | Result |
+| --- | --- |
+| `tsc --noEmit` / `eslint .` | 0 errors, 0 warnings |
+| `vitest run` | **772/772** (103 files), 0 failures |
+| `npm run build` | exit 0 |
+| `npm audit --audit-level=high` (and `--omit=dev`) | 0 vulnerabilities |
+| Playwright Chromium | **220 passed** (3.9 min), 0 failed |
+| Playwright Firefox | **207 passed + 13 skipped** (4.6 min), 0 failed |
+| Playwright WebKit | **207 passed + 13 skipped** (7.4 min), 0 failed |
+
+The 13 skips are declared browser capabilities (View Transitions, WebM recording, WebGL
+context-loss extension), not hidden failures. WebKit is Playwright's build, not real Safari.
+
+- **Hydration (favourites):** the WebKit failure came from clicking before React attached its
+  handlers; `waitForLoadState("networkidle")` returned too early under load. The test now waits
+  for `html[data-hydrated="true"]`, the application's own signal set in `components/shell.tsx`.
+  A WebKit repro confirmed the page hydrates and works, and the test passes on all three engines;
+  no application hydration defect was found.
+- **Saved data compatibility:** Vitest adds a 0.69.0 import without `gallery`/`mixers` and a
+  0.69.0 `localStorage` state without a `gallery` field. Playwright seeds a real 0.69.0
+  `ddx-saved-v1` (item, collection, note, tags) and a legacy `ddx-favorites` list before loading
+  `/favorites`: both load with no page errors, the collection stays intact and the old key is
+  kept while items migrate into `ddx-saved-v1`.
+- **Reference image privacy:** code uses only `createObjectURL`, `Image`, canvas and
+  `getImageData`. An E2E test uploads a real PNG and fails on any non-GET request or any request
+  body containing the image bytes; result: no request sent.
+- **Standalone export:** an E2E test composes a gallery item in the Mixer, downloads the HTML,
+  checks it has no `<script>`, external `src`/`href`/`url()` or `@import`, then opens the file from
+  disk with the browser context **offline** and verifies the stage and headline render.
+- **Visual review:** 60 captures (4 pages × 3 themes × 5 widths 320–1920), 0 overflow, 0 theme
+  mismatches, 0 empty demos; the 8 contact sheets in `docs/screenshots/release-049-themes/sheets/`
+  and key UX captures were inspected. Raw per-theme PNGs, raw UX PNGs and Lighthouse HTML reports
+  stay local (ignored); summaries and contact sheets are committed.
+- **Axe and Lighthouse (same release cycle, local production build):** Axe 64 pages 0 violations,
+  30 theme states 0 violations, 60 gallery experiences 0 violations; Lighthouse mobile 100 across
+  5 pages, desktop 100 except home performance 94 (LCP 364 ms, TBT 187 ms).
+- **i18n and links (same release cycle):** PT/EN coverage 100%; 2,356 sitemap URLs, 483 internal
+  links and 168 deep links with 0 failures; 20 official sources: 17 reachable, 3 restricted.
+- **Deployment preparation:** Vercel Production env names confirmed through the CLI without
+  reading values; Preview has no environment variables. Current production deployment
+  `dpl_8ZFGuZQMjRpKxtDDRBHpHhFqgQP5` (commit `33185f2`, 0.69.0) is the rollback target. Staged
+  rollout and rollback: `docs/RELEASE-0.70.md` and `docs/HOSTING.md`.
+
+Updated: 2026-12-15 (historical 0.69.0 evidence below). Results below were measured on this machine (Windows, Node 24.13.0,
 npm 11.6.2) and on the protected Vercel preview. Nothing in this file is inferred from an
 earlier release.
 

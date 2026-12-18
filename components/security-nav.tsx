@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 const ITEMS = [
   { href: "/security", pt: "Hub", en: "Hub" },
   { href: "/security/lab", pt: "Security Lab", en: "Security Lab" },
+  { href: "/security/ai", pt: "IA e segurança", en: "AI security" },
   { href: "/security/research", pt: "Investigação", en: "Research" },
   { href: "/security/knowledge", pt: "Conhecimento", en: "Knowledge" },
 ];

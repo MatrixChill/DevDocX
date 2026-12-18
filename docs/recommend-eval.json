@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:37:42.210Z",
+  "generatedAt": "2026-12-18T09:55:53.284Z",
   "cases": 13,
   "hitAt5": {
     "engine": 1,
@@ -10,7 +10,7 @@
     "correct": 2
   },
   "nonsenseResults": 0,
-  "ambiguousTopScore": 6.241845236775315,
+  "ambiguousTopScore": 6.155066112625151,
   "strongTopScore": 90,
   "maxSameFamily": 2,
   "reasonsCoverage": true,

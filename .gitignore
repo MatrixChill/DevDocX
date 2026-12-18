@@ -28,6 +28,11 @@ data/candidates*.json
 # Playwright output
 test-results/
 
+# Raw per-run captures and Lighthouse HTML reports stay local; summaries and contact sheets are committed
+docs/screenshots/release-049-themes/*.png
+docs/screenshots/ux-review/*.png
+docs/visual-audit/lighthouse-049/
+
 # Local verification output (screenshots, recordings, logs, Lighthouse JSON)
 artifacts/
 test-results-*/

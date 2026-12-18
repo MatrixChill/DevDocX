@@ -89,6 +89,8 @@ export const CATEGORIES: Category[] = [
   { slug: "ai/prompts", group: "ai", name: "Prompts e regras", nameEn: "Prompts & rules", blurb: "Bibliotecas de prompts, AGENTS.md e regras de projeto.", icon: "file-text" },
   { slug: "ai/generation", group: "ai", name: "Geração de media", nameEn: "Media generation", blurb: "Geração e edição de imagem, vídeo e áudio.", icon: "sparkles" },
   { slug: "ai/research", group: "ai", name: "Investigação e avaliação", nameEn: "Research & evaluation", blurb: "Benchmarks verificáveis, avaliação de modelos e pesquisa aplicada.", icon: "microscope" },
+  { slug: "ai/evaluation", group: "ai", name: "Avaliação e red teaming", nameEn: "Evaluation & red teaming", blurb: "Testes, métricas, red teaming e comparação de prompts, modelos, RAG e agentes.", blurbEn: "Tests, metrics, red teaming and comparison of prompts, models, RAG and agents.", icon: "target" },
+  { slug: "ai/security", group: "ai", name: "Segurança de IA", nameEn: "AI security", blurb: "Prompt injection, jailbreaks, riscos de agentes, privacidade e controlos defensivos.", blurbEn: "Prompt injection, jailbreaks, agent risks, privacy and defensive controls.", icon: "shield" },
 
   // -------------------------------------------------------------------- design
   { slug: "design/components", group: "design", name: "Componentes e UI", nameEn: "Components & UI", blurb: "Bibliotecas de componentes, primitivas acessíveis e blocks.", icon: "layout" },

@@ -29,7 +29,8 @@ export type SavedRef =
   | `challenge:${string}`
   | `career:${string}`
   | `doc:${string}`
-  | `mixer:${string}`;
+  | `mixer:${string}`
+  | `gallery:${string}`;
 
 export type SavedEntry = {
   ref: SavedRef;
@@ -46,17 +47,27 @@ export type SavedCollection = {
   updatedAt: string;
 };
 
+export type SavedGalleryConfig = {
+  accent: string;
+  speed: number;
+  density: number;
+  label: string;
+};
+
 export type SavedState = {
   version: 1;
   items: SavedEntry[];
   collections: SavedCollection[];
+  /** Gallery experience settings saved with their `gallery:<id>` ref. */
+  gallery: Record<string, SavedGalleryConfig>;
 };
 
 export const SAVED_KEY = "ddx-saved-v1";
 export const LEGACY_FAVORITES_KEY = "ddx-favorites";
+const LEGACY_GALLERY_KEY = "ddx-gallery-saved-v1";
 const EVENT = "ddx-saved-change";
 
-export const EMPTY_SAVED: SavedState = { version: 1, items: [], collections: [] };
+export const EMPTY_SAVED: SavedState = { version: 1, items: [], collections: [], gallery: {} };
 
 let cache: SavedState | null = null;
 const listeners = new Set<() => void>();
@@ -68,7 +79,7 @@ function now() {
 function isRef(value: unknown): value is SavedRef {
   return (
     typeof value === "string" &&
-    /^(resource|library|api|sdk|service|community|idea|font|palette|icon|material|texture|video|feed|package|repo|challenge|career|doc|mixer):[a-z0-9][a-z0-9-]{0,119}$/.test(value)
+    /^(resource|library|api|sdk|service|community|idea|font|palette|icon|material|texture|video|feed|package|repo|challenge|career|doc|mixer|gallery):[a-z0-9][a-z0-9-]{0,119}$/.test(value)
   );
 }
 
@@ -85,6 +96,37 @@ export function universalSavedRef(
   id: string,
 ): SavedRef {
   return `${kind}:${id}` as SavedRef;
+}
+
+export function galleryRef(id: string): SavedRef {
+  return `gallery:${id}`;
+}
+
+function normaliseGalleryConfig(value: unknown): SavedGalleryConfig | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Partial<SavedGalleryConfig>;
+  if (typeof raw.accent !== "string" || !/^#[0-9a-f]{6}$/i.test(raw.accent)) return null;
+  const speed = Number(raw.speed);
+  const density = Number(raw.density);
+  if (!Number.isFinite(speed) || speed < 0.5 || speed > 2) return null;
+  if (!Number.isFinite(density) || density < 1 || density > 3) return null;
+  return {
+    accent: raw.accent.toLowerCase(),
+    speed: Math.round(speed * 10) / 10,
+    density: Math.round(density),
+    label: typeof raw.label === "string" ? raw.label.slice(0, 120) : "",
+  };
+}
+
+function parseGallery(value: unknown): Record<string, SavedGalleryConfig> {
+  if (!value || typeof value !== "object") return {};
+  const out: Record<string, SavedGalleryConfig> = {};
+  for (const [id, config] of Object.entries(value as Record<string, unknown>).slice(0, 500)) {
+    if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(id)) continue;
+    const clean = normaliseGalleryConfig(config);
+    if (clean) out[id] = clean;
+  }
+  return out;
 }
 
 function parse(raw: string | null): SavedState {
@@ -117,7 +159,7 @@ function parse(raw: string | null): SavedState {
             updatedAt: typeof collection.updatedAt === "string" ? collection.updatedAt : now(),
           }))
       : [];
-    return { version: 1, items, collections };
+    return { version: 1, items, collections, gallery: parseGallery(value.gallery) };
   } catch {
     return EMPTY_SAVED;
   }
@@ -136,9 +178,35 @@ function migrateLegacy(): SavedState {
         .filter((slug): slug is string => typeof slug === "string" && /^[a-z0-9][a-z0-9-]{0,80}$/.test(slug))
         .map((slug) => ({ ref: resourceRef(slug), addedAt: at })),
       collections: [],
+      gallery: {},
     };
   } catch {
     return EMPTY_SAVED;
+  }
+}
+
+/** Moves the old gallery-only map into the single saved store, then drops it. */
+function migrateLegacyGallery(state: SavedState): SavedState {
+  try {
+    const raw = localStorage.getItem(LEGACY_GALLERY_KEY);
+    if (!raw) return state;
+    const legacy = parseGallery(JSON.parse(raw) as unknown);
+    const at = now();
+    const next: SavedState = {
+      ...state,
+      items: [...state.items],
+      gallery: { ...state.gallery },
+    };
+    for (const [id, config] of Object.entries(legacy)) {
+      next.gallery[id] = config;
+      const ref = galleryRef(id);
+      if (!next.items.some((entry) => entry.ref === ref)) next.items.push({ ref, addedAt: at });
+    }
+    localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+    localStorage.removeItem(LEGACY_GALLERY_KEY);
+    return next;
+  } catch {
+    return state;
   }
 }
 
@@ -148,11 +216,12 @@ export function readSaved(): SavedState {
   try {
     const raw = localStorage.getItem(SAVED_KEY);
     if (raw) {
-      cache = parse(raw);
+      cache = migrateLegacyGallery(parse(raw));
       return cache;
     }
     cache = migrateLegacy();
     if (cache.items.length > 0) localStorage.setItem(SAVED_KEY, JSON.stringify(cache));
+    cache = migrateLegacyGallery(cache);
     return cache;
   } catch {
     cache = EMPTY_SAVED;
@@ -203,8 +272,11 @@ export function isSaved(ref: SavedRef): boolean {
 export function toggleSaved(ref: SavedRef): SavedState {
   const current = readSaved();
   const exists = current.items.some((entry) => entry.ref === ref);
+  const gallery = { ...current.gallery };
+  if (exists && ref.startsWith("gallery:")) delete gallery[ref.slice("gallery:".length)];
   const next: SavedState = {
     ...current,
+    gallery,
     items: exists
       ? current.items.filter((entry) => entry.ref !== ref)
       : [...current.items, { ref, addedAt: now() }],
@@ -217,6 +289,36 @@ export function toggleSaved(ref: SavedRef): SavedState {
   };
   persist(next);
   return next;
+}
+
+/** Saves or removes a gallery item together with its configuration. */
+export function toggleGallerySaved(id: string, config: SavedGalleryConfig): SavedState {
+  const clean = normaliseGalleryConfig(config);
+  if (!clean) return readSaved();
+  const ref = galleryRef(id);
+  const current = readSaved();
+  if (current.items.some((entry) => entry.ref === ref)) return toggleSaved(ref);
+  const next: SavedState = {
+    ...current,
+    items: [...current.items, { ref, addedAt: now() }],
+    gallery: { ...current.gallery, [id]: clean },
+  };
+  persist(next);
+  return next;
+}
+
+/** Updates the live preview saved in the single store; nothing is stored twice. */
+export function updateGalleryConfig(id: string, config: SavedGalleryConfig): SavedState {
+  const clean = normaliseGalleryConfig(config);
+  const current = readSaved();
+  if (!clean || !current.items.some((entry) => entry.ref === galleryRef(id))) return current;
+  const next: SavedState = { ...current, gallery: { ...current.gallery, [id]: clean } };
+  persist(next);
+  return next;
+}
+
+export function readGalleryConfig(id: string): SavedGalleryConfig | undefined {
+  return readSaved().gallery[id];
 }
 
 function id(prefix: string) {
@@ -356,6 +458,7 @@ export function exportSaved(state: SavedState = readSaved(), extra: { mixers?: u
       exportedAt: now(),
       items: state.items,
       collections: state.collections,
+      gallery: state.gallery,
       mixers: extra.mixers ?? [],
     },
     null,
@@ -388,11 +491,15 @@ export function pruneRefs(keep: (ref: SavedRef) => boolean): SavedState {
     ...collection,
     items: collection.items.filter(keep),
   }));
+  const gallery = Object.fromEntries(
+    Object.entries(current.gallery).filter(([id]) => items.some((entry) => entry.ref === galleryRef(id))),
+  );
   const unchanged =
     items.length === current.items.length &&
-    collections.every((collection, index) => collection.items.length === current.collections[index]?.items.length);
+    collections.every((collection, index) => collection.items.length === current.collections[index]?.items.length) &&
+    Object.keys(gallery).length === Object.keys(current.gallery).length;
   if (unchanged) return current;
-  const next: SavedState = { ...current, items, collections };
+  const next: SavedState = { ...current, items, collections, gallery };
   persist(next);
   return next;
 }

@@ -31,6 +31,11 @@ const SOURCE_ALIASES: Record<string, string> = {
   // Three.js and three.js were imported with two spellings; one source page now
   // owns both sets while the old /library/source/threejs link keeps working.
   threejs: "three-js",
+  three: "three-js",
+  babylon: "babylonjs",
+  "tailwindplus": "tailwind-plus",
+  twentyfirst: "21st",
+  "motion-dev": "motion",
 };
 
 /** Aliases kept as valid routes after sources are consolidated. */

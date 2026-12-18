@@ -28,6 +28,7 @@ import {
   TooltipDemo,
 } from "@/components/design/demos-functional";
 import { SpatialDemo } from "@/components/design/spatial-demos";
+import { ExpansionDemo } from "@/components/design/expansion-demos";
 import { useI18n } from "@/lib/i18n";
 
 /**
@@ -437,7 +438,7 @@ export function Demo({ kind }: { kind: ComponentDemo }) {
     case "volumetric-light":
       return <VolumetricLightDemo />;
     default:
-      return <div className="ddx-demo" />;
+      return <ExpansionDemo kind={kind} />;
   }
 }
 

@@ -319,6 +319,142 @@ export const COMPONENT_COPY_EN: Record<string, EnglishCopy> = {
     description: "A compact chat interface with local history, Enter to send and a reply indicator.",
     usage: "an assistant entry point or an AI product demo",
   },
+  "motion-spring": {
+    description: "A button with a spring transition on press, with controlled overshoot.",
+    usage: "tactile feedback on buttons and selectable cards",
+  },
+  "motion-gesture": {
+    description: "A draggable element that springs back to its origin when released.",
+    usage: "draggable cards, reorderable lists and sliding sheets",
+  },
+  "figma-frame": {
+    description: "A frame with selection handles and a size label, as in a design editor.",
+    usage: "documenting visual editors and layout systems",
+  },
+  "figma-variables": {
+    description: "Token swatches with visible values and a colour mode selector.",
+    usage: "documenting design tokens and themes",
+  },
+  "framer-scroll": {
+    description: "A card that tilts and shifts with scroll progress.",
+    usage: "sections with light parallax and content entry",
+  },
+  "framer-stack": {
+    description: "A grid that switches from two columns to one at the chosen breakpoint.",
+    usage: "responsive layout and stack demonstrations",
+  },
+  "penpot-grid": {
+    description: "An adjustable column grid with visible guides, as in Penpot.",
+    usage: "explaining layout grids and vertical rhythm",
+  },
+  "penpot-tokens": {
+    description: "A token set with a light and dark mode switch.",
+    usage: "introducing themes and tokens to design teams",
+  },
+  "blender-viewport": {
+    description: "A 3D cube that rotates by dragging the pointer, like a 3D viewport.",
+    usage: "explaining 3D navigation and cameras",
+  },
+  "blender-modifier": {
+    description: "A stack of blocks that grows with an array modifier.",
+    usage: "teaching modifiers and procedural repetition",
+  },
+  "spline-scene": {
+    description: "A glowing object that tilts with the pointer position.",
+    usage: "covers and cards with a light 3D scene",
+  },
+  "spline-event": {
+    description: "An object that changes state and rotates when it receives a click event.",
+    usage: "simple interactions on 3D scenes and icons",
+  },
+  "rive-state": {
+    description: "A state machine that transitions between idle and active.",
+    usage: "animated buttons and state indicators",
+  },
+  "rive-timeline": {
+    description: "A progress bar that scrubs a timeline frame by frame.",
+    usage: "explaining frame-by-frame animation and keyframes",
+  },
+  "gsap-timeline": {
+    description: "Three steps that light up in sequence as the timeline progresses.",
+    usage: "entry sequences and chained animations",
+  },
+  "gsap-scroll": {
+    description: "A pinned area that shows scroll progress in real time.",
+    usage: "narratives with pinned sections and progress",
+  },
+  "three-material": {
+    description: "A sphere with adjustable gloss and roughness, like a PBR material.",
+    usage: "introducing materials, roughness and gloss",
+  },
+  "three-light": {
+    description: "A sphere lit by a directional light whose angle can be changed.",
+    usage: "explaining lighting and shading",
+  },
+  "babylon-scene": {
+    description: "A scene with a continuously rotating cube and a pause control.",
+    usage: "introducing 3D engines and render loops",
+  },
+  "babylon-physics": {
+    description: "Spheres that drop and settle with a spring when a button is pressed.",
+    usage: "explaining gravity and collisions in 3D engines",
+  },
+  "uiverse-switch": {
+    description: "A toggle switch with a real checkbox and a sliding indicator.",
+    usage: "preferences and binary options",
+  },
+  "uiverse-loader": {
+    description: "A circular loading indicator with adjustable speed.",
+    usage: "short loading states",
+  },
+  "21st-pricing": {
+    description: "A pricing card with a monthly and yearly billing toggle.",
+    usage: "pricing pages and plan comparison",
+  },
+  "21st-testimonial": {
+    description: "A testimonial card with manual advance between quotes.",
+    usage: "social proof on product pages",
+  },
+  "codrops-reveal": {
+    description: "An image revealed by clip-path as a progress control moves.",
+    usage: "image reveals and before/after comparisons",
+  },
+  "codrops-scramble": {
+    description: "Text that swaps glyphs until it reveals the final phrase on click.",
+    usage: "short titles and text transitions",
+  },
+  "tw-hero": {
+    description: "A marketing hero block with an eyebrow, title, copy and button.",
+    usage: "product pages and landing pages",
+  },
+  "tw-shell": {
+    description: "An application shell with a collapsible sidebar and content area.",
+    usage: "dashboard and internal application layouts",
+  },
+  "hyperui-cta": {
+    description: "A call-to-action banner with local confirmation on click.",
+    usage: "page endings and calls to action",
+  },
+  "hyperui-newsletter": {
+    description: "A newsletter form with local validation and an honest confirmation.",
+    usage: "email capture with browser validation",
+  },
+  "shadcn-dialog-pattern": {
+    description: "A modal dialog with a title, description and close action.",
+    usage: "confirmations and forms in an overlay",
+  },
+  "shadcn-select-field": {
+    description: "A native select with options and the current value visible.",
+    usage: "choosing one option from a few",
+  },
+  "shadcn-progress-bar": {
+    description: "A progress bar with an adjustable value and role=progressbar.",
+    usage: "task progress and loading states",
+  },
+  "shadcn-alert-box": {
+    description: "A dismissible alert with a title, description and close button.",
+    usage: "status messages and confirmations",
+  },
 };
 
 export const EFFECT_COPY_EN: Record<string, EnglishCopy> = {

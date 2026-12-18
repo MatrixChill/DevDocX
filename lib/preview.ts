@@ -119,6 +119,8 @@ const CATEGORY_KIND: Record<string, PreviewKind> = {
   "ai/prompts": "prompt",
   "ai/generation": "video",
   "ai/research": "book",
+  "ai/evaluation": "framework",
+  "ai/security": "security",
   "design/components": "component",
   "design/inspiration": "website",
   "design/prototyping": "app",

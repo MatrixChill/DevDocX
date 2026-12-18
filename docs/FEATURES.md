@@ -1,7 +1,7 @@
-# Features and honest state — 0.69.0 public edition
+# Features and honest state — 0.70.0 public edition
 
 Counts below are derived from the catalogue modules (`lib/stats.ts` / `scripts/catalog-stats.mjs`)
-on 2026-12-15. They come from the data in this tree, not from older notes.
+on 2026-12-15; the 0.70.0 rows were checked against the modules and tests on 2026-12-18. They come from the data in this tree, not from older notes.
 
 ## Catalogue and discovery
 
@@ -61,6 +61,10 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
 | Creative Mixer | implemented | scene, palette, material, typography and motion; deterministic CSS/HTML export with `--mx-*` tokens |
 | Creative Boards | implemented | saved collections with note, tags, full prompt, spec and JSON/CSS/tokens/Markdown export; hand-off to Build My Vision / Workspace |
 | Prompt Studio and glossary | implemented | 103 original prompts with variables, copy, export and local studio |
+| Platform galleries | implemented, typed, unit-tested and E2E-tested | **20 platforms**, **168 items** (108 components + 60 original experiences, 3 per platform), **60 unique engines**, categories, search, accent/speed/density controls, deep links `?item=<id>`, save in `ddx-saved-v1`, Creative Boards, Mixer, Workspace, prompt/tokens export |
+| Platform and style dossiers | implemented, audited | **40 individual dossiers** (advantages, limitations, use cases, alternatives, examples); audit script `scripts/audit-dossiers.ts` with 0 problems |
+| Reference image analysis | implemented, local-only, E2E-tested | `/design/reference`: measured palette and metrics from pixels, 8 reference fixtures classified correctly, estimates for style/fonts/materials/effects/components, CSS/prompt copy, live demo links, editable Mixer recipe; no upload and no network request with image bytes |
+| AI Hub and AI Security Lab | implemented, local-only demos | `/ia`: AI platform profiles, demos that call no model, resource radar; `/security/ai`: OWASP Top 10 2026, 3 scenarios and 9 progressive defensive challenges with `.invalid` data |
 
 ## Security hub
 
@@ -81,7 +85,7 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
 | Structured answers | recommendation, why, steps, parameters, verification, limits |
 | No provider / `AI_DISABLED=1` | deterministic catalogue-search fallback; no invented answer; `AI_DISABLED=1` returns 503 without calling the provider |
 | History | opt-in, local only; trimmed to 3000 characters in chat requests |
-| Public beta (active) | Groq `openai/gpt-oss-120b` + fallback `openai/gpt-oss-20b`; 7 PT/EN scenarios validated locally; clear 429/502 fallback messages |
+| Public beta (active) | Groq `openai/gpt-oss-120b` + fallback `openai/gpt-oss-20b`; 7 PT/EN scenarios validated locally; clear 429/502 fallback messages; gallery and experience items are part of the assistant context and deep links |
 | Provider control | `AI_DISABLED` as emergency off switch; server-only keys; never in `NEXT_PUBLIC_*` |
 | Abuse limits | Vercel Bot Protection `Challenge`; Vercel WAF 8 requests/60 s per IP on `POST /api/chat`; atomic app limits 4/10 min and 12/day per IP, 2/min and 75/day global, 6,000 tokens/min and 160,000 tokens/day, 2 concurrent streams; 600 output tokens (128–1200); shared Upstash Redis REST counters active in Production; Groq free-tier caps 100 RPD / 8,000 TPM / 200,000 TPD with safety margin |
 
@@ -102,7 +106,8 @@ on 2026-12-15. They come from the data in this tree, not from older notes.
 | Internationalisation | PT-PT default, EN edition; rendered-route audit for key routes |
 | PWA | manifest, icons, production service worker; no offline write promises |
 | Accessibility | axe audit on public routes; WCAG A/AA targets; no screen-reader validation |
-| Data portability | local JSON export/import for settings, favourites, saved items and workspace |
+| Data portability | local JSON export/import for settings, favourites, saved items and workspace; 0.69.0 saved files and local state remain compatible; `ddx-favorites` migrates into `ddx-saved-v1` without deleting the old key |
+| Standalone exports | Creative Mixer HTML is a self-contained file (inline CSS, no script, no external request); gallery prompt/tokens export and reference-image prompt/CSS work outside DevDocX |
 | Privacy | no accounts, no analytics, no remote fonts; see `docs/PRIVACY.md` |
 | Systems and compatibility | `/systems` shows declared OS, browser-platform and runtime targets; declared is not tested |
 

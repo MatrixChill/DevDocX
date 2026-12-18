@@ -65,6 +65,12 @@ import { getServerLocale } from "@/lib/locale-server";
 import { summaryFor } from "@/lib/localized";
 import { passportFor } from "@/lib/passport";
 import { ResourcePassport } from "@/components/resource-passport";
+import { AiProfilePanel } from "@/components/ai/ai-profile-panel";
+import { PlatformDossier } from "@/components/platform-dossier";
+import { aiProfileFor } from "@/lib/ai-expansion";
+import { platformDossierFor } from "@/lib/platform-dossiers";
+import { AI_RADAR_ITEMS } from "@/lib/ai-radar";
+import type { WorkspaceItemKind } from "@/lib/workspace";
 
 export const dynamicParams = false;
 
@@ -113,6 +119,16 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   const brand = brandForResource(resource);
   const styleTags = resource.tags.filter((t) => STYLE_BY_ID.has(t));
   const passport = passportFor(resource.slug);
+  const aiProfile = aiProfileFor(resource.slug);
+  const platformDossier = platformDossierFor(resource.slug);
+  const aiProfileAlternatives = aiProfile
+    ? aiProfile.alternatives.flatMap((altSlug) => {
+        const target = RESOURCE_BY_SLUG.get(altSlug);
+        return target ? [{ slug: target.slug, name: target.name }] : [];
+      })
+    : [];
+  const aiWorkspaceKind: WorkspaceItemKind =
+    resource.category === "integrations/skills" ? "skill" : resource.category.startsWith("libraries") ? "library" : "tool";
   const passportAlternatives = (passport?.alternatives ?? []).flatMap((altSlug) => {
     const target = RESOURCE_BY_SLUG.get(altSlug);
     return target ? [{ slug: target.slug, name: target.name }] : [];
@@ -271,6 +287,25 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
             </div>
             <p className="mt-2 text-[calc(11px*var(--ts))] leading-relaxed text-fg-faint">{preview.attribution}</p>
           </section>
+
+          {aiProfile && (
+            <AiProfilePanel
+              profile={aiProfile}
+              slug={resource.slug}
+              name={resource.name}
+              url={resource.url}
+              kind={aiWorkspaceKind}
+              alternatives={aiProfileAlternatives}
+              apiItems={AI_RADAR_ITEMS}
+            />
+          )}
+
+          {platformDossier && !aiProfile && (
+            <PlatformDossier slug={resource.slug} locale={locale} />
+          )}
+          {platformDossier && aiProfile && (
+            <PlatformDossier slug={resource.slug} locale={locale} variant="supplement" />
+          )}
 
           {/* guided first step: shown only in the guided level */}
           <section className="level-guided-only rounded-xl border border-accent/25 bg-accent/[0.05] p-4">
@@ -461,7 +496,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
           )}
 
           {/* pros / cons */}
-          <section className="grid gap-4 sm:grid-cols-2">
+          <section id="vantagens" className="grid scroll-mt-24 gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-line bg-surface p-4">
               <h2 className="flex items-center gap-1.5 text-[calc(12px*var(--ts))] font-semibold text-ok">
                 <Check size={13} /> {en ? "Strengths" : "Vantagens"}
@@ -689,7 +724,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
 
         {/* ------------------------------------------------------------ aside */}
         <aside className="space-y-4">
-          <div className="rounded-lg border border-line bg-surface p-4">
+          <div id="ficha-tecnica" className="scroll-mt-24 rounded-lg border border-line bg-surface p-4">
             <h2 className="kicker mb-3">{en ? "Fact sheet" : "Ficha técnica"}</h2>
             <dl className="space-y-2.5 text-[calc(12px*var(--ts))]">
               <MetaRow label={en ? "Category" : "Categoria"} value={categoryLabel(resource.category, locale)} href={category ? `/explore?category=${encodeURIComponent(category.slug)}` : undefined} />

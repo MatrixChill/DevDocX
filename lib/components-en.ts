@@ -1,6 +1,6 @@
 import type { ComponentCategory } from "@/lib/components";
 
-/** English card copy for the 74 design components. A missing id is a gap, not a fallback. */
+/** English card copy for the 108 design components. A missing id is a gap, not a fallback. */
 export const COMPONENT_DESC_EN: Record<string, string> = {
   "liquid-button": "A glass button with a highlight that follows the pointer and real states for sending, done and disabled.",
   tooltip: "A short label that appears on hover or keyboard focus and can be pinned on touch.",
@@ -80,6 +80,40 @@ export const COMPONENT_DESC_EN: Record<string, string> = {
   skeleton: "A placeholder with a soft pulse during loading.",
   accordion: "Expandable sections with one or several items open.",
   tabs: "Switchable panels with an animated indicator.",
+  "motion-spring": "A button with a spring transition on press, with controlled overshoot.",
+  "motion-gesture": "A draggable element that springs back to its origin when released.",
+  "figma-frame": "A frame with selection handles and a size label, as in a design editor.",
+  "figma-variables": "Token swatches with visible values and a colour mode selector.",
+  "framer-scroll": "A card that tilts and shifts with scroll progress.",
+  "framer-stack": "A grid that switches from two columns to one at the chosen breakpoint.",
+  "penpot-grid": "An adjustable column grid with visible guides, as in Penpot.",
+  "penpot-tokens": "A token set with a light and dark mode switch.",
+  "blender-viewport": "A 3D cube that rotates by dragging the pointer, like a 3D viewport.",
+  "blender-modifier": "A stack of blocks that grows with an array modifier.",
+  "spline-scene": "A glowing object that tilts with the pointer position.",
+  "spline-event": "An object that changes state and rotates when it receives a click event.",
+  "rive-state": "A state machine that transitions between idle and active.",
+  "rive-timeline": "A progress bar that scrubs a timeline frame by frame.",
+  "gsap-timeline": "Three steps that light up in sequence as the timeline progresses.",
+  "gsap-scroll": "A pinned area that shows scroll progress in real time.",
+  "three-material": "A sphere with adjustable gloss and roughness, like a PBR material.",
+  "three-light": "A sphere lit by a directional light whose angle can be changed.",
+  "babylon-scene": "A scene with a continuously rotating cube and a pause control.",
+  "babylon-physics": "Spheres that drop and settle with a spring when a button is pressed.",
+  "uiverse-switch": "A toggle switch with a real checkbox and a sliding indicator.",
+  "uiverse-loader": "A circular loading indicator with adjustable speed.",
+  "21st-pricing": "A pricing card with a monthly and yearly billing toggle.",
+  "21st-testimonial": "A testimonial card with manual advance between quotes.",
+  "codrops-reveal": "An image revealed by clip-path as a progress control moves.",
+  "codrops-scramble": "Text that swaps glyphs until it reveals the final phrase on click.",
+  "tw-hero": "A marketing hero block with an eyebrow, title, copy and button.",
+  "tw-shell": "An application shell with a collapsible sidebar and content area.",
+  "hyperui-cta": "A call-to-action banner with local confirmation on click.",
+  "hyperui-newsletter": "A newsletter form with local validation and an honest confirmation.",
+  "shadcn-dialog-pattern": "A modal dialog with a title, description and close action.",
+  "shadcn-select-field": "A native select with options and the current value visible.",
+  "shadcn-progress-bar": "A progress bar with an adjustable value and role=progressbar.",
+  "shadcn-alert-box": "A dismissible alert with a title, description and close button.",
 };
 
 export const COMPONENT_CATEGORY_LABELS_EN: Record<ComponentCategory, string> = {

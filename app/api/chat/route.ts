@@ -3,6 +3,7 @@ import { z } from "zod";
 import { RESOURCES, CATALOG_STATS } from "@/lib/catalog";
 import { retrieveForQuestion } from "@/lib/ai/retrieval";
 import { universalPicks, universalPromptBlock } from "@/lib/ai/universal-context";
+import { devdocxGuideBlock } from "@/lib/ai/devdocx-context";
 import { acquireConcurrencySlot, checkLimits, clientKey, sharedLimiterConfigured } from "@/lib/rate-limit";
 import { bodyExceedsLimit, isSameOriginRequest, MAX_CHAT_BODY_BYTES, readBodyCapped } from "@/lib/request-guard";
 import { groqConfig } from "@/lib/ai/groq";
@@ -184,7 +185,7 @@ Inviolable rules:
 - Put anything unverified or unmeasured in Limits; a plausible number is not a measurement.
 - If the catalogue cannot answer, say what is missing and suggest a keyword search.
 - Security: recommend only educational, defensive or explicitly authorised use. Refuse credential capture, session theft, malware execution, authentication bypass or testing third parties. State the authorised context and classification for dual-use or threat-analysis resources; never present a threat-analysis reference as an initiation tool or first practical step.
-${profileBrief(profile, locale)}
+${profileBrief(profile, locale)}${devdocxGuideBlock(locale, question)}
 
 Catalogue: ${CATALOG_STATS.total} resources, ${CATALOG_STATS.linkVerified} with a checked link.
 Resources relevant to the question:
@@ -215,7 +216,7 @@ Regras invioláveis:
 - O que não pudeste verificar ou medir fica em Limitações; um número plausível não é uma medição.
 - Se o catálogo não responder ao pedido, di o que falta e sugere pesquisa por palavra-chave.
 - Segurança: recomenda só uso educativo, defensivo ou com autorização explícita. Recusa captura de credenciais, roubo de sessões, execução de malware, evasão de autenticação ou testes a terceiros. Indica o contexto autorizado e a classificação de recursos de dupla utilização ou de análise de ameaças; nunca apresentes uma referência de análise de ameaças como ferramenta de iniciação ou primeiro passo prático.
-${profileBrief(profile, locale)}
+${profileBrief(profile, locale)}${devdocxGuideBlock(locale, question)}
 
 Catálogo: ${CATALOG_STATS.total} recursos, ${CATALOG_STATS.linkVerified} com link verificado.
 Recursos relevantes para a pergunta:

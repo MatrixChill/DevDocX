@@ -7,6 +7,7 @@ import {
   Lock,
   Network,
   Search,
+  ShieldAlert,
   ShieldCheck,
   Terminal,
   Users,
@@ -91,6 +92,9 @@ const COPY = {
     designBody:
       "Os recursos de design do catálogo continuam disponíveis para construir interfaces legíveis, acessíveis e consistentes — incluindo os boards e prompts do DevDocX.",
     designCta: "Ver design no catálogo",
+    aiSecTitle: "IA e segurança: jailbreaks e prompt injection.",
+    aiSecBody: "Classificação OWASP 2026, riscos e um simulador local com dados fictícios.",
+    aiSecCta: "Abrir segurança de IA",
     rulesKicker: "regra de utilização",
     rulesTitle: "Autorização antes de ferramenta.",
     rules: [
@@ -176,6 +180,9 @@ const COPY = {
     designBody:
       "Catalogue design resources remain available to build legible, accessible and consistent interfaces — including DevDocX boards and prompts.",
     designCta: "See design in the catalogue",
+    aiSecTitle: "AI security: jailbreaks and prompt injection.",
+    aiSecBody: "OWASP 2026 classification, risks and a local simulator with fictional data.",
+    aiSecCta: "Open AI security",
     rulesKicker: "rules of use",
     rulesTitle: "Authorisation before tools.",
     rules: [
@@ -538,12 +545,18 @@ export default async function SecurityPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-5 grid gap-2 sm:grid-cols-2">
+            <div className="mt-5 grid gap-2 sm:grid-cols-3">
               <Link href="/security/research" className="sec-mini">
                 <p className="sec-mini__label"><BookOpen size={11} className="inline" aria-hidden="true" /> research</p>
                 <p className="sec-mini__value">{copy.researchTitle}</p>
                 <p className="mt-1 text-[calc(11px*var(--ts))] leading-relaxed text-fg-muted">{copy.researchBody}</p>
                 <span className="mt-2 inline-flex items-center gap-1 text-[calc(11px*var(--ts))] text-accent">{copy.researchCta} <ArrowRight size={11} aria-hidden="true" /></span>
+              </Link>
+              <Link href="/security/ai" className="sec-mini">
+                <p className="sec-mini__label"><ShieldAlert size={11} className="inline" aria-hidden="true" /> ai security</p>
+                <p className="sec-mini__value">{copy.aiSecTitle}</p>
+                <p className="mt-1 text-[calc(11px*var(--ts))] leading-relaxed text-fg-muted">{copy.aiSecBody}</p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[calc(11px*var(--ts))] text-accent">{copy.aiSecCta} <ArrowRight size={11} aria-hidden="true" /></span>
               </Link>
               <Link href="/security/knowledge" className="sec-mini">
                 <p className="sec-mini__label"><Network size={11} className="inline" aria-hidden="true" /> knowledge</p>
