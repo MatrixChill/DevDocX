@@ -38,6 +38,7 @@ test.describe("signature lab", () => {
   test("shows a fallback while the WebGL context is lost and recovers it", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "The lose/restore extension is exercised in Chromium.");
     await page.goto("/effects/lab/fluid-orb");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
     await expect(page.locator(".sig__stage canvas")).toBeVisible();
     const fallback = page.locator(".signature-fallback");
     await expect(fallback).toHaveCount(0);

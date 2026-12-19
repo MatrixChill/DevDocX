@@ -29,6 +29,7 @@ test.describe("Icon Studio", () => {
     test.skip(browserName !== "chromium", "Clipboard permissions are only granted in Chromium here.");
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/design/icons?icon=lucide-house");
+    await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true");
 
     const size = page.locator(".ics-controls .ics-field").filter({ hasText: "Tamanho" }).locator("input");
     await size.fill("96");
