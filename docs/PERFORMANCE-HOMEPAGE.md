@@ -1,7 +1,8 @@
-# Homepage performance pass (0.70.1, separate from the security commit)
+# Homepage performance pass (0.70.2, separate from the security commit)
 
 Status: **local change, not pushed and not deployed.** The security fix stays in commit
-`1898305`; this performance work is a separate commit.
+`1898305` (0.70.1); this performance work is commit `92dcfda` and is prepared for release as
+0.70.2 together with the Phase 4 memory and accessibility fixes.
 
 ## What changed
 

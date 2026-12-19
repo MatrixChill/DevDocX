@@ -1,5 +1,36 @@
 # Testing and evidence — DevDocX public edition
 
+## 0.70.2 production-readiness preparation (2026-12-19)
+
+Measured on this machine against the local production build on `127.0.0.1:3115` with
+`AI_DISABLED=1`, `PLAYGROUND_NETWORK=off` and no real credentials:
+
+| Gate | Result |
+| --- | --- |
+| `npm run typecheck` / `npm run lint` | 0 errors |
+| `npx vitest run` | **795/795** (104 files), 0 failures |
+| `npm run build` | exit 0; `/settings` shows **0.70.2** |
+| `npm audit --audit-level=high` | 0 vulnerabilities (2026-12-19) |
+| Playwright full suite — Chromium | **283 passed** (5.8 min), 0 failed |
+| Playwright full suite — Firefox | **270 passed + 13 skipped** (6.4 min), 0 failed |
+| Playwright full suite — WebKit | **270 passed + 13 skipped** (9.5 min), 0 failed |
+| Axe `e2e/a11y.spec.ts` (per engine) | **70 passed** each: 68 full-page routes + onboarding and command-palette dialogs; critical and serious block; 0 violations |
+| Axe `scripts/a11y-audit.mjs` | 64 routes: 0 critical, 0 serious, 0 rules |
+| Axe `scripts/a11y-matrix.mjs` | 96 states: 0 errors, 0 violations |
+| Focused Chromium regression (earlier Phase 4 pass) | **39 passed** (`product`, `matrix`, `matrix-regression`, `atlas`, `motion-fx`, `transitions`) |
+| 200 SPA cycles homepage ↔ pages after GC | 402 contexts created / 402 lost after leaving; 0 warnings; nodes 1 731 constant, listeners 625 constant; heap plateau 15.80 MB (cycle 80) → 15.75 MB (cycle 200); no detached DOM; no WebGL/Three growth in heap snapshots |
+| GPU scene | AMD RX 5600 XT, `ultra`, 552×618 canvas, 33.0 fps; identical to the old scene under the same harness |
+| Software scene | SwiftShader, `low`, 366×409 canvas, 16.0 fps; old scene under the same harness: 397×444, 15.4 fps — no regression |
+| Lighthouse desktop (median of 5) | performance **97**, TBT 128 ms, LCP 365 ms, CLS 0.0089, JS 214 KB (Phase 3: 99 / 94 ms / 365 ms / 0.0089 / 214 KB) |
+| Lighthouse mobile (median of 5) | performance **99**, TBT 42 ms, LCP 1505 ms, CLS 0.0345, JS 214 KB (Phase 3 informational: 99 / 30 ms / 1505 ms / 0.0345 / 214 KB) |
+| Focus visual review (Chromium) | Command-palette rows and `/brands` grid show a 2 px green focus outline; Escape/backdrop close and focus return verified; onboarding focus returns to the rail trigger |
+| Cross-engine a11y fixes | WebKit focus return from the palette now falls back to `button.search-trigger` when a pointer click left focus on `body`; modal axe scans are scoped to `[role="dialog"]` (68 full-page route scans remain full-document) to avoid a Firefox headless SWGL crash with the modal open |
+
+Details, snapshot analysis, SwiftShader A/B, Lighthouse runs, Vercel read-only review,
+rollout plan for the two releases, smoke tests and rollback are in
+`docs/RELEASE-0.70.2.md`. Real Groq/Upstash tests are prepared but not executed; plan in
+`docs/PRODUCTION-TEST-PLAN.md`.
+
 ## 0.70.1 security release preparation (2026-12-18)
 
 Measured on this machine against the local 0.70.1 production build on `127.0.0.1:3115` with

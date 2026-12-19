@@ -1,6 +1,6 @@
 # NOTICE
 
-DevDocX — 0.70.1
+DevDocX — 0.70.2
 Copyright © 2026 MatrixChill and DevDocX contributors.
 
 ## Code

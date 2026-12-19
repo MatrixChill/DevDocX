@@ -3,7 +3,9 @@
 All notable changes to DevDocX are recorded here. The project follows semantic versioning
 for the application (`0.x` until a stable `1.0`).
 
-## Unreleased — homepage performance
+## 0.70.2 — 2026-12-19
+
+### Homepage performance
 
 - **Lighter initial load:** onboarding, command palette and page help load on demand;
   homepage personalization receives compact server-localised data; library previews mount
@@ -15,8 +17,22 @@ for the application (`0.x` until a stable `1.0`).
   readback and per-particle draw calls; the effect stays, the first-load stall goes.
 - **Lighthouse desktop (median of 5):** performance 70 → 99, TBT 893 → 94 ms, JavaScript
   415 → 214 KB, longest task 547 → 195 ms; LCP 364 → 365 ms, CLS 0.0063 → 0.0089.
-  Details in `docs/PERFORMANCE-HOMEPAGE.md`. This change is separate from the security
-  commit for 0.70.1.
+  Details in `docs/PERFORMANCE-HOMEPAGE.md`. Separate from the security commit for 0.70.1.
+
+### Memory and adaptive graphics
+
+- **WebGL lifecycle:** the homepage Three.js scene now calls `forceContextLoss()` after
+  disposing the renderer, so old contexts, canvases and listeners are released on unmount.
+- **Software renderer budget:** software rasterisation uses the existing low profile with a
+  smaller backing resolution, fewer particles and no MSAA. Hardware rendering keeps its
+  previous resolution, density and antialiasing.
+
+### Accessibility
+
+- **Blocking axe gate:** Playwright now scans 68 routes and fails on critical and serious
+  violations; onboarding and command-palette dialogs are scanned with focus-trap checks.
+- **Dialog focus:** the command palette traps Tab inside the dialog and returns focus to the
+  trigger on close. The stored-marks grid on `/brands` is keyboard focusable.
 
 ## 0.70.1 — 2026-12-18
 

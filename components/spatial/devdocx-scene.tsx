@@ -48,6 +48,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import { readStageBudget, reportSoftwareRenderer } from "@/lib/graphics-quality";
 
 const GREEN = 0x00ff41;
 const MINT = 0xb8ffd2;
@@ -481,11 +482,53 @@ export default function DevDocxScene() {
     } catch {
       softwareRenderer = false;
     }
+    if (softwareRenderer) {
+      reportSoftwareRenderer(true);
+      // MSAA is very expensive on a software rasteriser. Rebuild the renderer
+      // without antialiasing; the scene, materials and effects stay the same.
+      try {
+        const replacement = new WebGLRenderer({
+          antialias: false,
+          alpha: false,
+          powerPreference: "high-performance",
+        });
+        const previousCanvas = renderer.domElement;
+        renderer.dispose();
+        try {
+          renderer.forceContextLoss();
+        } catch {
+          /* context may already be gone */
+        }
+        previousCanvas.remove();
+        renderer = replacement;
+      } catch {
+        /* keep the antialiased renderer if the second context fails */
+      }
+    }
+    // Reuse the central low budget for software rasterisation, capped like the
+    // shader stage: lower backing resolution, fewer particles and a lower FPS
+    // ceiling, without removing any effect. Hardware renderers keep the existing
+    // resolution and density.
+    const baseBudget = readStageBudget();
+    const softwareBudget = softwareRenderer
+      ? {
+          ...baseBudget,
+          maxDpr: Math.min(baseBudget.maxDpr, 0.75),
+          pixelBudget: Math.min(baseBudget.pixelBudget, 150_000),
+          particleScale: Math.min(baseBudget.particleScale, 0.35),
+          maxParticles: Math.min(baseBudget.maxParticles, 800),
+        }
+      : null;
     const fullQuality = rendererQuality === "full" && !softwareRenderer;
+    const basePixelRatio = Math.min(window.devicePixelRatio, fullQuality ? 1.75 : 1.35);
+    const softwarePixelRatio = (width: number, height: number) => {
+      if (!softwareBudget) return basePixelRatio;
+      const area = Math.max(1, width * height);
+      const budgetRatio = Math.sqrt(softwareBudget.pixelBudget / area);
+      return Math.max(0.35, Math.min(window.devicePixelRatio || 1, softwareBudget.maxDpr, budgetRatio));
+    };
     renderer.setClearColor(light ? 0xdde9df : 0x040806, 1);
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio, fullQuality ? 1.75 : 1.35) * (softwareRenderer ? 0.72 : 1),
-    );
+    renderer.setPixelRatio(softwarePixelRatio(host.clientWidth || 1350, host.clientHeight || 940));
     renderer.outputColorSpace = SRGBColorSpace;
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = light ? 1.0 : 1.3;
@@ -843,7 +886,12 @@ export default function DevDocxScene() {
     /* ---------------------------------------------------------- particles */
 
     const glow = track(glowTexture());
-    const moteCount = fullQuality ? 300 : 190;
+    const moteCount =
+      softwareRenderer && softwareBudget
+        ? Math.max(40, Math.min(softwareBudget.maxParticles, Math.round(300 * softwareBudget.particleScale)))
+        : fullQuality
+          ? 300
+          : 190;
     const motePositions = new Float32Array(moteCount * 3);
     const moteVelocity = new Float32Array(moteCount * 3);
     const moteHome = new Float32Array(moteCount * 3);
@@ -914,7 +962,8 @@ export default function DevDocxScene() {
     let hasPointer = false;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const frameBudget = fullQuality ? 16 : 30;
+    const frameBudget =
+      softwareRenderer && softwareBudget ? 1000 / softwareBudget.maxFps : fullQuality ? 16 : 30;
 
     function updatePointer(event: PointerEvent) {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -966,6 +1015,7 @@ export default function DevDocxScene() {
       lookX = aspect < 0.9 ? 0.95 : 0.55;
       camera.updateProjectionMatrix();
       camera.lookAt(lookX, 0.05, -0.35);
+      if (softwareRenderer) renderer.setPixelRatio(softwarePixelRatio(width, height));
       renderer.setSize(width, height, false);
     }
 
@@ -1124,6 +1174,14 @@ export default function DevDocxScene() {
       materials.forEach((material) => material.dispose());
       floorMat.dispose();
       renderer.dispose();
+      // Free the WebGL context now instead of waiting for the browser to drop
+      // old contexts after several navigations. Without this, retained contexts
+      // keep the old homepage DOM and its listeners alive.
+      try {
+        renderer.forceContextLoss();
+      } catch {
+        /* renderer may already be lost */
+      }
       renderer.domElement.remove();
     };
   }, [router, theme]);

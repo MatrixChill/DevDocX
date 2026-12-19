@@ -96,12 +96,24 @@ export default function CommandPalette({
   const recents = parseRecents(recentsRaw);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
     inputRef.current?.focus();
     document.documentElement.classList.add("ddx-palette-open");
-    return () => document.documentElement.classList.remove("ddx-palette-open");
+    return () => {
+      document.documentElement.classList.remove("ddx-palette-open");
+      // WebKit does not focus a button clicked with a pointer, so the previous
+      // focus can be <body>. Fall back to the search trigger that opens the palette.
+      const fallback = document.querySelector<HTMLElement>("button.search-trigger");
+      const target =
+        previousFocus && previousFocus !== document.body && previousFocus !== document.documentElement && previousFocus.isConnected
+          ? previousFocus
+          : fallback;
+      target?.focus();
+    };
   }, []);
 
   const remember = useCallback((value: string) => {
@@ -242,7 +254,23 @@ export default function CommandPalette({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Tab") {
+        const root = shellRef.current;
+        if (!root) return;
+        const focusable = [...root.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])',
+        )].filter((node) => node.offsetParent !== null);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        if (event.shiftKey && (document.activeElement === first || !root.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !root.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      } else if (event.key === "Escape") {
         event.preventDefault();
         onClose();
       } else if (event.key === "ArrowDown") {
@@ -273,8 +301,9 @@ export default function CommandPalette({
 
   return (
     <div className="fixed inset-0 z-100 flex items-start justify-center px-3 pt-[11vh]">
-      <button className="palette-backdrop absolute inset-0 bg-bg-deep/80 backdrop-blur-md" aria-label={t("palette.close")} onClick={onClose} />
+      <button className="palette-backdrop absolute inset-0 bg-bg-deep/80 backdrop-blur-md" aria-label={t("palette.close")} onClick={onClose} tabIndex={-1} />
       <div
+        ref={shellRef}
         role="dialog"
         aria-modal="true"
         aria-label={t("palette.title")}

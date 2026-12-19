@@ -204,7 +204,12 @@ export default async function BrandsPage() {
               ? "Each card is a local SVG. The name is always kept beside the mark; the logo complements the preview and does not replace it."
               : "Cada cartão é um SVG local. O nome fica sempre ao lado da marca; o logótipo complementa o preview e não o substitui."}
           </p>
-          <div className="mt-4 grid max-h-[520px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 lg:grid-cols-4">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label={en ? "Stored marks grid" : "Grelha de marcas guardadas"}
+            className="mt-4 grid max-h-[520px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3 lg:grid-cols-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             {markEntries.map(({ key, title, tone, sourceLabel }) => (
               <div key={key} className="flex items-center gap-2 rounded-lg border border-line bg-surface/60 p-2.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface">
